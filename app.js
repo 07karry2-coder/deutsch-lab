@@ -92,7 +92,7 @@ const GACHA_POOL = [
   { icon: "📘", name: "Карманный разговорник", rarity: "Обычное", cls: "", desc: "Немецкие фразы на каждый день." }
 ];
 
-const STORAGE_KEY = "deutsch_lab_v5";
+const STORAGE_KEY = "deutsch_lab_v6";
 const todayKey = new Date().toISOString().slice(0, 10);
 
 let state = loadState();
@@ -108,6 +108,7 @@ function defaultState() {
     known: [],
     wordHits: {},
     wordMisses: {},
+    correctSinceKey: 0,
     learnedSinceKey: 0,
     keys: 2,
     combo: 0,
@@ -121,7 +122,10 @@ function defaultState() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deutsch_lab_v4");
+    const raw =
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("deutsch_lab_v5") ||
+      localStorage.getItem("deutsch_lab_v4");
     if (!raw) return defaultState();
     return { ...defaultState(), ...JSON.parse(raw) };
   } catch {
@@ -194,8 +198,16 @@ function formatFullWord(w) {
   return w.art ? `${w.art} ${w.word}` : w.word;
 }
 
+function rewardCorrectAnswer() {
+  state.correctSinceKey = (state.correctSinceKey || 0) + 1;
+  if (state.correctSinceKey >= 2) {
+    state.keys += 1;
+    state.correctSinceKey = 0;
+  }
+}
+
 function grantLearnedProgress() {
-  state.learnedSinceKey += 1;
+  state.learnedSinceKey = (state.learnedSinceKey || 0) + 1;
   if (state.learnedSinceKey >= 2) {
     state.keys += 1;
     state.learnedSinceKey = 0;
@@ -228,6 +240,7 @@ function unmarkWordKnown(lvl, w) {
 function recordWordHit(lvl, w) {
   const id = wordId(lvl, w);
   state.combo += 1;
+  rewardCorrectAnswer();
   sfxOk();
   setMentorMood("ok");
 
@@ -282,8 +295,10 @@ function ensureDailyWords() {
 }
 
 function updateTopbar() {
+  const remAnswers = 2 - ((state.correctSinceKey || 0) % 2);
   document.getElementById("keyCount").textContent = state.keys;
-  document.getElementById("comboText").textContent = `x${1 + Math.floor(state.combo / 3)}`;
+  document.getElementById("comboText").textContent =
+    `x${1 + Math.floor(state.combo / 3)} · ключ через ${remAnswers} отв.`;
   const pct = Math.min(100, (state.combo % 6) * (100 / 6));
   document.getElementById("comboBar").style.width = `${pct}%`;
 }
@@ -366,7 +381,7 @@ function renderDictionary() {
   document.getElementById("dictHeader").textContent =
     `${state.level}: изучено ${knownInLevel}/${targetCount}`;
   document.getElementById("dictLoadedBadge").textContent =
-    `Загружено в словарь: ${pool.length} из ${targetCount} (до ключа: ${2 - state.learnedSinceKey} сл.)`;
+    `Загружено: ${pool.length}/${targetCount} · до ключа за слова: ${2 - (state.learnedSinceKey || 0)}`;
 
   const query = document.getElementById("dictSearch").value.trim().toLowerCase();
   const filtered = pool.filter(w => {
@@ -554,7 +569,8 @@ function pullGacha() {
     document.getElementById("gachaIcon").textContent = "🔒";
     document.getElementById("gachaRarity").textContent = `ГАРАНТ: ${state.pity90}/90 · ДО РЕДКОГО: ${10 - state.pity10}`;
     document.getElementById("gachaTitle").textContent = "Ключей пока нет";
-    document.getElementById("gachaDesc").textContent = `Выучи ещё ${2 - state.learnedSinceKey} сл. (5/5 в тренинге или «Знаю»), чтобы получить 1 ключ.`;
+    document.getElementById("gachaDesc").textContent =
+      `Ответь правильно ещё ${2 - ((state.correctSinceKey || 0) % 2)} раз или выучи слова, чтобы получить ключ.`;
     sfxErr();
     return;
   }
