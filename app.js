@@ -30,17 +30,69 @@ const TEXTS = [
 ];
 
 const GACHA_POOL = [
+  // ЛЕГЕНДАРНОЕ (6)
+  { icon: "🐱", name: "Фан с кошачьими ушками", rarity: "Легендарное", cls: "r-legendary", desc: "Абсолютный раритет! Строгий взгляд, перчатки и ушки, которые позволено трогать только Сейко." },
+  { icon: "👑", name: "Владыка ночи Вив'о", rarity: "Легендарное", cls: "r-legendary", desc: "Фан Уцзю в парадном тёмно-фиолетовом мундире с серебряным шитьём." },
+  { icon: "🩸", name: "Алый обет Сё Бианя", rarity: "Легендарное", cls: "r-legendary", desc: "Сё Биань в свете ночных огней, когда маска беззаботности спадает." },
+  { icon: "🌌", name: "Звёздный вальс на крыше", rarity: "Легендарное", cls: "r-legendary", desc: "Редчайшая сцена: Фан, Биань и Сейко над спящим городом в бархатной ночи." },
+  { icon: "⚗️", name: "Эликсир бессмертной ночи", rarity: "Легендарное", cls: "r-legendary", desc: "Секретная формула, выведенная Фаном лично для защиты Сейко." },
+  { icon: "🗝️", name: "Мастер-ключ от всех дверей Вив'о", rarity: "Легендарное", cls: "r-legendary", desc: "Символ полного доверия и власти внутри организации." },
+
+  // РЕДКОЕ (16)
+  { icon: "👕", name: "Сё Биань в домашнем", rarity: "Редкое", cls: "r-rare", desc: "Футболка и шорты вместо костюма — тихий вечер без дел." },
+  { icon: "🧪", name: "Фан в лаборатории", rarity: "Редкое", cls: "r-rare", desc: "Стеклянные колбы, формулы и безупречная концентрация химика и врача." },
+  { icon: "💚", name: "Зелёное исцеление", rarity: "Редкое", cls: "r-rare", desc: "Тёплое изумрудное свечение силы Сё Бианя, снимающее любую усталость." },
+  { icon: "🃏", name: "Сделка с Бианем", rarity: "Редкое", cls: "r-rare", desc: "Закрытая договорённость за ночным столом при свете одной лампы." },
+  { icon: "🧥", name: "Пальто Фана на плечах", rarity: "Редкое", cls: "r-rare", desc: "Тяжёлый чёрный плащ, накинутый на Сейко в холодный ветер." },
+  { icon: "🗡️", name: "Скрытый клинок Иллина", rarity: "Редкое", cls: "r-rare", desc: "Безупречная страховка из тени, когда кажется, что рядом никого нет." },
+  { icon: "🌙", name: "Поездка по ночному шоссе", rarity: "Редкое", cls: "r-rare", desc: "Чёрный седан Бианя на пустой трассе, тихая музыка и огни фонарей." },
+  { icon: "🍵", name: "Чайная церемония в полночь", rarity: "Редкое", cls: "r-rare", desc: "Редкий сорт улуна, заваренный Фаном строго по секундам." },
+  { icon: "🩺", name: "Личный осмотр доктора Фана", rarity: "Редкое", cls: "r-rare", desc: "Придирчивая проверка пульса и строгое «тебе нужно отдохнуть, лучик»." },
+  { icon: "📜", name: "Засекреченный архив Вив'о", rarity: "Редкое", cls: "r-rare", desc: "Папка с грифом «Только для Сейко»." },
+  { icon: "🕶️", name: "Ночной рейд с Бианем", rarity: "Редкое", cls: "r-rare", desc: "Тёмные очки, быстрый шаг и абсолютная уверенность в исходе." },
+  { icon: "🕯️", name: "Кабинет при свечах", rarity: "Редкое", cls: "r-rare", desc: "Тихий вечер с книгами, формулами и шелестом страниц." },
+  { icon: "♟️", name: "Партия в шахматы с Фаном", rarity: "Редкое", cls: "r-rare", desc: "Холодный расчёт против дерзких ходов без права на ничью." },
+  { icon: "🔮", name: "Осколок тёмного космоса", rarity: "Редкое", cls: "r-rare", desc: "Фиолетовый кристалл, переливающийся в темноте комнаты." },
+  { icon: "🎧", name: "Плейлист ночного города", rarity: "Редкое", cls: "r-rare", desc: "Треки, которые Сё Биань включает в машине на обратном пути." },
+  { icon: "💌", name: "Письмо без подписи", rarity: "Редкое", cls: "r-rare", desc: "Короткая записка на плотной бумаге, оставленная на подушке." },
+
+  // ОБЫЧНОЕ (33)
   { icon: "🚗", name: "Машина Бианя", rarity: "Обычное", cls: "", desc: "Быстрый ход по ночным улицам и аккуратная езда рядом с Сейко." },
   { icon: "🧤", name: "Чёрные перчатки Фана", rarity: "Обычное", cls: "", desc: "Строгий элемент образа, холодная точность и порядок." },
   { icon: "📁", name: "Досье от Иллина", rarity: "Обычное", cls: "", desc: "Аккуратная записка от помощника с новыми деталями." },
-  { icon: "👕", name: "Сё Биань в домашнем", rarity: "Редкое", cls: "r-rare", desc: "Футболка и шорты вместо парадного костюма — редкий спокойный момент." },
-  { icon: "💚", name: "Зелёное исцеление", rarity: "Редкое", cls: "r-rare", desc: "Мягкий зелёный отблеск силы Бианя." },
-  { icon: "🧪", name: "Фан в лаборатории", rarity: "Эпическое", cls: "r-epic", desc: "Реактивы, формулы и абсолютная концентрация химика и врача." },
-  { icon: "🃏", name: "Сделка с Бианем", rarity: "Эпическое", cls: "r-epic", desc: "Особый трофей за упорную практику." },
-  { icon: "🐱", name: "Фан с кошачьими ушками", rarity: "Легендарное", cls: "r-legendary", desc: "Абсолютный раритет! Самый редкий образ в твоей коллекции." }
+  { icon: "☕", name: "Кружка крепкого чая", rarity: "Обычное", cls: "", desc: "Горячий чай, который всегда оказывается под рукой вовремя." },
+  { icon: "🔑", name: "Связка запасных ключей", rarity: "Обычное", cls: "", desc: "Тяжёлая металлическая связка от кабинетов и гаража." },
+  { icon: "🖋️", name: "Перьевая ручка Фана", rarity: "Обычное", cls: "", desc: "Тяжёлая чёрная ручка с серебряным пером." },
+  { icon: "📓", name: "Блокнот с формулами", rarity: "Обычное", cls: "", desc: "Записи аккуратным почерком на плотной бумаге." },
+  { icon: "🕶️", name: "Солнцезащитные очки Бианя", rarity: "Обычное", cls: "", desc: "Стильный аксессуар, который он носит даже в пасмурный день." },
+  { icon: "🧣", name: "Тёмно-фиолетовый шарф", rarity: "Обычное", cls: "", desc: "Мягкий кашемир для прохладных вечеров." },
+  { icon: "🕯️", name: "Ароматическая свеча «Полночь»", rarity: "Обычное", cls: "", desc: "Запах сандала, ночного дождя и тишины." },
+  { icon: "⌚", name: "Карманные часы с гравировкой", rarity: "Обычное", cls: "", desc: "Точный ход без единого сбоя." },
+  { icon: "🧴", name: "Флакон с антисептиком", rarity: "Обычное", cls: "", desc: "Обязательный предмет в кармане доктора Фана." },
+  { icon: "🩹", name: "Аккуратный пластырь", rarity: "Обычное", cls: "", desc: "На всякий случай, если Сейко снова куда-то залезет." },
+  { icon: "🗺️", name: "Ночная карта города", rarity: "Обычное", cls: "", desc: "Схема переулков и коротких маршрутов." },
+  { icon: "🎫", name: "Билет на ночной экспресс", rarity: "Обычное", cls: "", desc: "Место у окна в пустом вагоне." },
+  { icon: "🔦", name: "Тактический фонарик", rarity: "Обычное", cls: "", desc: "Яркий холодный луч для тёмных коридоров." },
+  { icon: "📱", name: "Зашифрованный пейджер", rarity: "Обычное", cls: "", desc: "Короткие сообщения только от своих." },
+  { icon: "♟️", name: "Чёрный шахматный ферзь", rarity: "Обычное", cls: "", desc: "Тяжёлая фигура из обсидиана." },
+  { icon: "🍵", name: "Пиала с жасминовым чаем", rarity: "Обычное", cls: "", desc: "Лёгкий цветочный аромат для спокойствия." },
+  { icon: "🍬", name: "Мятная конфета от Бианя", rarity: "Обычное", cls: "", desc: "Сладкая мелочь, сунутая в ладонь между делом." },
+  { icon: "📎", name: "Серебряная скрепка для бумаг", rarity: "Обычное", cls: "", desc: "Идеальный порядок в документах." },
+  { icon: "🕯️", name: "Подсвечник из тёмного металла", rarity: "Обычное", cls: "", desc: "Строгий силуэт в полумраке комнаты." },
+  { icon: "🪶", name: "Закладка с серебряным пером", rarity: "Обычное", cls: "", desc: "Чтобы не потерять нужную страницу." },
+  { icon: "🎲", name: "Игральная кость на удачу", rarity: "Обычное", cls: "", desc: "Талисман Сё Бианя для рискованных ставок." },
+  { icon: "🧤", name: "Запасная пара перчаток", rarity: "Обычное", cls: "", desc: "Идеально выглаженные и сложенные в ящике стола." },
+  { icon: "📬", name: "Конверт с сургучной печатью", rarity: "Обычное", cls: "", desc: "Тёмно-фиолетовый оттиск без лишних слов." },
+  { icon: "🧪", name: "Пустая стеклянная пробирка", rarity: "Обычное", cls: "", desc: "Чистое лабораторное стекло." },
+  { icon: "🔑", name: "Брелок со звездой ✦", rarity: "Обычное", cls: "", desc: "Небольшой металлический талисман." },
+  { icon: "🛋️", name: "Мягкий плед в гостиной", rarity: "Обычное", cls: "", desc: "Тёплый бархат цвета ночного неба." },
+  { icon: "🌧️", name: "Зонт для дождливой ночи", rarity: "Обычное", cls: "", desc: "Большой чёрный купол над головой." },
+  { icon: "📻", name: "Старый приёмник в кабинете", rarity: "Обычное", cls: "", desc: "Тихий джаз на ночной волне." },
+  { icon: "🪙", name: "Редкая коллекционная монета", rarity: "Обычное", cls: "", desc: "Старинное серебро с тусклым блеском." },
+  { icon: "📘", name: "Карманный разговорник", rarity: "Обычное", cls: "", desc: "Немецкие фразы на каждый день." }
 ];
 
-const STORAGE_KEY = "deutsch_lab_v4";
+const STORAGE_KEY = "deutsch_lab_v5";
 const todayKey = new Date().toISOString().slice(0, 10);
 
 let state = loadState();
@@ -54,9 +106,13 @@ function defaultState() {
     level: "A1",
     theme: "fan",
     known: [],
+    wordHits: {},
+    wordMisses: {},
+    learnedSinceKey: 0,
     keys: 2,
     combo: 0,
-    correctSinceKey: 0,
+    pity90: 0,
+    pity10: 0,
     inventory: [],
     dailyDate: todayKey,
     dailyIds: []
@@ -65,7 +121,7 @@ function defaultState() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deutsch_lab_v3");
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deutsch_lab_v4");
     if (!raw) return defaultState();
     return { ...defaultState(), ...JSON.parse(raw) };
   } catch {
@@ -138,16 +194,74 @@ function formatFullWord(w) {
   return w.art ? `${w.art} ${w.word}` : w.word;
 }
 
+function grantLearnedProgress() {
+  state.learnedSinceKey += 1;
+  if (state.learnedSinceKey >= 2) {
+    state.keys += 1;
+    state.learnedSinceKey = 0;
+  }
+}
+
 function markWordKnown(lvl, w) {
   const id = wordId(lvl, w);
   if (!state.known.includes(id)) {
     state.known.push(id);
-    state.keys += 1;
+    state.wordHits[id] = 5;
+    state.wordMisses[id] = 0;
+    grantLearnedProgress();
     sfxOk();
     setMentorMood("ok");
     saveState();
     renderAllWordViews();
   }
+}
+
+function unmarkWordKnown(lvl, w) {
+  const id = wordId(lvl, w);
+  state.known = state.known.filter(x => x !== id);
+  state.wordHits[id] = 0;
+  state.wordMisses[id] = 0;
+  saveState();
+  renderAllWordViews();
+}
+
+function recordWordHit(lvl, w) {
+  const id = wordId(lvl, w);
+  state.combo += 1;
+  sfxOk();
+  setMentorMood("ok");
+
+  if (!state.known.includes(id)) {
+    const nextHits = (state.wordHits[id] || 0) + 1;
+    state.wordHits[id] = nextHits;
+    if (nextHits >= 5) {
+      state.known.push(id);
+      state.wordMisses[id] = 0;
+      grantLearnedProgress();
+      renderAllWordViews();
+    }
+  }
+  saveState();
+  return state.wordHits[id] || 0;
+}
+
+function recordWordMiss(lvl, w) {
+  const id = wordId(lvl, w);
+  state.combo = 0;
+  sfxErr();
+  setMentorMood("err");
+
+  if (!state.known.includes(id)) {
+    const nextMiss = (state.wordMisses[id] || 0) + 1;
+    if (nextMiss >= 2) {
+      state.wordHits[id] = Math.max(0, (state.wordHits[id] || 0) - 1);
+      state.wordMisses[id] = 0;
+    } else {
+      state.wordMisses[id] = nextMiss;
+    }
+  }
+  saveState();
+  return state.wordHits[id] || 0;
 }
 
 function renderAllWordViews() {
@@ -156,7 +270,8 @@ function renderAllWordViews() {
 }
 
 function ensureDailyWords() {
-  const pool = WORDS[state.level] || WORDS.A1;
+  const pool = (typeof WORDS !== "undefined" && WORDS[state.level]) ? WORDS[state.level] : [];
+  if (pool.length === 0) return;
   if (state.dailyDate !== todayKey || state.dailyIds.length === 0) {
     const candidates = pool.filter(w => !state.known.includes(wordId(state.level, w)));
     const source = candidates.length >= 5 ? candidates : pool;
@@ -173,25 +288,6 @@ function updateTopbar() {
   document.getElementById("comboBar").style.width = `${pct}%`;
 }
 
-function rewardCorrect() {
-  state.combo += 1;
-  state.correctSinceKey += 1;
-  if (state.correctSinceKey >= 2) {
-    state.keys += 1;
-    state.correctSinceKey = 0;
-  }
-  sfxOk();
-  setMentorMood("ok");
-  saveState();
-}
-
-function penalizeWrong() {
-  state.combo = 0;
-  sfxErr();
-  setMentorMood("err");
-  saveState();
-}
-
 function flashCard(ok) {
   const card = document.getElementById("trainCard");
   card.classList.remove("flash-ok", "flash-err");
@@ -199,19 +295,27 @@ function flashCard(ok) {
   card.classList.add(ok ? "flash-ok" : "flash-err");
 }
 
-function renderWordCard(w, isKnown) {
+function renderWordCard(w, isKnown, allowRemove = false) {
+  const id = wordId(state.level, w);
+  const hits = isKnown ? 5 : (state.wordHits[id] || 0);
   const artHtml = w.art ? `<span class="art-${w.art}-txt">${w.art}</span> ` : "";
   const extraHtml = w.plural ? `<span class="muted">· ${w.plural}</span>` : "";
+  const actionBtn = isKnown
+    ? (allowRemove
+        ? `<button class="mini-btn" data-remove="${w.word}">✕ Убрать</button>`
+        : `<button class="mini-btn ok-btn" disabled>✓ 5/5</button>`)
+    : `<button class="mini-btn ok-btn" data-word="${w.word}">Знаю</button>`;
+
   const row = document.createElement("div");
   row.className = "word-card" + (isKnown ? " known" : "");
   row.innerHTML = `
     <div>
       <div class="word-title">${artHtml}${w.word} ${extraHtml}</div>
-      <div class="word-ru">${w.ru}</div>
+      <div class="word-ru">${w.ru} · <small>${hits}/5</small></div>
     </div>
     <div class="card-btns">
       <button class="mini-btn" data-speak="${formatFullWord(w)}">🔊</button>
-      <button class="mini-btn ok-btn" data-word="${w.word}">${isKnown ? "✓" : "Знаю"}</button>
+      ${actionBtn}
     </div>
   `;
   return row;
@@ -227,20 +331,26 @@ function bindListEvents(container, pool) {
       if (found) markWordKnown(state.level, found);
     };
   });
+  container.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.onclick = () => {
+      const found = pool.find(item => item.word === btn.dataset.remove);
+      if (found) unmarkWordKnown(state.level, found);
+    };
+  });
 }
 
 function renderDaily() {
   ensureDailyWords();
   const list = document.getElementById("dailyList");
   list.innerHTML = "";
-  const pool = WORDS[state.level] || WORDS.A1;
+  const pool = (typeof WORDS !== "undefined" && WORDS[state.level]) ? WORDS[state.level] : [];
   const items = pool.filter(w => state.dailyIds.includes(wordId(state.level, w)));
   let knownCount = 0;
 
   items.forEach(w => {
     const isKnown = state.known.includes(wordId(state.level, w));
     if (isKnown) knownCount += 1;
-    list.appendChild(renderWordCard(w, isKnown));
+    list.appendChild(renderWordCard(w, isKnown, false));
   });
 
   document.getElementById("dailyCounter").textContent = `${knownCount}/${items.length}`;
@@ -248,14 +358,15 @@ function renderDaily() {
 }
 
 function renderDictionary() {
-  const pool = WORDS[state.level] || WORDS.A1;
-  const targetCount = LEVEL_TARGETS[state.level] || pool.length;
+  const pool = (typeof WORDS !== "undefined" && WORDS[state.level]) ? WORDS[state.level] : [];
+  const targets = typeof LEVEL_TARGETS !== "undefined" ? LEVEL_TARGETS : {};
+  const targetCount = targets[state.level] || pool.length;
   const knownInLevel = pool.filter(w => state.known.includes(wordId(state.level, w))).length;
 
   document.getElementById("dictHeader").textContent =
     `${state.level}: изучено ${knownInLevel}/${targetCount}`;
   document.getElementById("dictLoadedBadge").textContent =
-    `Загружено в словарь: ${pool.length} из ${targetCount}`;
+    `Загружено в словарь: ${pool.length} из ${targetCount} (до ключа: ${2 - state.learnedSinceKey} сл.)`;
 
   const query = document.getElementById("dictSearch").value.trim().toLowerCase();
   const filtered = pool.filter(w => {
@@ -277,14 +388,15 @@ function renderDictionary() {
 
   filtered.forEach(w => {
     const isKnown = state.known.includes(wordId(state.level, w));
-    list.appendChild(renderWordCard(w, isKnown));
+    list.appendChild(renderWordCard(w, isKnown, true));
   });
 
   bindListEvents(list, pool);
 }
 
 function pickNextWord() {
-  let pool = WORDS[state.level] || WORDS.A1;
+  let pool = (typeof WORDS !== "undefined" && WORDS[state.level]) ? WORDS[state.level] : [];
+  if (pool.length === 0) return;
 
   if (currentMode === "article" || currentMode === "plural") {
     const nouns = pool.filter(w => w.art);
@@ -295,7 +407,10 @@ function pickNextWord() {
   const src = unknown.length > 0 ? unknown : pool;
   currentWord = src[Math.floor(Math.random() * src.length)];
 
-  document.getElementById("trainLevelBadge").textContent = state.level;
+  const id = wordId(state.level, currentWord);
+  const hits = state.known.includes(id) ? 5 : (state.wordHits[id] || 0);
+
+  document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
   document.getElementById("trainFeedback").textContent = "";
   document.getElementById("answerInput").value = "";
 
@@ -348,14 +463,18 @@ function checkTextAnswer() {
   }
 
   if (ok) {
-    fb.textContent = `✓ Верно! (${rightText})`;
+    const hits = recordWordHit(state.level, currentWord);
+    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
+    fb.textContent = hits >= 5
+      ? `✦ Выучено (5/5)! (${rightText})`
+      : `✓ Верно (${hits}/5)! (${rightText})`;
     flashCard(true);
-    rewardCorrect();
     setTimeout(pickNextWord, 900);
   } else {
-    fb.textContent = `✕ Правильно: ${rightText}`;
+    const hits = recordWordMiss(state.level, currentWord);
+    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
+    fb.textContent = `✕ Правильно: ${rightText} (прогресс: ${hits}/5)`;
     flashCard(false);
-    penalizeWrong();
   }
 }
 
@@ -404,10 +523,8 @@ function startSpeechCheck() {
     outEl.textContent = `Распознано: ${hit}/${tokens.length} слов. Сказано: «${e.results[0][0].transcript}»`;
     statusEl.textContent = "Готово";
     if (hit > 0) {
-      state.keys += 1;
       sfxOk();
       setMentorMood("ok");
-      saveState();
     }
   };
 
@@ -423,33 +540,43 @@ function startSpeechCheck() {
   rec.start();
 }
 
+function updateGachaPityHint() {
+  const btn = document.getElementById("pullGachaBtn");
+  if (btn) {
+    btn.textContent = `✦ Крутить за 1 ключ (гарант: ${state.pity90}/90)`;
+  }
+}
+
 function pullGacha() {
   const stage = document.getElementById("gachaStage");
   if (state.keys < 1) {
     stage.className = "gacha-hero";
     document.getElementById("gachaIcon").textContent = "🔒";
-    document.getElementById("gachaRarity").textContent = "НУЖЕН КЛЮЧ";
+    document.getElementById("gachaRarity").textContent = `ГАРАНТ: ${state.pity90}/90 · ДО РЕДКОГО: ${10 - state.pity10}`;
     document.getElementById("gachaTitle").textContent = "Ключей пока нет";
-    document.getElementById("gachaDesc").textContent = "Ответь правильно 2 раза или нажми «Знаю» на слове.";
+    document.getElementById("gachaDesc").textContent = `Выучи ещё ${2 - state.learnedSinceKey} сл. (5/5 в тренинге или «Знаю»), чтобы получить 1 ключ.`;
     sfxErr();
     return;
   }
 
   state.keys -= 1;
+  state.pity90 += 1;
+  state.pity10 += 1;
+
   const roll = Math.random();
-  let chosen;
-  if (roll < 0.05) {
-    chosen = GACHA_POOL.find(x => x.rarity === "Легендарное");
-  } else if (roll < 0.22) {
-    const epics = GACHA_POOL.filter(x => x.rarity === "Эпическое");
-    chosen = epics[Math.floor(Math.random() * epics.length)];
-  } else if (roll < 0.52) {
-    const rares = GACHA_POOL.filter(x => x.rarity === "Редкое");
-    chosen = rares[Math.floor(Math.random() * rares.length)];
-  } else {
-    const commons = GACHA_POOL.filter(x => x.rarity === "Обычное");
-    chosen = commons[Math.floor(Math.random() * commons.length)];
+  let rarity = "Обычное";
+
+  if (state.pity90 >= 90 || roll < 0.008) {
+    rarity = "Легендарное";
+    state.pity90 = 0;
+    state.pity10 = 0;
+  } else if (state.pity10 >= 10 || roll < 0.128) {
+    rarity = "Редкое";
+    state.pity10 = 0;
   }
+
+  const pool = GACHA_POOL.filter(x => x.rarity === rarity);
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
 
   const label = `${chosen.icon} ${chosen.name}`;
   if (!state.inventory.includes(label)) {
@@ -458,17 +585,19 @@ function pullGacha() {
 
   stage.className = `gacha-hero ${chosen.cls}`;
   document.getElementById("gachaIcon").textContent = chosen.icon;
-  document.getElementById("gachaRarity").textContent = chosen.rarity.toUpperCase();
+  document.getElementById("gachaRarity").textContent =
+    `${chosen.rarity.toUpperCase()} · ГАРАНТ ${state.pity90}/90`;
   document.getElementById("gachaTitle").textContent = chosen.name;
   document.getElementById("gachaDesc").textContent = chosen.desc;
 
   sfxOk();
   saveState();
+  updateGachaPityHint();
   renderInventory();
 }
 
 function renderInventory() {
-  document.getElementById("invCount").textContent = `${state.inventory.length} шт.`;
+  document.getElementById("invCount").textContent = `${state.inventory.length}/${GACHA_POOL.length}`;
   const box = document.getElementById("inventoryList");
   box.innerHTML = "";
   state.inventory.forEach(item => {
@@ -533,14 +662,18 @@ document.querySelectorAll(".art-key").forEach(btn => {
     const picked = btn.dataset.art;
     const fb = document.getElementById("trainFeedback");
     if (picked === currentWord.art) {
-      fb.textContent = `✓ ${currentWord.art} ${currentWord.word} — ${currentWord.ru}`;
+      const hits = recordWordHit(state.level, currentWord);
+      document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
+      fb.textContent = hits >= 5
+        ? `✦ Выучено (5/5)! ${currentWord.art} ${currentWord.word}`
+        : `✓ ${currentWord.art} ${currentWord.word} (${hits}/5)`;
       flashCard(true);
-      rewardCorrect();
       setTimeout(pickNextWord, 850);
     } else {
-      fb.textContent = `✕ Правильно: ${currentWord.art} ${currentWord.word}`;
+      const hits = recordWordMiss(state.level, currentWord);
+      document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
+      fb.textContent = `✕ Правильно: ${currentWord.art} ${currentWord.word} (${hits}/5)`;
       flashCard(false);
-      penalizeWrong();
     }
   };
 });
@@ -570,6 +703,7 @@ document.getElementById("pullGachaBtn").onclick = pullGacha;
 
 applyTheme();
 updateTopbar();
+updateGachaPityHint();
 renderAllWordViews();
 pickNextWord();
 renderText();
