@@ -1,0 +1,507 @@
+const WORDS = {
+  A1: [
+    { art: "der", word: "Tisch", plural: "Tische", ru: "стол" },
+    { art: "die", word: "Lampe", plural: "Lampen", ru: "лампа" },
+    { art: "das", word: "Buch", plural: "Bücher", ru: "книга" },
+    { art: "der", word: "Stuhl", plural: "Stühle", ru: "стул" },
+    { art: "die", word: "Tür", plural: "Türen", ru: "дверь" },
+    { art: "das", word: "Fenster", plural: "Fenster", ru: "окно" },
+    { art: "der", word: "Tee", plural: "Tees", ru: "чай" },
+    { art: "die", word: "Stadt", plural: "Städte", ru: "город" },
+    { art: "das", word: "Wasser", plural: "Wässer", ru: "вода" },
+    { art: "die", word: "Nacht", plural: "Nächte", ru: "ночь" }
+  ],
+  A2: [
+    { art: "der", word: "Schlüssel", plural: "Schlüssel", ru: "ключ" },
+    { art: "die", word: "Antwort", plural: "Antworten", ru: "ответ" },
+    { art: "das", word: "Geschenk", plural: "Geschenke", ru: "подарок" },
+    { art: "der", word: "Mantel", plural: "Mäntel", ru: "пальто / плащ" },
+    { art: "die", word: "Gefahr", plural: "Gefahren", ru: "опасность" },
+    { art: "das", word: "Geheimnis", plural: "Geheimnisse", ru: "тайна" },
+    { art: "der", word: "Wagen", plural: "Wagen", ru: "машина" },
+    { art: "die", word: "Stimme", plural: "Stimmen", ru: "голос" },
+    { art: "das", word: "Licht", plural: "Lichter", ru: "свет" },
+    { art: "der", word: "Plan", plural: "Pläne", ru: "план" }
+  ],
+  B1: [
+    { art: "die", word: "Entscheidung", plural: "Entscheidungen", ru: "решение" },
+    { art: "der", word: "Eindruck", plural: "Eindrücke", ru: "впечатление" },
+    { art: "das", word: "Vertrauen", plural: "Vertrauen", ru: "доверие" },
+    { art: "die", word: "Bedingung", plural: "Bedingungen", ru: "условие" },
+    { art: "der", word: "Zufall", plural: "Zufälle", ru: "случайность" },
+    { art: "das", word: "Verhalten", plural: "Verhalten", ru: "поведение" },
+    { art: "die", word: "Spur", plural: "Spuren", ru: "след" },
+    { art: "der", word: "Vorteil", plural: "Vorteile", ru: "преимущество" }
+  ],
+  B2: [
+    { art: "die", word: "Wahrnehmung", plural: "Wahrnehmungen", ru: "восприятие" },
+    { art: "der", word: "Zusammenhang", plural: "Zusammenhänge", ru: "взаимосвязь" },
+    { art: "das", word: "Misstrauen", plural: "Misstrauen", ru: "недоверие" },
+    { art: "die", word: "Folge", plural: "Folgen", ru: "последствие" }
+  ],
+  C1: [
+    { art: "die", word: "Gelassenheit", plural: "Gelassenheiten", ru: "невозмутимость" },
+    { art: "das", word: "Verhängnis", plural: "Verhängnisse", ru: "роковое обстоятельство" },
+    { art: "der", word: "Abgrund", plural: "Abgründe", ru: "бездна" }
+  ]
+};
+
+const TEXTS = [
+  {
+    title: "Фан и тишина",
+    de: "Fan öffnet die Tür leise. Er trägt schwarze Handschuhe und trinkt einen warmen Tee.",
+    ru: "Фан тихо открывает дверь. На нём чёрные перчатки, и он пьёт тёплый чай."
+  },
+  {
+    title: "Биань в городе",
+    de: "Xie Bian fährt schnell durch die Stadt, aber neben Seiko bleibt er ruhig und aufmerksam.",
+    ru: "Сё Биань быстро едет по городу, но рядом с Сейко остаётся спокойным и внимательным."
+  },
+  {
+    title: "Отчёт Иллина",
+    de: "Illin bringt einen kurzen Bericht mit. Das Geheimnis bleibt sicher.",
+    ru: "Иллин приносит короткий отчёт. Тайна остаётся в безопасности."
+  }
+];
+
+const GACHA_POOL = [
+  { name: "Машина Бианя", rarity: "Обычное", cls: "", desc: "Быстрый ход по ночным улицам и аккуратная езда рядом с Сейко." },
+  { name: "Чёрные перчатки Фана", rarity: "Обычное", cls: "", desc: "Строгий элемент образа, холодная точность и порядок." },
+  { name: "Досье от Иллина", rarity: "Обычное", cls: "", desc: "Аккуратная записка от помощника с новыми деталями." },
+  { name: "Сё Биань в домашнем", rarity: "Редкое", cls: "r-rare", desc: "Футболка и шорты вместо парадного костюма — редкий спокойный момент." },
+  { name: "Зелёное исцеление", rarity: "Редкое", cls: "r-rare", desc: "Мягкий зелёный отблеск силы Бианя." },
+  { name: "Фан в лаборатории", rarity: "Эпическое", cls: "r-epic", desc: "Реактивы, формулы и абсолютная концентрация химика и врача." },
+  { name: "Сделка с Бианем", rarity: "Эпическое", cls: "r-epic", desc: "Особый трофей за упорную практику." },
+  { name: "Фан с кошачьими ушками", rarity: "Легендарное", cls: "r-legendary", desc: "Абсолютный раритет! Самый редкий образ в твоей коллекции." }
+];
+
+const STORAGE_KEY = "deutsch_lab_v1";
+const todayKey = new Date().toISOString().slice(0, 10);
+
+let state = loadState();
+let currentMode = "article";
+let currentWord = null;
+let currentTextIdx = 0;
+
+function defaultState() {
+  return {
+    level: "A2",
+    known: [],
+    keys: 2,
+    combo: 0,
+    correctSinceKey: 0,
+    inventory: [],
+    dailyDate: todayKey,
+    dailyIds: []
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return { ...defaultState(), ...JSON.parse(raw) };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateTopbar();
+}
+
+// Звуки через Web Audio API
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function playTone(freq, duration = 0.14, type = "sine") {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch {}
+}
+
+function sfxOk() {
+  playTone(587.33, 0.11, "triangle");
+  setTimeout(() => playTone(880, 0.16, "sine"), 70);
+  if (navigator.vibrate) navigator.vibrate(25);
+}
+
+function sfxErr() {
+  playTone(150, 0.22, "sawtooth");
+  if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+}
+
+function speakGerman(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "de-DE";
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+function wordId(lvl, w) {
+  return `${lvl}:${w.word}`;
+}
+
+function ensureDailyWords() {
+  const pool = WORDS[state.level] || WORDS.A2;
+  if (state.dailyDate !== todayKey || state.dailyIds.length === 0) {
+    const candidates = pool.filter(w => !state.known.includes(wordId(state.level, w)));
+    const source = candidates.length >= 5 ? candidates : pool;
+    state.dailyIds = source.slice(0, 5).map(w => wordId(state.level, w));
+    state.dailyDate = todayKey;
+    saveState();
+  }
+}
+
+function updateTopbar() {
+  document.getElementById("statsText").textContent =
+    `Ключи: ${state.keys} · Комбо: x${1 + Math.floor(state.combo / 3)}`;
+  const pct = Math.min(100, (state.combo % 6) * (100 / 6));
+  document.getElementById("comboBar").style.width = `${pct}%`;
+}
+
+function rewardCorrect() {
+  state.combo += 1;
+  state.correctSinceKey += 1;
+  if (state.correctSinceKey >= 2) {
+    state.keys += 1;
+    state.correctSinceKey = 0;
+  }
+  sfxOk();
+  saveState();
+}
+
+function penalizeWrong() {
+  state.combo = 0;
+  sfxErr();
+  saveState();
+}
+
+function flashCard(ok) {
+  const card = document.getElementById("trainCard");
+  card.classList.remove("flash-ok", "flash-err");
+  void card.offsetWidth;
+  card.classList.add(ok ? "flash-ok" : "flash-err");
+}
+
+function renderDaily() {
+  ensureDailyWords();
+  const list = document.getElementById("dailyList");
+  list.innerHTML = "";
+  const pool = WORDS[state.level] || WORDS.A2;
+  const items = pool.filter(w => state.dailyIds.includes(wordId(state.level, w)));
+  let knownCount = 0;
+
+  items.forEach(w => {
+    const id = wordId(state.level, w);
+    const isKnown = state.known.includes(id);
+    if (isKnown) knownCount += 1;
+
+    const row = document.createElement("div");
+    row.className = "word-item" + (isKnown ? " known" : "");
+    row.innerHTML = `
+      <div>
+        <div><strong>${w.art} ${w.word}</strong> <span class="muted">(${w.plural})</span></div>
+        <div class="muted">${w.ru}</div>
+      </div>
+      <div class="row-between">
+        <button class="btn-ghost" data-speak="${w.art} ${w.word}">🔊</button>
+        <button class="btn-success" data-know="${id}">${isKnown ? "Выучено" : "Знаю"}</button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+
+  document.getElementById("dailyCounter").textContent = `${knownCount} / ${items.length}`;
+
+  list.querySelectorAll("[data-speak]").forEach(btn => {
+    btn.onclick = () => speakGerman(btn.dataset.speak);
+  });
+
+  list.querySelectorAll("[data-know]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.know;
+      if (!state.known.includes(id)) {
+        state.known.push(id);
+        state.keys += 1;
+        sfxOk();
+        saveState();
+        renderDaily();
+      }
+    };
+  });
+}
+
+function pickNextWord() {
+  const pool = WORDS[state.level] || WORDS.A2;
+  const unknown = pool.filter(w => !state.known.includes(wordId(state.level, w)));
+  const src = unknown.length > 0 ? unknown : pool;
+  currentWord = src[Math.floor(Math.random() * src.length)];
+
+  document.getElementById("trainLevelBadge").textContent = state.level;
+  document.getElementById("trainFeedback").textContent = "";
+  document.getElementById("answerInput").value = "";
+
+  const artGrid = document.getElementById("articleChoices");
+  const inputBox = document.getElementById("inputBox");
+
+  if (currentMode === "article") {
+    artGrid.classList.remove("hidden");
+    inputBox.classList.add("hidden");
+    document.getElementById("trainPrompt").textContent = `___ ${currentWord.word}`;
+    document.getElementById("trainSub").textContent = currentWord.ru;
+  } else if (currentMode === "full") {
+    artGrid.classList.add("hidden");
+    inputBox.classList.remove("hidden");
+    document.getElementById("trainPrompt").textContent = currentWord.ru;
+    document.getElementById("trainSub").textContent = "Введи артикль и слово (например: der Tisch)";
+  } else if (currentMode === "translate") {
+    artGrid.classList.add("hidden");
+    inputBox.classList.remove("hidden");
+    document.getElementById("trainPrompt").textContent = `${currentWord.art} ${currentWord.word}`;
+    document.getElementById("trainSub").textContent = "Введи перевод на русском";
+  } else if (currentMode === "plural") {
+    artGrid.classList.add("hidden");
+    inputBox.classList.remove("hidden");
+    document.getElementById("trainPrompt").textContent = `${currentWord.art} ${currentWord.word}`;
+    document.getElementById("trainSub").textContent = "Напиши форму множественного числа";
+  }
+}
+
+function checkTextAnswer() {
+  const raw = document.getElementById("answerInput").value.trim().toLowerCase();
+  const fb = document.getElementById("trainFeedback");
+  if (!raw || !currentWord) return;
+
+  let ok = false;
+  let rightText = "";
+
+  if (currentMode === "full") {
+    rightText = `${currentWord.art} ${currentWord.word}`;
+    ok = raw === rightText.toLowerCase();
+  } else if (currentMode === "translate") {
+    rightText = currentWord.ru;
+    const variants = currentWord.ru.toLowerCase().split("/").map(s => s.trim());
+    ok = variants.includes(raw);
+  } else if (currentMode === "plural") {
+    rightText = `die ${currentWord.plural}`;
+    ok = raw === currentWord.plural.toLowerCase() || raw === rightText.toLowerCase();
+  }
+
+  if (ok) {
+    fb.textContent = `Верно! (${rightText})`;
+    flashCard(true);
+    rewardCorrect();
+  } else {
+    fb.textContent = `Не совсем. Правильно: ${rightText}`;
+    flashCard(false);
+    penalizeWrong();
+  }
+}
+
+function renderText() {
+  const t = TEXTS[currentTextIdx % TEXTS.length];
+  document.getElementById("readTitle").textContent = t.title;
+  document.getElementById("readText").innerHTML = t.de
+    .split(/\s+/)
+    .map(w => `<span class="word-tok">${w}</span>`)
+    .join(" ");
+  document.getElementById("readTranslation").textContent = t.ru;
+  document.getElementById("spokenResult").textContent = "";
+}
+
+function startSpeechCheck() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById("micStatus");
+  const outEl = document.getElementById("spokenResult");
+
+  if (!SR) {
+    outEl.textContent = "Распознавание речи не поддерживается в этом браузере.";
+    return;
+  }
+
+  const rec = new SR();
+  rec.lang = "de-DE";
+  rec.interimResults = false;
+  statusEl.textContent = "Слушаю...";
+
+  rec.onresult = (e) => {
+    const heard = e.results[0][0].transcript.toLowerCase();
+    const tokens = Array.from(document.querySelectorAll("#readText .word-tok"));
+    let hit = 0;
+
+    tokens.forEach(tok => {
+      const clean = tok.textContent.replace(/[.,!?;:]/g, "").toLowerCase();
+      tok.classList.remove("ok", "miss");
+      if (heard.includes(clean)) {
+        tok.classList.add("ok");
+        hit += 1;
+      } else {
+        tok.classList.add("miss");
+      }
+    });
+
+    outEl.textContent = `Распознано слов: ${hit} из ${tokens.length}. Ты сказала: «${e.results[0][0].transcript}»`;
+    statusEl.textContent = "Готово";
+    if (hit > 0) {
+      state.keys += 1;
+      sfxOk();
+      saveState();
+    }
+  };
+
+  rec.onerror = () => {
+    statusEl.textContent = "Ошибка микрофона";
+    sfxErr();
+  };
+
+  rec.onend = () => {
+    if (statusEl.textContent === "Слушаю...") statusEl.textContent = "Готово";
+  };
+
+  rec.start();
+}
+
+function pullGacha() {
+  const stage = document.getElementById("gachaStage");
+  if (state.keys < 1) {
+    stage.className = "gacha-stage";
+    document.getElementById("gachaRarity").textContent = "НЕ ХВАТАЕТ КЛЮЧЕЙ";
+    document.getElementById("gachaTitle").textContent = "Нужен 1 ключ";
+    document.getElementById("gachaDesc").textContent = "Ответь правильно 2 раза или нажми «Знаю» на слове.";
+    sfxErr();
+    return;
+  }
+
+  state.keys -= 1;
+  const roll = Math.random();
+  let chosen;
+  if (roll < 0.05) {
+    chosen = GACHA_POOL.find(x => x.rarity === "Легендарное");
+  } else if (roll < 0.22) {
+    const epics = GACHA_POOL.filter(x => x.rarity === "Эпическое");
+    chosen = epics[Math.floor(Math.random() * epics.length)];
+  } else if (roll < 0.52) {
+    const rares = GACHA_POOL.filter(x => x.rarity === "Редкое");
+    chosen = rares[Math.floor(Math.random() * rares.length)];
+  } else {
+    const commons = GACHA_POOL.filter(x => x.rarity === "Обычное");
+    chosen = commons[Math.floor(Math.random() * commons.length)];
+  }
+
+  if (!state.inventory.includes(chosen.name)) {
+    state.inventory.push(chosen.name);
+  }
+
+  stage.className = `gacha-stage ${chosen.cls}`;
+  document.getElementById("gachaRarity").textContent = chosen.rarity.toUpperCase();
+  document.getElementById("gachaTitle").textContent = chosen.name;
+  document.getElementById("gachaDesc").textContent = chosen.desc;
+
+  sfxOk();
+  saveState();
+  renderInventory();
+}
+
+function renderInventory() {
+  document.getElementById("invCount").textContent = state.inventory.length;
+  const box = document.getElementById("inventoryList");
+  box.innerHTML = "";
+  state.inventory.forEach(item => {
+    const chip = document.createElement("div");
+    chip.className = "inv-chip";
+    chip.textContent = item;
+    box.appendChild(chip);
+  });
+}
+
+// Навигация и события
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
+  };
+});
+
+document.getElementById("levelSelect").value = state.level;
+document.getElementById("levelSelect").onchange = (e) => {
+  state.level = e.target.value;
+  state.dailyIds = [];
+  saveState();
+  renderDaily();
+  pickNextWord();
+};
+
+document.querySelectorAll(".pill").forEach(pill => {
+  pill.onclick = () => {
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    currentMode = pill.dataset.mode;
+    pickNextWord();
+  };
+});
+
+document.querySelectorAll(".art-btn").forEach(btn => {
+  btn.onclick = () => {
+    if (!currentWord) return;
+    const picked = btn.dataset.art;
+    const fb = document.getElementById("trainFeedback");
+    if (picked === currentWord.art) {
+      fb.textContent = `Точно! ${currentWord.art} ${currentWord.word} — ${currentWord.ru}`;
+      flashCard(true);
+      rewardCorrect();
+    } else {
+      fb.textContent = `Ошибочка: правильно «${currentWord.art} ${currentWord.word}»`;
+      flashCard(false);
+      penalizeWrong();
+    }
+  };
+});
+
+document.getElementById("checkBtn").onclick = checkTextAnswer;
+document.getElementById("speakTrainBtn").onclick = () => {
+  if (currentWord) speakGerman(`${currentWord.art} ${currentWord.word}`);
+};
+
+document.getElementById("knowBtn").onclick = () => {
+  if (!currentWord) return;
+  const id = wordId(state.level, currentWord);
+  if (!state.known.includes(id)) {
+    state.known.push(id);
+    state.keys += 1;
+    sfxOk();
+    saveState();
+    renderDaily();
+  }
+  pickNextWord();
+};
+
+document.getElementById("nextTrainBtn").onclick = pickNextWord;
+document.getElementById("nextTextBtn").onclick = () => {
+  currentTextIdx += 1;
+  renderText();
+};
+document.getElementById("micBtn").onclick = startSpeechCheck;
+document.getElementById("pullGachaBtn").onclick = pullGacha;
+
+// Старт
+updateTopbar();
+renderDaily();
+pickNextWord();
+renderText();
+renderInventory();

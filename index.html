@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1117" />
+  <title>Deutsch Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>DEUTSCH LAB</h1>
+        <div class="sub" id="statsText">Ключи: 0 · Комбо: x1</div>
+      </div>
+      <select id="levelSelect" aria-label="Уровень">
+        <option value="A1">A1</option>
+        <option value="A2" selected>A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+      </select>
+    </header>
+
+    <div class="combo-wrap">
+      <div class="combo-bar" id="comboBar"></div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="daily">5 слов дня</button>
+      <button class="tab" data-tab="train">Тренировка</button>
+      <button class="tab" data-tab="read">Чтение вслух</button>
+      <button class="tab" data-tab="gacha">Гача</button>
+    </nav>
+
+    <!-- ВКЛАДКА 1: 5 СЛОВ ДНЯ -->
+    <section id="tab-daily" class="panel active">
+      <div class="card">
+        <div class="row-between">
+          <h2>5 слов сегодняшнего дня</h2>
+          <span class="badge" id="dailyCounter">0 / 5</span>
+        </div>
+        <p class="muted">Нажимай «Озвучить», чтобы послушать, или «Знаю», чтобы отметить слово изученным.</p>
+        <div id="dailyList" class="word-list"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ТРЕНИРОВКА -->
+    <section id="tab-train" class="panel">
+      <div class="mode-pills" id="modePills">
+        <button class="pill active" data-mode="article">Артикль</button>
+        <button class="pill" data-mode="full">Слово + артикль</button>
+        <button class="pill" data-mode="translate">Перевод</button>
+        <button class="pill" data-mode="plural">Мн. число</button>
+      </div>
+
+      <div class="card flashcard" id="trainCard">
+        <div class="row-between">
+          <span class="badge" id="trainLevelBadge">A2</span>
+          <button class="btn-ghost" id="speakTrainBtn">🔊 Озвучить</button>
+        </div>
+
+        <div class="prompt-main" id="trainPrompt">...</div>
+        <div class="prompt-sub" id="trainSub">...</div>
+
+        <div id="articleChoices" class="article-grid">
+          <button class="art-btn art-der" data-art="der">der</button>
+          <button class="art-btn art-die" data-art="die">die</button>
+          <button class="art-btn art-das" data-art="das">das</button>
+          <button class="art-btn art-pl" data-art="die (Pl.)">die (Pl.)</button>
+        </div>
+
+        <div id="inputBox" class="input-box hidden">
+          <input type="text" id="answerInput" placeholder="Введи ответ..." autocomplete="off" />
+          <button class="btn-primary" id="checkBtn">Проверить</button>
+        </div>
+
+        <div class="feedback" id="trainFeedback"></div>
+
+        <div class="card-actions">
+          <button class="btn-success" id="knowBtn">✓ Знаю</button>
+          <button class="btn-secondary" id="nextTrainBtn">Дальше →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ЧТЕНИЕ ВСЛУХ -->
+    <section id="tab-read" class="panel">
+      <div class="card">
+        <div class="row-between">
+          <h2 id="readTitle">Сюжетный текст</h2>
+          <button class="btn-ghost" id="nextTextBtn">Следующий текст</button>
+        </div>
+        <div id="readText" class="read-box"></div>
+        <div id="readTranslation" class="muted small-top"></div>
+
+        <div class="card-actions top-gap">
+          <button class="btn-primary" id="micBtn">🎤 Читать вслух</button>
+          <span class="badge" id="micStatus">Готов</span>
+        </div>
+        <div id="spokenResult" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ГАЧА -->
+    <section id="tab-gacha" class="panel">
+      <div class="card center">
+        <h2>Крутка образов</h2>
+        <p class="muted">Нужен 1 ключ (даётся за каждые 2 правильных ответа или за кнопку «Знаю»).</p>
+
+        <div class="gacha-stage" id="gachaStage">
+          <div class="rarity-tag" id="gachaRarity">ОЖИДАНИЕ</div>
+          <div class="gacha-title" id="gachaTitle">Нажми «Крутить»</div>
+          <div class="gacha-desc" id="gachaDesc">В пуле есть обычные дропы и редчайший Фан с кошачьими ушками.</div>
+        </div>
+
+        <button class="btn-primary big-btn" id="pullGachaBtn">✦ Крутить (1 ключ)</button>
+
+        <h3 class="left small-top">Коллекция (<span id="invCount">0</span>)</h3>
+        <div id="inventoryList" class="inv-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
