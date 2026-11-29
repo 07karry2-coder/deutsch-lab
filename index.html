@@ -9,22 +9,22 @@
 </head>
 <body class="theme-fan">
   <div class="app">
-    <!-- �������������� ������������ -->
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="topbar">
       <div class="brand">
         <div class="logo-dot"></div>
         <div>
           <h1>DEUTSCH LAB</h1>
           <div class="stats-line">
-            <span class="chip-stat">�9�7 <b id="keyCount">0</b></span>
-            <span class="chip-stat">�7�3 <b id="comboText">x1</b></span>
+            <span class="chip-stat">🔑 <b id="keyCount">0</b></span>
+            <span class="chip-stat">⚡ <b id="comboText">x1</b></span>
           </div>
         </div>
       </div>
 
       <div class="top-controls">
-        <button class="icon-btn" id="themeToggleBtn" title="���ާ֧ߧڧ�� ���ڧݧ�">�9�6</button>
-        <select id="levelSelect" aria-label="�����ӧ֧ߧ�">
+        <button class="icon-btn" id="themeToggleBtn" title="Сменить стиль">🎨</button>
+        <select id="levelSelect" aria-label="Уровень">
           <option value="A1">A1</option>
           <option value="A2" selected>A2</option>
           <option value="B1">B1</option>
@@ -34,70 +34,70 @@
       </div>
     </header>
 
-    <!-- �������������� ���������� -->
+    <!-- ПОЛОСКА КОМБО -->
     <div class="combo-track">
       <div class="combo-fill" id="comboBar"></div>
     </div>
 
-    <!-- ������������ �������������� ������������������ -->
+    <!-- БАННЕР РЕАКЦИИ ПЕРСОНАЖА -->
     <div class="mentor-banner" id="mentorBanner">
-      <div class="mentor-avatar" id="mentorAvatar">��</div>
+      <div class="mentor-avatar" id="mentorAvatar">Ф</div>
       <div class="mentor-body">
-        <div class="mentor-name" id="mentorName">���ѧ� ����٧�</div>
-        <div class="mentor-quote" id="mentorQuote">���ѧ�ߧק�, �ݧ��ڧ�. ������ ��ݧ�� �ߧ� ��֧ԧ�էߧ� ��ا� �ԧ���ӧ�.</div>
+        <div class="mentor-name" id="mentorName">Фан Уцзю</div>
+        <div class="mentor-quote" id="mentorQuote">Начнём, лучик. Пять слов на сегодня уже готовы.</div>
       </div>
     </div>
 
-    <!-- �������������� 1: 5 �������� ������ -->
+    <!-- ВКЛАДКА 1: 5 СЛОВ ДНЯ -->
     <main class="content">
       <section id="tab-daily" class="panel active">
         <div class="section-head">
           <div>
-            <h2>5 ��ݧ�� �էߧ�</h2>
-            <p class="muted">����ާ֧�ѧ� �0�0���ߧѧ��0�3, ����ҧ� �٧ѧҧڧ�ѧ�� �ܧݧ���</p>
+            <h2>5 слов дня</h2>
+            <p class="muted">Отмечай «Знаю», чтобы забирать ключи</p>
           </div>
           <div class="ring-badge" id="dailyCounter">0/5</div>
         </div>
         <div id="dailyList" class="word-stack"></div>
       </section>
 
-      <!-- �������������� 2: �������������� -->
+      <!-- ВКЛАДКА 2: СЛОВАРЬ -->
       <section id="tab-dict" class="panel">
         <div class="section-head">
           <div>
-            <h2 id="dictHeader">A2: �ڧ٧��֧ߧ� 0/200</h2>
-            <p class="muted" id="dictLoadedBadge">�� �ҧѧ٧� ��֧ۧ�ѧ�: 0 ��ݧ��</p>
+            <h2 id="dictHeader">A2: изучено 0/200</h2>
+            <p class="muted" id="dictLoadedBadge">В базе сейчас: 0 слов</p>
           </div>
         </div>
 
         <div class="search-box">
-          <span class="search-ico">�9�3</span>
-          <input type="text" id="dictSearch" placeholder="���ѧۧ�� ��ݧ�ӧ� �ڧݧ� ��֧�֧ӧ��..." autocomplete="off" />
-          <button class="clear-btn" id="clearSearchBtn">�7�9</button>
+          <span class="search-ico">🔍</span>
+          <input type="text" id="dictSearch" placeholder="Найти слово или перевод..." autocomplete="off" />
+          <button class="clear-btn" id="clearSearchBtn">✕</button>
         </div>
 
         <div class="segmented" id="dictFilters">
-          <button class="seg-btn active" data-filter="all">�����</button>
-          <button class="seg-btn" data-filter="unknown">����ڧ��</button>
-          <button class="seg-btn" data-filter="known">�������֧ߧ�</button>
+          <button class="seg-btn active" data-filter="all">Все</button>
+          <button class="seg-btn" data-filter="unknown">Учить</button>
+          <button class="seg-btn" data-filter="known">Выучены</button>
         </div>
 
         <div id="dictList" class="word-stack"></div>
       </section>
 
-      <!-- �������������� 3: �������������������� -->
+      <!-- ВКЛАДКА 3: ТРЕНИРОВКА -->
       <section id="tab-train" class="panel">
         <div class="mode-scroll" id="modePills">
-          <button class="mode-chip active" data-mode="article">�9�3 �����ڧܧݧ�</button>
-          <button class="mode-chip" data-mode="full">�7�1�1�5 ���ݧ�ӧ� + �ѧ��ڧܧݧ�</button>
-          <button class="mode-chip" data-mode="translate">�9�3�9�6 ���֧�֧ӧ��</button>
-          <button class="mode-chip" data-mode="plural">�9�4 ����. ��ڧ�ݧ�</button>
+          <button class="mode-chip active" data-mode="article">🎯 Артикль</button>
+          <button class="mode-chip" data-mode="full">✍️ Слово + артикль</button>
+          <button class="mode-chip" data-mode="translate">🇷🇺 Перевод</button>
+          <button class="mode-chip" data-mode="plural">🔢 Мн. число</button>
         </div>
 
         <div class="trainer-card" id="trainCard">
           <div class="card-top">
             <span class="lvl-pill" id="trainLevelBadge">A2</span>
-            <button class="audio-pill" id="speakTrainBtn">�9�0 �����ݧ��ѧ��</button>
+            <button class="audio-pill" id="speakTrainBtn">🔊 Послушать</button>
           </div>
 
           <div class="word-stage">
@@ -106,34 +106,34 @@
           </div>
 
           <div id="articleChoices" class="art-pad">
-            <button class="art-key k-der" data-art="der"><span>der</span><small>�ާ��.</small></button>
-            <button class="art-key k-die" data-art="die"><span>die</span><small>�ا֧�.</small></button>
-            <button class="art-key k-das" data-art="das"><span>das</span><small>���֧�.</small></button>
-            <button class="art-key k-pl" data-art="die (Pl.)"><span>die (Pl.)</span><small>�ާ�.��.</small></button>
+            <button class="art-key k-der" data-art="der"><span>der</span><small>муж.</small></button>
+            <button class="art-key k-die" data-art="die"><span>die</span><small>жен.</small></button>
+            <button class="art-key k-das" data-art="das"><span>das</span><small>сред.</small></button>
+            <button class="art-key k-pl" data-art="die (Pl.)"><span>die (Pl.)</span><small>мн.ч.</small></button>
           </div>
 
           <div id="inputBox" class="type-pad hidden">
-            <input type="text" id="answerInput" placeholder="���ӧ֧է� ���ӧ֧�..." autocomplete="off" />
-            <button class="btn-main" id="checkBtn">�����ӧ֧�ڧ��</button>
+            <input type="text" id="answerInput" placeholder="Введи ответ..." autocomplete="off" />
+            <button class="btn-main" id="checkBtn">Проверить</button>
           </div>
 
           <div class="result-toast" id="trainFeedback"></div>
 
           <div class="bottom-actions">
-            <button class="btn-know-big" id="knowBtn">�7�7 ���ا� �٧ߧѧ�</button>
-            <button class="btn-skip" id="nextTrainBtn">���������ڧ�� ��</button>
+            <button class="btn-know-big" id="knowBtn">✓ Уже знаю</button>
+            <button class="btn-skip" id="nextTrainBtn">Пропустить →</button>
           </div>
         </div>
       </section>
 
-      <!-- �������������� 4: ������������ ���������� -->
+      <!-- ВКЛАДКА 4: ЧТЕНИЕ ВСЛУХ -->
       <section id="tab-read" class="panel">
         <div class="section-head">
           <div>
-            <h2 id="readTitle">����ا֧�ߧ��� ��֧ܧ��</h2>
-            <p class="muted">���ڧ�ѧ� �ӧ�ݧ�� �էݧ� ��ܧ������ �� ��֧�ܧ����</p>
+            <h2 id="readTitle">Сюжетный текст</h2>
+            <p class="muted">Читай вслух для скорости и четкости</p>
           </div>
-          <button class="btn-pill" id="nextTextBtn">�����ԧ�� �6�7</button>
+          <button class="btn-pill" id="nextTextBtn">Другой ↻</button>
         </div>
 
         <div class="story-card">
@@ -141,54 +141,54 @@
           <div id="readTranslation" class="story-ru"></div>
         </div>
 
-        <button class="btn-main full-width top-space" id="micBtn">�9�2 ���ѧ�ѧ�� ���֧ߧڧ� �ӧ�ݧ��</button>
+        <button class="btn-main full-width top-space" id="micBtn">🎤 Начать чтение вслух</button>
         <div class="mic-bar">
-          <span class="badge-soft" id="micStatus">���ڧܧ����� �ԧ����</span>
-          <button class="btn-pill" id="speakStoryBtn">�9�0 ���٧ӧ��ڧ�� ��֧ܧ��</button>
+          <span class="badge-soft" id="micStatus">Микрофон готов</span>
+          <button class="btn-pill" id="speakStoryBtn">🔊 Озвучить текст</button>
         </div>
         <div id="spokenResult" class="result-toast"></div>
       </section>
 
-      <!-- �������������� 5: �������� -->
+      <!-- ВКЛАДКА 5: ГАЧА -->
       <section id="tab-gacha" class="panel">
         <div class="gacha-hero" id="gachaStage">
-          <div class="rarity-pill" id="gachaRarity">������������������ ��������������</div>
-          <div class="gacha-art-icon" id="gachaIcon">�7�6</div>
-          <div class="gacha-name" id="gachaTitle">��������ѧ� ��էѧ��</div>
-          <div class="gacha-text" id="gachaDesc">1 �ܧݧ�� = 1 �ܧ���ܧ�. ���ߧ����: ���ѧ�ڧߧ� ���ڧѧߧ�, ���� ���ڧѧߧ� �� �է�ާѧ�ߧ֧� �� ��֧է�ѧۧ�ڧ� ���ѧ� �� �ܧ��ѧ��ڧާ� ���ܧѧާ�.</div>
+          <div class="rarity-pill" id="gachaRarity">КОЛЛЕКЦИЯ ОБРАЗОВ</div>
+          <div class="gacha-art-icon" id="gachaIcon">✦</div>
+          <div class="gacha-name" id="gachaTitle">Испытай удачу</div>
+          <div class="gacha-text" id="gachaDesc">1 ключ = 1 крутка. Внутри: Машина Бианя, Сё Биань в домашнем и редчайший Фан с кошачьими ушками.</div>
         </div>
 
-        <button class="btn-gacha" id="pullGachaBtn">�7�6 ������ڧ�� �٧� 1 �ܧݧ��</button>
+        <button class="btn-gacha" id="pullGachaBtn">✦ Крутить за 1 ключ</button>
 
         <div class="section-head top-space">
-          <h3>�����ҧڧ�ѧ� �ܧ�ݧݧ֧ܧ�ڧ�</h3>
-          <span class="badge-soft" id="invCount">0 ���.</span>
+          <h3>Выбитая коллекция</h3>
+          <span class="badge-soft" id="invCount">0 шт.</span>
         </div>
         <div id="inventoryList" class="inv-grid"></div>
       </section>
     </main>
 
-    <!-- ������������ ������������������ ������ �������������� ���������� -->
+    <!-- НИЖНЯЯ НАВИГАЦИЯ ПОД БОЛЬШОЙ ПАЛЕЦ -->
     <nav class="dock">
       <button class="dock-btn active" data-tab="daily">
-        <span class="dock-ico">�9�7</span>
-        <span>5 ��ݧ��</span>
+        <span class="dock-ico">🔥</span>
+        <span>5 слов</span>
       </button>
       <button class="dock-btn" data-tab="dict">
-        <span class="dock-ico">�9�2</span>
-        <span>���ݧ�ӧѧ��</span>
+        <span class="dock-ico">📚</span>
+        <span>Словарь</span>
       </button>
       <button class="dock-btn" data-tab="train">
-        <span class="dock-ico">�7�3</span>
-        <span>����֧ߧڧߧ�</span>
+        <span class="dock-ico">⚡</span>
+        <span>Тренинг</span>
       </button>
       <button class="dock-btn" data-tab="read">
-        <span class="dock-ico">�9�1�1�5</span>
-        <span>����֧ߧڧ�</span>
+        <span class="dock-ico">🎙️</span>
+        <span>Чтение</span>
       </button>
       <button class="dock-btn" data-tab="gacha">
-        <span class="dock-ico">�9�7</span>
-        <span>���ѧ��</span>
+        <span class="dock-ico">🎁</span>
+        <span>Гача</span>
       </button>
     </nav>
   </div>
