@@ -12,9 +12,9 @@
     <header class="topbar">
       <div>
         <h1>DEUTSCH LAB</h1>
-        <div class="sub" id="statsText">Ключи: 0 · Комбо: x1</div>
+        <div class="sub" id="statsText">袣谢褞褔懈: 0 路 袣芯屑斜芯: x1</div>
       </div>
-      <select id="levelSelect" aria-label="Уровень">
+      <select id="levelSelect" aria-label="校褉芯胁械薪褜">
         <option value="A1">A1</option>
         <option value="A2" selected>A2</option>
         <option value="B1">B1</option>
@@ -28,61 +28,58 @@
     </div>
 
     <nav class="tabs">
-      <button class="tab active" data-tab="daily">5 слов дня</button>
-      <button class="tab" data-tab="dict">Словарь</button>
-      <button class="tab" data-tab="train">Тренировка</button>
-      <button class="tab" data-tab="read">Чтение</button>
-      <button class="tab" data-tab="gacha">Гача</button>
+      <button class="tab active" data-tab="daily">5 褋谢芯胁 写薪褟</button>
+      <button class="tab" data-tab="dict">小谢芯胁邪褉褜</button>
+      <button class="tab" data-tab="train">孝褉械薪懈褉芯胁泻邪</button>
+      <button class="tab" data-tab="read">效褌械薪懈械</button>
+      <button class="tab" data-tab="gacha">袚邪褔邪</button>
     </nav>
 
-    <!-- ВКЛАДКА 1: 5 СЛОВ ДНЯ -->
     <section id="tab-daily" class="panel active">
       <div class="card">
         <div class="row-between">
-          <h2>5 слов сегодняшнего дня</h2>
+          <h2>5 褋谢芯胁 褋械谐芯写薪褟褕薪械谐芯 写薪褟</h2>
           <span class="badge" id="dailyCounter">0 / 5</span>
         </div>
-        <p class="muted">Нажимай «🔊», чтобы послушать, или «Знаю», чтобы отметить слово изученным.</p>
+        <p class="muted">袧邪卸懈屑邪泄 芦馃攰禄, 褔褌芯斜褘 锌芯褋谢褍褕邪褌褜, 懈谢懈 芦袟薪邪褞禄, 褔褌芯斜褘 芯褌屑械褌懈褌褜 褋谢芯胁芯 懈蟹褍褔械薪薪褘屑.</p>
         <div id="dailyList" class="word-list"></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 2: СЛОВАРЬ -->
     <section id="tab-dict" class="panel">
       <div class="card">
         <div class="row-between">
-          <h2 id="dictHeader">A1: изучено 0/150</h2>
-          <span class="badge" id="dictLoadedBadge">В базе: 0</span>
+          <h2 id="dictHeader">A1: 懈蟹褍褔械薪芯 0/150</h2>
+          <span class="badge" id="dictLoadedBadge">袙 斜邪蟹械: 0</span>
         </div>
 
         <div class="search-row">
-          <input type="text" id="dictSearch" placeholder="Поиск по слову или переводу..." autocomplete="off" />
-          <button class="btn-secondary" id="clearSearchBtn">✕</button>
+          <input type="text" id="dictSearch" placeholder="袩芯懈褋泻 锌芯 褋谢芯胁褍 懈谢懈 锌械褉械胁芯写褍..." autocomplete="off" />
+          <button class="btn-secondary" id="clearSearchBtn">鉁�</button>
         </div>
 
         <div class="filter-pills" id="dictFilters">
-          <button class="pill active" data-filter="all">Все</button>
-          <button class="pill" data-filter="unknown">Не выучены</button>
-          <button class="pill" data-filter="known">Выучены</button>
+          <button class="pill active" data-filter="all">袙褋械</button>
+          <button class="pill" data-filter="unknown">袧械 胁褘褍褔械薪褘</button>
+          <button class="pill" data-filter="known">袙褘褍褔械薪褘</button>
         </div>
 
         <div id="dictList" class="word-list"></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: ТРЕНИРОВКА -->
     <section id="tab-train" class="panel">
       <div class="mode-pills" id="modePills">
-        <button class="pill active" data-mode="article">Артикль</button>
-        <button class="pill" data-mode="full">Слово + артикль</button>
-        <button class="pill" data-mode="translate">Перевод</button>
-        <button class="pill" data-mode="plural">Мн. число</button>
+        <button class="pill active" data-mode="article">袗褉褌懈泻谢褜</button>
+        <button class="pill" data-mode="full">小谢芯胁芯 + 邪褉褌懈泻谢褜</button>
+        <button class="pill" data-mode="translate">袩械褉械胁芯写</button>
+        <button class="pill" data-mode="plural">袦薪. 褔懈褋谢芯</button>
       </div>
 
       <div class="card flashcard" id="trainCard">
         <div class="row-between">
           <span class="badge" id="trainLevelBadge">A2</span>
-          <button class="btn-ghost" id="speakTrainBtn">🔊 Озвучить</button>
+          <button class="btn-ghost" id="speakTrainBtn">馃攰 袨蟹胁褍褔懈褌褜</button>
         </div>
 
         <div class="prompt-main" id="trainPrompt">...</div>
@@ -96,52 +93,50 @@
         </div>
 
         <div id="inputBox" class="input-box hidden">
-          <input type="text" id="answerInput" placeholder="Введи ответ..." autocomplete="off" />
-          <button class="btn-primary" id="checkBtn">Проверить</button>
+          <input type="text" id="answerInput" placeholder="袙胁械写懈 芯褌胁械褌..." autocomplete="off" />
+          <button class="btn-primary" id="checkBtn">袩褉芯胁械褉懈褌褜</button>
         </div>
 
         <div class="feedback" id="trainFeedback"></div>
 
         <div class="card-actions">
-          <button class="btn-success" id="knowBtn">✓ Знаю</button>
-          <button class="btn-secondary" id="nextTrainBtn">Дальше →</button>
+          <button class="btn-success" id="knowBtn">鉁� 袟薪邪褞</button>
+          <button class="btn-secondary" id="nextTrainBtn">袛邪谢褜褕械 鈫�</button>
         </div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 4: ЧТЕНИЕ ВСЛУХ -->
     <section id="tab-read" class="panel">
       <div class="card">
         <div class="row-between">
-          <h2 id="readTitle">Сюжетный текст</h2>
-          <button class="btn-ghost" id="nextTextBtn">Следующий текст</button>
+          <h2 id="readTitle">小褞卸械褌薪褘泄 褌械泻褋褌</h2>
+          <button class="btn-ghost" id="nextTextBtn">小谢械写褍褞褖懈泄 褌械泻褋褌</button>
         </div>
         <div id="readText" class="read-box"></div>
         <div id="readTranslation" class="muted small-top"></div>
 
         <div class="card-actions top-gap">
-          <button class="btn-primary" id="micBtn">🎤 Читать вслух</button>
-          <span class="badge" id="micStatus">Готов</span>
+          <button class="btn-primary" id="micBtn">馃帳 效懈褌邪褌褜 胁褋谢褍褏</button>
+          <span class="badge" id="micStatus">袚芯褌芯胁</span>
         </div>
         <div id="spokenResult" class="feedback"></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 5: ГАЧА -->
     <section id="tab-gacha" class="panel">
       <div class="card center">
-        <h2>Крутка образов</h2>
-        <p class="muted">Нужен 1 ключ (даётся за каждые 2 правильных ответа или за кнопку «Знаю»).</p>
+        <h2>袣褉褍褌泻邪 芯斜褉邪蟹芯胁</h2>
+        <p class="muted">袧褍卸械薪 1 泻谢褞褔 (写邪褢褌褋褟 蟹邪 泻邪卸写褘械 2 锌褉邪胁懈谢褜薪褘褏 芯褌胁械褌邪 懈谢懈 蟹邪 泻薪芯锌泻褍 芦袟薪邪褞禄).</p>
 
         <div class="gacha-stage" id="gachaStage">
-          <div class="rarity-tag" id="gachaRarity">ОЖИДАНИЕ</div>
-          <div class="gacha-title" id="gachaTitle">Нажми «Крутить»</div>
-          <div class="gacha-desc" id="gachaDesc">В пуле есть обычные дропы и редчайший Фан с кошачьими ушками.</div>
+          <div class="rarity-tag" id="gachaRarity">袨袞袠袛袗袧袠袝</div>
+          <div class="gacha-title" id="gachaTitle">袧邪卸屑懈 芦袣褉褍褌懈褌褜禄</div>
+          <div class="gacha-desc" id="gachaDesc">袙 锌褍谢械 械褋褌褜 芯斜褘褔薪褘械 写褉芯锌褘 懈 褉械写褔邪泄褕懈泄 肖邪薪 褋 泻芯褕邪褔褜懈屑懈 褍褕泻邪屑懈.</div>
         </div>
 
-        <button class="btn-primary big-btn" id="pullGachaBtn">✦ Крутить (1 ключ)</button>
+        <button class="btn-primary big-btn" id="pullGachaBtn">鉁� 袣褉褍褌懈褌褜 (1 泻谢褞褔)</button>
 
-        <h3 class="left small-top">Коллекция (<span id="invCount">0</span>)</h3>
+        <h3 class="left small-top">袣芯谢谢械泻褑懈褟 (<span id="invCount">0</span>)</h3>
         <div id="inventoryList" class="inv-list"></div>
       </div>
     </section>
