@@ -1,86 +1,3 @@
-const LEVEL_TARGETS = {
-  A1: 150,
-  A2: 200,
-  B1: 250,
-  B2: 300,
-  C1: 350
-};
-
-const WORDS = {
-  A1: [
-    { art: "der", word: "Tisch", plural: "Tische", ru: "стол" },
-    { art: "die", word: "Lampe", plural: "Lampen", ru: "лампа" },
-    { art: "das", word: "Buch", plural: "Bücher", ru: "книга" },
-    { art: "der", word: "Stuhl", plural: "Stühle", ru: "стул" },
-    { art: "die", word: "Tür", plural: "Türen", ru: "дверь" },
-    { art: "das", word: "Fenster", plural: "Fenster", ru: "окно" },
-    { art: "der", word: "Tee", plural: "Tees", ru: "чай" },
-    { art: "die", word: "Stadt", plural: "Städte", ru: "город" },
-    { art: "das", word: "Wasser", plural: "Wässer", ru: "вода" },
-    { art: "die", word: "Nacht", plural: "Nächte", ru: "ночь" },
-    { art: "der", word: "Tag", plural: "Tage", ru: "день" },
-    { art: "die", word: "Zeit", plural: "Zeiten", ru: "время" },
-    { art: "das", word: "Haus", plural: "Häuser", ru: "дом" },
-    { art: "der", word: "Name", plural: "Namen", ru: "имя" },
-    { art: "die", word: "Frau", plural: "Frauen", ru: "женщина" },
-    { art: "der", word: "Mann", plural: "Männer", ru: "мужчина" },
-    { art: "das", word: "Kind", plural: "Kinder", ru: "ребёнок" },
-    { art: "die", word: "Hand", plural: "Hände", ru: "рука" },
-    { art: "der", word: "Kaffee", plural: "Kaffees", ru: "кофе" },
-    { art: "das", word: "Brot", plural: "Brote", ru: "хлеб" }
-  ],
-  A2: [
-    { art: "der", word: "Schlüssel", plural: "Schlüssel", ru: "ключ" },
-    { art: "die", word: "Antwort", plural: "Antworten", ru: "ответ" },
-    { art: "das", word: "Geschenk", plural: "Geschenke", ru: "подарок" },
-    { art: "der", word: "Mantel", plural: "Mäntel", ru: "пальто / плащ" },
-    { art: "die", word: "Gefahr", plural: "Gefahren", ru: "опасность" },
-    { art: "das", word: "Geheimnis", plural: "Geheimnisse", ru: "тайна" },
-    { art: "der", word: "Wagen", plural: "Wagen", ru: "машина" },
-    { art: "die", word: "Stimme", plural: "Stimmen", ru: "голос" },
-    { art: "das", word: "Licht", plural: "Lichter", ru: "свет" },
-    { art: "der", word: "Plan", plural: "Pläne", ru: "план" },
-    { art: "die", word: "Reise", plural: "Reisen", ru: "поездка" },
-    { art: "das", word: "Zimmer", plural: "Zimmer", ru: "комната" },
-    { art: "der", word: "Blick", plural: "Blicke", ru: "взгляд" },
-    { art: "die", word: "Frage", plural: "Fragen", ru: "вопрос" },
-    { art: "das", word: "Ziel", plural: "Ziele", ru: "цель" },
-    { art: "der", word: "Grund", plural: "Gründe", ru: "причина" }
-  ],
-  B1: [
-    { art: "die", word: "Entscheidung", plural: "Entscheidungen", ru: "решение" },
-    { art: "der", word: "Eindruck", plural: "Eindrücke", ru: "впечатление" },
-    { art: "das", word: "Vertrauen", plural: "Vertrauen", ru: "доверие" },
-    { art: "die", word: "Bedingung", plural: "Bedingungen", ru: "условие" },
-    { art: "der", word: "Zufall", plural: "Zufälle", ru: "случайность" },
-    { art: "das", word: "Verhalten", plural: "Verhalten", ru: "поведение" },
-    { art: "die", word: "Spur", plural: "Spuren", ru: "след" },
-    { art: "der", word: "Vorteil", plural: "Vorteile", ru: "преимущество" },
-    { art: "die", word: "Absicht", plural: "Absichten", ru: "намерение" },
-    { art: "das", word: "Ergebnis", plural: "Ergebnisse", ru: "результат" },
-    { art: "der", word: "Einfluss", plural: "Einflüsse", ru: "влияние" },
-    { art: "die", word: "Erfahrung", plural: "Erfahrungen", ru: "опыт" }
-  ],
-  B2: [
-    { art: "die", word: "Wahrnehmung", plural: "Wahrnehmungen", ru: "восприятие" },
-    { art: "der", word: "Zusammenhang", plural: "Zusammenhänge", ru: "взаимосвязь" },
-    { art: "das", word: "Misstrauen", plural: "Misstrauen", ru: "недоверие" },
-    { art: "die", word: "Folge", plural: "Folgen", ru: "последствие" },
-    { art: "der", word: "Anspruch", plural: "Ansprüche", ru: "притязание / требование" },
-    { art: "das", word: "Vorhaben", plural: "Vorhaben", ru: "замысел / план" },
-    { art: "die", word: "Haltung", plural: "Haltungen", ru: "позиция / отношение" },
-    { art: "der", word: "Verdacht", plural: "Verdachte", ru: "подозрение" }
-  ],
-  C1: [
-    { art: "die", word: "Gelassenheit", plural: "Gelassenheiten", ru: "невозмутимость" },
-    { art: "das", word: "Verhängnis", plural: "Verhängnisse", ru: "роковое обстоятельство" },
-    { art: "der", word: "Abgrund", plural: "Abgründe", ru: "бездна" },
-    { art: "die", word: "Ohnmacht", plural: "Ohnmachten", ru: "бессилие / обморок" },
-    { art: "das", word: "Wagnis", plural: "Wagnisse", ru: "рискованное дело" },
-    { art: "der", word: "Umgang", plural: "Umgänge", ru: "обращение / взаимодействие" }
-  ]
-};
-
 const MENTOR_LINES = {
   ok: [
     { a: "Ф", name: "Фан Уцзю", text: "Точно, лучик. Ни единой ошибки." },
@@ -123,7 +40,7 @@ const GACHA_POOL = [
   { icon: "🐱", name: "Фан с кошачьими ушками", rarity: "Легендарное", cls: "r-legendary", desc: "Абсолютный раритет! Самый редкий образ в твоей коллекции." }
 ];
 
-const STORAGE_KEY = "deutsch_lab_v3";
+const STORAGE_KEY = "deutsch_lab_v4";
 const todayKey = new Date().toISOString().slice(0, 10);
 
 let state = loadState();
@@ -134,7 +51,7 @@ let currentTextIdx = 0;
 
 function defaultState() {
   return {
-    level: "A2",
+    level: "A1",
     theme: "fan",
     known: [],
     keys: 2,
@@ -148,7 +65,7 @@ function defaultState() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deutsch_lab_v1");
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deutsch_lab_v3");
     if (!raw) return defaultState();
     return { ...defaultState(), ...JSON.parse(raw) };
   } catch {
@@ -217,6 +134,10 @@ function wordId(lvl, w) {
   return `${lvl}:${w.word}`;
 }
 
+function formatFullWord(w) {
+  return w.art ? `${w.art} ${w.word}` : w.word;
+}
+
 function markWordKnown(lvl, w) {
   const id = wordId(lvl, w);
   if (!state.known.includes(id)) {
@@ -235,7 +156,7 @@ function renderAllWordViews() {
 }
 
 function ensureDailyWords() {
-  const pool = WORDS[state.level] || WORDS.A2;
+  const pool = WORDS[state.level] || WORDS.A1;
   if (state.dailyDate !== todayKey || state.dailyIds.length === 0) {
     const candidates = pool.filter(w => !state.known.includes(wordId(state.level, w)));
     const source = candidates.length >= 5 ? candidates : pool;
@@ -278,41 +199,29 @@ function flashCard(ok) {
   card.classList.add(ok ? "flash-ok" : "flash-err");
 }
 
-function renderDaily() {
-  ensureDailyWords();
-  const list = document.getElementById("dailyList");
-  list.innerHTML = "";
-  const pool = WORDS[state.level] || WORDS.A2;
-  const items = pool.filter(w => state.dailyIds.includes(wordId(state.level, w)));
-  let knownCount = 0;
+function renderWordCard(w, isKnown) {
+  const artHtml = w.art ? `<span class="art-${w.art}-txt">${w.art}</span> ` : "";
+  const extraHtml = w.plural ? `<span class="muted">· ${w.plural}</span>` : "";
+  const row = document.createElement("div");
+  row.className = "word-card" + (isKnown ? " known" : "");
+  row.innerHTML = `
+    <div>
+      <div class="word-title">${artHtml}${w.word} ${extraHtml}</div>
+      <div class="word-ru">${w.ru}</div>
+    </div>
+    <div class="card-btns">
+      <button class="mini-btn" data-speak="${formatFullWord(w)}">🔊</button>
+      <button class="mini-btn ok-btn" data-word="${w.word}">${isKnown ? "✓" : "Знаю"}</button>
+    </div>
+  `;
+  return row;
+}
 
-  items.forEach(w => {
-    const id = wordId(state.level, w);
-    const isKnown = state.known.includes(id);
-    if (isKnown) knownCount += 1;
-
-    const row = document.createElement("div");
-    row.className = "word-card" + (isKnown ? " known" : "");
-    row.innerHTML = `
-      <div>
-        <div class="word-title"><span class="art-${w.art}-txt">${w.art}</span> ${w.word} <span class="muted">(${w.plural})</span></div>
-        <div class="word-ru">${w.ru}</div>
-      </div>
-      <div class="card-btns">
-        <button class="mini-btn" data-speak="${w.art} ${w.word}">🔊</button>
-        <button class="mini-btn ok-btn" data-word="${w.word}">${isKnown ? "✓" : "Знаю"}</button>
-      </div>
-    `;
-    list.appendChild(row);
-  });
-
-  document.getElementById("dailyCounter").textContent = `${knownCount}/${items.length}`;
-
-  list.querySelectorAll("[data-speak]").forEach(btn => {
+function bindListEvents(container, pool) {
+  container.querySelectorAll("[data-speak]").forEach(btn => {
     btn.onclick = () => speakGerman(btn.dataset.speak);
   });
-
-  list.querySelectorAll("[data-word]").forEach(btn => {
+  container.querySelectorAll("[data-word]").forEach(btn => {
     btn.onclick = () => {
       const found = pool.find(item => item.word === btn.dataset.word);
       if (found) markWordKnown(state.level, found);
@@ -320,15 +229,33 @@ function renderDaily() {
   });
 }
 
+function renderDaily() {
+  ensureDailyWords();
+  const list = document.getElementById("dailyList");
+  list.innerHTML = "";
+  const pool = WORDS[state.level] || WORDS.A1;
+  const items = pool.filter(w => state.dailyIds.includes(wordId(state.level, w)));
+  let knownCount = 0;
+
+  items.forEach(w => {
+    const isKnown = state.known.includes(wordId(state.level, w));
+    if (isKnown) knownCount += 1;
+    list.appendChild(renderWordCard(w, isKnown));
+  });
+
+  document.getElementById("dailyCounter").textContent = `${knownCount}/${items.length}`;
+  bindListEvents(list, pool);
+}
+
 function renderDictionary() {
-  const pool = WORDS[state.level] || WORDS.A2;
+  const pool = WORDS[state.level] || WORDS.A1;
   const targetCount = LEVEL_TARGETS[state.level] || pool.length;
   const knownInLevel = pool.filter(w => state.known.includes(wordId(state.level, w))).length;
 
   document.getElementById("dictHeader").textContent =
     `${state.level}: изучено ${knownInLevel}/${targetCount}`;
   document.getElementById("dictLoadedBadge").textContent =
-    `В базе сейчас: ${pool.length} слов`;
+    `Загружено в словарь: ${pool.length} из ${targetCount}`;
 
   const query = document.getElementById("dictSearch").value.trim().toLowerCase();
   const filtered = pool.filter(w => {
@@ -349,41 +276,21 @@ function renderDictionary() {
   }
 
   filtered.forEach(w => {
-    const id = wordId(state.level, w);
-    const isKnown = state.known.includes(id);
-
-    const row = document.createElement("div");
-    row.className = "word-card" + (isKnown ? " known" : "");
-    row.innerHTML = `
-      <div>
-        <div class="word-title">
-          <span class="art-${w.art}-txt">${w.art}</span> ${w.word}
-          <span class="muted">· Pl.: ${w.plural}</span>
-        </div>
-        <div class="word-ru">${w.ru}</div>
-      </div>
-      <div class="card-btns">
-        <button class="mini-btn" data-speak="${w.art} ${w.word}">🔊</button>
-        <button class="mini-btn ok-btn" data-word="${w.word}">${isKnown ? "✓" : "Знаю"}</button>
-      </div>
-    `;
-    list.appendChild(row);
+    const isKnown = state.known.includes(wordId(state.level, w));
+    list.appendChild(renderWordCard(w, isKnown));
   });
 
-  list.querySelectorAll("[data-speak]").forEach(btn => {
-    btn.onclick = () => speakGerman(btn.dataset.speak);
-  });
-
-  list.querySelectorAll("[data-word]").forEach(btn => {
-    btn.onclick = () => {
-      const found = pool.find(item => item.word === btn.dataset.word);
-      if (found) markWordKnown(state.level, found);
-    };
-  });
+  bindListEvents(list, pool);
 }
 
 function pickNextWord() {
-  const pool = WORDS[state.level] || WORDS.A2;
+  let pool = WORDS[state.level] || WORDS.A1;
+
+  if (currentMode === "article" || currentMode === "plural") {
+    const nouns = pool.filter(w => w.art);
+    if (nouns.length > 0) pool = nouns;
+  }
+
   const unknown = pool.filter(w => !state.known.includes(wordId(state.level, w)));
   const src = unknown.length > 0 ? unknown : pool;
   currentWord = src[Math.floor(Math.random() * src.length)];
@@ -404,16 +311,18 @@ function pickNextWord() {
     artGrid.classList.add("hidden");
     inputBox.classList.remove("hidden");
     document.getElementById("trainPrompt").textContent = currentWord.ru;
-    document.getElementById("trainSub").textContent = "Введи артикль и слово (напр.: der Tisch)";
+    document.getElementById("trainSub").textContent = currentWord.art
+      ? "Введи артикль и слово (напр.: der Tisch)"
+      : "Введи слово на немецком";
   } else if (currentMode === "translate") {
     artGrid.classList.add("hidden");
     inputBox.classList.remove("hidden");
-    document.getElementById("trainPrompt").textContent = `${currentWord.art} ${currentWord.word}`;
+    document.getElementById("trainPrompt").textContent = formatFullWord(currentWord);
     document.getElementById("trainSub").textContent = "Введи перевод на русском";
   } else if (currentMode === "plural") {
     artGrid.classList.add("hidden");
     inputBox.classList.remove("hidden");
-    document.getElementById("trainPrompt").textContent = `${currentWord.art} ${currentWord.word}`;
+    document.getElementById("trainPrompt").textContent = formatFullWord(currentWord);
     document.getElementById("trainSub").textContent = "Введи множественное число";
   }
 }
@@ -427,7 +336,7 @@ function checkTextAnswer() {
   let rightText = "";
 
   if (currentMode === "full") {
-    rightText = `${currentWord.art} ${currentWord.word}`;
+    rightText = formatFullWord(currentWord);
     ok = raw === rightText.toLowerCase();
   } else if (currentMode === "translate") {
     rightText = currentWord.ru;
@@ -638,7 +547,7 @@ document.querySelectorAll(".art-key").forEach(btn => {
 
 document.getElementById("checkBtn").onclick = checkTextAnswer;
 document.getElementById("speakTrainBtn").onclick = () => {
-  if (currentWord) speakGerman(`${currentWord.art} ${currentWord.word}`);
+  if (currentWord) speakGerman(formatFullWord(currentWord));
 };
 document.getElementById("speakStoryBtn").onclick = () => {
   const t = TEXTS[currentTextIdx % TEXTS.length];
@@ -665,3 +574,4 @@ renderAllWordViews();
 pickNextWord();
 renderText();
 renderInventory();
+ 
