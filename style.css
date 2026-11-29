@@ -28,7 +28,7 @@ body {
 }
 
 .app {
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
   padding: 14px 14px 40px;
 }
@@ -96,8 +96,8 @@ select {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
   margin-bottom: 14px;
 }
 
@@ -106,8 +106,8 @@ select {
   color: var(--muted);
   border: 1px solid #262d3f;
   border-radius: 10px;
-  padding: 9px 6px;
-  font-size: 12px;
+  padding: 9px 4px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -158,6 +158,20 @@ select {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
 }
 
 .word-list {
@@ -178,9 +192,13 @@ select {
 }
 
 .word-item.known {
-  opacity: 0.55;
+  opacity: 0.65;
   border-left: 4px solid var(--ok);
 }
+
+.art-tag-der { color: #60a5fa; font-weight: 700; }
+.art-tag-die { color: #fb7185; font-weight: 700; }
+.art-tag-das { color: #34d399; font-weight: 700; }
 
 .mode-pills {
   display: flex;
@@ -252,7 +270,7 @@ input[type="text"] {
   color: var(--text);
   border: 1px solid #323b52;
   border-radius: 10px;
-  padding: 12px;
+  padding: 11px 12px;
   font-size: 15px;
 }
 
