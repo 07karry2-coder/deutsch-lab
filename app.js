@@ -92,7 +92,7 @@ const GACHA_POOL = [
   { icon: "📘", name: "Карманный разговорник", rarity: "Обычное", cls: "", desc: "Немецкие фразы на каждый день." }
 ];
 
-const STORAGE_KEY = "deutsch_lab_v6";
+const STORAGE_KEY = "deutsch_lab_v7";
 const todayKey = new Date().toISOString().slice(0, 10);
 
 let state = loadState();
@@ -124,6 +124,7 @@ function loadState() {
   try {
     const raw =
       localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("deutsch_lab_v6") ||
       localStorage.getItem("deutsch_lab_v5") ||
       localStorage.getItem("deutsch_lab_v4");
     if (!raw) return defaultState();
@@ -206,6 +207,10 @@ function rewardCorrectAnswer() {
   }
 }
 
+function resetKeyStreak() {
+  state.correctSinceKey = 0;
+}
+
 function grantLearnedProgress() {
   state.learnedSinceKey = (state.learnedSinceKey || 0) + 1;
   if (state.learnedSinceKey >= 2) {
@@ -261,6 +266,7 @@ function recordWordHit(lvl, w) {
 function recordWordMiss(lvl, w) {
   const id = wordId(lvl, w);
   state.combo = 0;
+  resetKeyStreak();
   sfxErr();
   setMentorMood("err");
 
@@ -295,10 +301,10 @@ function ensureDailyWords() {
 }
 
 function updateTopbar() {
-  const remAnswers = 2 - ((state.correctSinceKey || 0) % 2);
+  const streak = (state.correctSinceKey || 0) % 2;
   document.getElementById("keyCount").textContent = state.keys;
   document.getElementById("comboText").textContent =
-    `x${1 + Math.floor(state.combo / 3)} · ключ через ${remAnswers} отв.`;
+    `x${1 + Math.floor(state.combo / 3)} · серия ${streak}/2`;
   const pct = Math.min(100, (state.combo % 6) * (100 / 6));
   document.getElementById("comboBar").style.width = `${pct}%`;
 }
@@ -488,7 +494,7 @@ function checkTextAnswer() {
   } else {
     const hits = recordWordMiss(state.level, currentWord);
     document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-    fb.textContent = `✕ Правильно: ${rightText} (прогресс: ${hits}/5)`;
+    fb.textContent = `✕ Правильно: ${rightText} (прогресс: ${hits}/5, серия сброшена)`;
     flashCard(false);
   }
 }
@@ -570,7 +576,7 @@ function pullGacha() {
     document.getElementById("gachaRarity").textContent = `ГАРАНТ: ${state.pity90}/90 · ДО РЕДКОГО: ${10 - state.pity10}`;
     document.getElementById("gachaTitle").textContent = "Ключей пока нет";
     document.getElementById("gachaDesc").textContent =
-      `Ответь правильно ещё ${2 - ((state.correctSinceKey || 0) % 2)} раз или выучи слова, чтобы получить ключ.`;
+      `Ответь правильно 2 раза подряд или выучи слова, чтобы получить ключ.`;
     sfxErr();
     return;
   }
@@ -688,7 +694,7 @@ document.querySelectorAll(".art-key").forEach(btn => {
     } else {
       const hits = recordWordMiss(state.level, currentWord);
       document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-      fb.textContent = `✕ Правильно: ${currentWord.art} ${currentWord.word} (${hits}/5)`;
+      fb.textContent = `✕ Правильно: ${currentWord.art} ${currentWord.word} (${hits}/5, серия сброшена)`;
       flashCard(false);
     }
   };
