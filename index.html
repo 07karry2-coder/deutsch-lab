@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090b10" />
-  <title>Deutsch Lab</title>
+  <meta name="theme-color" content="#0f0716" />
+  <title>Deutsch Lab ✦</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="theme-fan">
   <div class="app">
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="topbar">
       <div class="brand">
-        <div class="logo-dot"></div>
+        <span class="orb"></span>
         <div>
-          <h1>DEUTSCH LAB</h1>
-          <div class="stats-line">
-            <span class="chip-stat">🔑 <b id="keyCount">0</b></span>
-            <span class="chip-stat">⚡ <b id="comboText">x1</b></span>
+          <div class="brand-title">DEUTSCH LAB ✦</div>
+          <div class="meta-row">
+            <span class="meta-pill">🗝 <b id="keyCount">2</b></span>
+            <span class="meta-pill">⚡ <b id="comboText">x1 · 0/2</b></span>
           </div>
         </div>
       </div>
 
-      <div class="top-controls">
-        <button class="icon-btn" id="themeToggleBtn" title="Сменить стиль">🎨</button>
-        <select id="levelSelect" aria-label="Уровень">
+      <div class="top-actions">
+        <button id="themeToggleBtn" class="pill-ghost" title="Сменить тему">✦ Тема</button>
+        <select id="levelSelect" class="pill-select" aria-label="Уровень языка">
           <option value="A1">A1</option>
-          <option value="A2" selected>A2</option>
+          <option value="A2">A2</option>
           <option value="B1">B1</option>
           <option value="B2">B2</option>
           <option value="C1">C1</option>
@@ -34,169 +33,211 @@
       </div>
     </header>
 
-    <!-- ПОЛОСКА КОМБО -->
-    <div class="combo-track">
-      <div class="combo-fill" id="comboBar"></div>
+    <div class="progress-rail">
+      <div id="comboBar" class="progress-fill"></div>
     </div>
 
-    <!-- БАННЕР РЕАКЦИИ ПЕРСОНАЖА -->
-    <div class="mentor-banner" id="mentorBanner">
-      <div class="mentor-avatar" id="mentorAvatar">Ф</div>
+    <section class="mentor-card">
+      <div id="mentorAvatar" class="mentor-sigil">Ф</div>
       <div class="mentor-body">
-        <div class="mentor-name" id="mentorName">Фан Уцзю</div>
-        <div class="mentor-quote" id="mentorQuote">Начнём, лучик. Пять слов на сегодня уже готовы.</div>
+        <div id="mentorName" class="mentor-name">Фан Уцзю</div>
+        <div id="mentorQuote" class="mentor-quote">Начнём, лучик. Пять слов на сегодня уже готовы.</div>
       </div>
-    </div>
+    </section>
 
-    <!-- ВКЛАДКА 1: 5 СЛОВ ДНЯ -->
-    <main class="content">
-      <section id="tab-daily" class="panel active">
-        <div class="section-head">
-          <div>
-            <h2>5 слов дня</h2>
-            <p class="muted">Отмечай «Знаю», чтобы забирать ключи</p>
-          </div>
-          <div class="ring-badge" id="dailyCounter">0/5</div>
+    <!-- 1. СЕГОДНЯ -->
+    <main id="tab-today" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2>Пять слов дня</h2>
+          <p class="subtext">Тап по карточке — озвучка · «Знаю» — в освоение</p>
         </div>
-        <div id="dailyList" class="word-stack"></div>
-      </section>
-
-      <!-- ВКЛАДКА 2: СЛОВАРЬ -->
-      <section id="tab-dict" class="panel">
-        <div class="section-head">
-          <div>
-            <h2 id="dictHeader">A2: изучено 0/200</h2>
-            <p class="muted" id="dictLoadedBadge">В базе сейчас: 0 слов</p>
-          </div>
-        </div>
-
-        <div class="search-box">
-          <span class="search-ico">🔍</span>
-          <input type="text" id="dictSearch" placeholder="Найти слово или перевод..." autocomplete="off" />
-          <button class="clear-btn" id="clearSearchBtn">✕</button>
-        </div>
-
-        <div class="segmented" id="dictFilters">
-          <button class="seg-btn active" data-filter="all">Все</button>
-          <button class="seg-btn" data-filter="unknown">Учить</button>
-          <button class="seg-btn" data-filter="known">Выучены</button>
-        </div>
-
-        <div id="dictList" class="word-stack"></div>
-      </section>
-
-      <!-- ВКЛАДКА 3: ТРЕНИРОВКА -->
-      <section id="tab-train" class="panel">
-        <div class="mode-scroll" id="modePills">
-          <button class="mode-chip active" data-mode="article">🎯 Артикль</button>
-          <button class="mode-chip" data-mode="full">✍️ Слово + артикль</button>
-          <button class="mode-chip" data-mode="translate">🇷🇺 Перевод</button>
-          <button class="mode-chip" data-mode="plural">🔢 Мн. число</button>
-        </div>
-
-        <div class="trainer-card" id="trainCard">
-          <div class="card-top">
-            <span class="lvl-pill" id="trainLevelBadge">A2</span>
-            <button class="audio-pill" id="speakTrainBtn">🔊 Послушать</button>
-          </div>
-
-          <div class="word-stage">
-            <div class="prompt-main" id="trainPrompt">...</div>
-            <div class="prompt-sub" id="trainSub">...</div>
-          </div>
-
-          <div id="articleChoices" class="art-pad">
-            <button class="art-key k-der" data-art="der"><span>der</span><small>муж.</small></button>
-            <button class="art-key k-die" data-art="die"><span>die</span><small>жен.</small></button>
-            <button class="art-key k-das" data-art="das"><span>das</span><small>сред.</small></button>
-            <button class="art-key k-pl" data-art="die (Pl.)"><span>die (Pl.)</span><small>мн.ч.</small></button>
-          </div>
-
-          <div id="inputBox" class="type-pad hidden">
-            <input type="text" id="answerInput" placeholder="Введи ответ..." autocomplete="off" />
-            <button class="btn-main" id="checkBtn">Проверить</button>
-          </div>
-
-          <div class="result-toast" id="trainFeedback"></div>
-
-          <div class="bottom-actions">
-            <button class="btn-know-big" id="knowBtn">✓ Уже знаю</button>
-            <button class="btn-skip" id="nextTrainBtn">Пропустить →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ВКЛАДКА 4: ЧТЕНИЕ ВСЛУХ -->
-      <section id="tab-read" class="panel">
-        <div class="section-head">
-          <div>
-            <h2 id="readTitle">Сюжетный текст</h2>
-            <p class="muted">Читай вслух для скорости и четкости</p>
-          </div>
-          <button class="btn-pill" id="nextTextBtn">Другой ↻</button>
-        </div>
-
-        <div class="story-card">
-          <div id="readText" class="story-de"></div>
-          <div id="readTranslation" class="story-ru"></div>
-        </div>
-
-        <button class="btn-main full-width top-space" id="micBtn">🎤 Начать чтение вслух</button>
-        <div class="mic-bar">
-          <span class="badge-soft" id="micStatus">Микрофон готов</span>
-          <button class="btn-pill" id="speakStoryBtn">🔊 Озвучить текст</button>
-        </div>
-        <div id="spokenResult" class="result-toast"></div>
-      </section>
-
-      <!-- ВКЛАДКА 5: ГАЧА -->
-      <section id="tab-gacha" class="panel">
-        <div class="gacha-hero" id="gachaStage">
-          <div class="rarity-pill" id="gachaRarity">КОЛЛЕКЦИЯ ОБРАЗОВ</div>
-          <div class="gacha-art-icon" id="gachaIcon">✦</div>
-          <div class="gacha-name" id="gachaTitle">Испытай удачу</div>
-          <div class="gacha-text" id="gachaDesc">1 ключ = 1 крутка. Внутри: Машина Бианя, Сё Биань в домашнем и редчайший Фан с кошачьими ушками.</div>
-        </div>
-
-        <button class="btn-gacha" id="pullGachaBtn">✦ Крутить за 1 ключ</button>
-
-        <div class="section-head top-space">
-          <h3>Выбитая коллекция</h3>
-          <span class="badge-soft" id="invCount">0 шт.</span>
-        </div>
-        <div id="inventoryList" class="inv-grid"></div>
-      </section>
+        <span id="dailyCounter" class="pill-count">0/5</span>
+      </div>
+      <div id="dailyList" class="stack"></div>
     </main>
 
-    <!-- НИЖНЯЯ НАВИГАЦИЯ ПОД БОЛЬШОЙ ПАЛЕЦ -->
-    <nav class="dock">
-      <button class="dock-btn active" data-tab="daily">
-        <span class="dock-ico">🔥</span>
-        <span>5 слов</span>
-      </button>
-      <button class="dock-btn" data-tab="dict">
-        <span class="dock-ico">📚</span>
-        <span>Словарь</span>
-      </button>
-      <button class="dock-btn" data-tab="train">
-        <span class="dock-ico">⚡</span>
-        <span>Тренинг</span>
-      </button>
-      <button class="dock-btn" data-tab="read">
-        <span class="dock-ico">🎙️</span>
-        <span>Чтение</span>
-      </button>
-      <button class="dock-btn" data-tab="gacha">
-        <span class="dock-ico">🎁</span>
-        <span>Гача</span>
-      </button>
-    </nav>
-  </div>
-  <script src="words.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+    <!-- 2. КАРТОЧКИ (QUIZLET) -->
+    <main id="tab-cards" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Флэш-карточки</h2>
+          <p class="subtext">Нажми на карту, чтобы перевернуть</p>
+        </div>
+        <span id="cardCounter" class="pill-count">1 / 1</span>
+      </div>
 
+      <div id="flashcard" class="flashcard" role="button" tabindex="0">
+        <div id="fcFaceBadge" class="fc-tag">NEUTRAL · DE</div>
+        <div id="fcMain" class="fc-main">der Tisch</div>
+        <div id="fcSub" class="fc-sub">Мн. число: Tische</div>
+        <div id="fcHint" class="fc-hint">Нажми, чтобы увидеть перевод ✦</div>
+      </div>
+
+      <div class="row-actions gap-10">
+        <button id="fcAudioBtn" class="btn-secondary flex-1">🔊 Озвучить</button>
+        <button id="fcNextBtn" class="btn-secondary flex-1">Следующая</button>
+      </div>
+
+      <button id="fcKnowBtn" class="btn-primary full mt-10">✦ Отметить как выученное</button>
+    </main>
+
+    <!-- 3. ПРАКТИКА (DUOLINGO) -->
+    <main id="tab-train" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Практика</h2>
+          <p class="subtext">2 верных подряд = +1 ключ · 5/5 = слово выучено</p>
+        </div>
+        <span id="trainLevelBadge" class="pill-count">A1 · 0/5</span>
+      </div>
+
+      <div id="modePills" class="pill-scroll">
+        <button class="pill-tab active" data-mode="article">Артикль</button>
+        <button class="pill-tab" data-mode="tiles">Сборка</button>
+        <button class="pill-tab" data-mode="pairs">Пары</button>
+        <button class="pill-tab" data-mode="full">Ввод</button>
+        <button class="pill-tab" data-mode="plural">Мн. число</button>
+      </div>
+
+      <div id="trainCard" class="surface-card">
+        <div class="card-bar">
+          <span id="trainModeLabel" class="muted-label">Артикль существительного</span>
+          <button id="speakTrainBtn" class="pill-ghost small">🔊 Голос</button>
+        </div>
+
+        <!-- Режим 1: Артикли -->
+        <div id="boxArticle">
+          <div class="stage-center">
+            <div id="artPrompt" class="stage-word">___ Tisch</div>
+            <div id="artSub" class="stage-sub">стол</div>
+          </div>
+          <div class="grid-2">
+            <button class="choice-btn k-der" data-art="der">der <span>муж.</span></button>
+            <button class="choice-btn k-die" data-art="die">die <span>жен.</span></button>
+            <button class="choice-btn k-das" data-art="das">das <span>ср.</span></button>
+            <button class="choice-btn k-pl" data-art="plural">die <span>мн. ч.</span></button>
+          </div>
+        </div>
+
+        <!-- Режим 2: Сборка из кусочков (Duolingo) -->
+        <div id="boxTiles" class="hidden">
+          <div class="stage-center compact">
+            <div id="tilePrompt" class="stage-word-sm">стол</div>
+            <div id="tileSub" class="stage-sub">Собери немецкий вариант</div>
+          </div>
+          <div id="tileAnswerSlot" class="tile-slot"></div>
+          <div id="tileBank" class="tile-bank"></div>
+          <div class="row-actions gap-10 mt-12">
+            <button id="tileClearBtn" class="btn-secondary flex-1">Очистить</button>
+            <button id="tileCheckBtn" class="btn-primary flex-1">Проверить</button>
+          </div>
+        </div>
+
+        <!-- Режим 3: Подбор пар (Duolingo) -->
+        <div id="boxPairs" class="hidden">
+          <div class="stage-center compact">
+            <div class="stage-sub">Соедини немецкое слово и перевод</div>
+          </div>
+          <div class="pairs-grid">
+            <div id="pairsDe" class="pairs-col"></div>
+            <div id="pairsRu" class="pairs-col"></div>
+          </div>
+          <button id="pairsNewBtn" class="btn-secondary full mt-12">Новые пары</button>
+        </div>
+
+        <!-- Режим 4 и 5: Ручной ввод -->
+        <div id="boxInput" class="hidden">
+          <div class="stage-center compact">
+            <div id="inputPrompt" class="stage-word-sm">стол</div>
+            <div id="inputSub" class="stage-sub">Введи артикль и слово</div>
+          </div>
+          <input id="answerInput" type="text" class="text-field" placeholder="Например: der Tisch" autocomplete="off" />
+          <button id="checkBtn" class="btn-primary full mt-10">Проверить</button>
+        </div>
+
+        <div id="trainFeedback" class="feedback-line"></div>
+      </div>
+
+      <div class="row-actions gap-10 mt-12">
+        <button id="knowBtn" class="btn-primary flex-1">Знаю слово</button>
+        <button id="nextTrainBtn" class="btn-secondary flex-1">Дальше</button>
+      </div>
+    </main>
+
+    <!-- 4. СЛОВАРЬ -->
+    <main id="tab-dict" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="dictHeader">A1: изучено 0/650</h2>
+          <p id="dictLoadedBadge" class="subtext">Загружено слов: 0</p>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input id="dictSearch" type="search" placeholder="Поиск по немецкому или русскому..." />
+        <button id="clearSearchBtn" class="icon-clear" aria-label="Очистить">✕</button>
+      </div>
+
+      <div id="dictFilters" class="seg-bar">
+        <button class="seg-item active" data-filter="all">Все</button>
+        <button class="seg-item" data-filter="unknown">Учить</button>
+        <button class="seg-item" data-filter="known">Выучены</button>
+      </div>
+
+      <div id="dictList" class="stack"></div>
+    </main>
+
+    <!-- 5. ГАЧА -->
+    <main id="tab-gacha" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Ночной розыгрыш</h2>
+          <p class="subtext">Редкое — каждые 10 · Легендарное — гарант 90</p>
+        </div>
+        <span id="invCount" class="pill-count">0/55</span>
+      </div>
+
+      <div id="gachaStage" class="gacha-box">
+        <div id="gachaRarity" class="rarity-tag">ГАРАНТ 0/90 · ДО РЕДКОГО 10</div>
+        <div id="gachaIcon" class="gacha-glyph">✦</div>
+        <div id="gachaTitle" class="gacha-title">Готово к открытию</div>
+        <div id="gachaDesc" class="gacha-desc">Используй ключ, чтобы вытянуть образ, сцену или артефакт.</div>
+      </div>
+
+      <button id="pullGachaBtn" class="btn-primary full">✦ Крутить за 1 ключ (гарант: 0/90)</button>
+
+      <div class="panel-head mt-20">
+        <h3>Коллекция</h3>
+      </div>
+      <div id="inventoryList" class="inv-grid"></div>
+    </main>
+  </div>
+
+  <nav class="dock">
+    <button class="dock-item active" data-tab="today">
+      <span class="dock-sym">✦</span>
+      <span>Сегодня</span>
+    </button>
+    <button class="dock-item" data-tab="cards">
+      <span class="dock-sym">❖</span>
+      <span>Карточки</span>
+    </button>
+    <button class="dock-item" data-tab="train">
+      <span class="dock-sym">⚡</span>
+      <span>Практика</span>
+    </button>
+    <button class="dock-item" data-tab="dict">
+      <span class="dock-sym">☰</span>
+      <span>Словарь</span>
+    </button>
+    <button class="dock-item" data-tab="gacha">
+      <span class="dock-sym">✧</span>
+      <span>Гача</span>
+    </button>
+  </nav>
+
+  <script src="words.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
