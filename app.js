@@ -8,109 +8,122 @@ const LEVEL_TARGETS = {
 
 const WORDS = {
   A1: [
-    { art: "der", word: "Tisch", plural: "Tische", ru: "褋褌芯谢" },
-    { art: "die", word: "Lampe", plural: "Lampen", ru: "谢邪屑锌邪" },
-    { art: "das", word: "Buch", plural: "B眉cher", ru: "泻薪懈谐邪" },
-    { art: "der", word: "Stuhl", plural: "St眉hle", ru: "褋褌褍谢" },
-    { art: "die", word: "T眉r", plural: "T眉ren", ru: "写胁械褉褜" },
-    { art: "das", word: "Fenster", plural: "Fenster", ru: "芯泻薪芯" },
-    { art: "der", word: "Tee", plural: "Tees", ru: "褔邪泄" },
-    { art: "die", word: "Stadt", plural: "St盲dte", ru: "谐芯褉芯写" },
-    { art: "das", word: "Wasser", plural: "W盲sser", ru: "胁芯写邪" },
-    { art: "die", word: "Nacht", plural: "N盲chte", ru: "薪芯褔褜" },
-    { art: "der", word: "Tag", plural: "Tage", ru: "写械薪褜" },
-    { art: "die", word: "Zeit", plural: "Zeiten", ru: "胁褉械屑褟" },
-    { art: "das", word: "Haus", plural: "H盲user", ru: "写芯屑" },
-    { art: "der", word: "Name", plural: "Namen", ru: "懈屑褟" },
-    { art: "die", word: "Frau", plural: "Frauen", ru: "卸械薪褖懈薪邪" },
-    { art: "der", word: "Mann", plural: "M盲nner", ru: "屑褍卸褔懈薪邪" },
-    { art: "das", word: "Kind", plural: "Kinder", ru: "褉械斜褢薪芯泻" },
-    { art: "die", word: "Hand", plural: "H盲nde", ru: "褉褍泻邪" },
-    { art: "der", word: "Kaffee", plural: "Kaffees", ru: "泻芯褎械" },
-    { art: "das", "word": "Brot", plural: "Brote", ru: "褏谢械斜" }
+    { art: "der", word: "Tisch", plural: "Tische", ru: "стол" },
+    { art: "die", word: "Lampe", plural: "Lampen", ru: "лампа" },
+    { art: "das", word: "Buch", plural: "Bücher", ru: "книга" },
+    { art: "der", word: "Stuhl", plural: "Stühle", ru: "стул" },
+    { art: "die", word: "Tür", plural: "Türen", ru: "дверь" },
+    { art: "das", word: "Fenster", plural: "Fenster", ru: "окно" },
+    { art: "der", word: "Tee", plural: "Tees", ru: "чай" },
+    { art: "die", word: "Stadt", plural: "Städte", ru: "город" },
+    { art: "das", word: "Wasser", plural: "Wässer", ru: "вода" },
+    { art: "die", word: "Nacht", plural: "Nächte", ru: "ночь" },
+    { art: "der", word: "Tag", plural: "Tage", ru: "день" },
+    { art: "die", word: "Zeit", plural: "Zeiten", ru: "время" },
+    { art: "das", word: "Haus", plural: "Häuser", ru: "дом" },
+    { art: "der", word: "Name", plural: "Namen", ru: "имя" },
+    { art: "die", word: "Frau", plural: "Frauen", ru: "женщина" },
+    { art: "der", word: "Mann", plural: "Männer", ru: "мужчина" },
+    { art: "das", word: "Kind", plural: "Kinder", ru: "ребёнок" },
+    { art: "die", word: "Hand", plural: "Hände", ru: "рука" },
+    { art: "der", word: "Kaffee", plural: "Kaffees", ru: "кофе" },
+    { art: "das", word: "Brot", plural: "Brote", ru: "хлеб" }
   ],
   A2: [
-    { art: "der", word: "Schl眉ssel", plural: "Schl眉ssel", ru: "泻谢褞褔" },
-    { art: "die", word: "Antwort", plural: "Antworten", ru: "芯褌胁械褌" },
-    { art: "das", word: "Geschenk", plural: "Geschenke", ru: "锌芯写邪褉芯泻" },
-    { art: "der", word: "Mantel", plural: "M盲ntel", ru: "锌邪谢褜褌芯 / 锌谢邪褖" },
-    { art: "die", word: "Gefahr", plural: "Gefahren", ru: "芯锌邪褋薪芯褋褌褜" },
-    { art: "das", word: "Geheimnis", plural: "Geheimnisse", ru: "褌邪泄薪邪" },
-    { art: "der", word: "Wagen", plural: "Wagen", ru: "屑邪褕懈薪邪" },
-    { art: "die", word: "Stimme", plural: "Stimmen", ru: "谐芯谢芯褋" },
-    { art: "das", word: "Licht", plural: "Lichter", ru: "褋胁械褌" },
-    { art: "der", word: "Plan", plural: "Pl盲ne", ru: "锌谢邪薪" },
-    { art: "die", word: "Reise", plural: "Reisen", ru: "锌芯械蟹写泻邪" },
-    { art: "das", word: "Zimmer", plural: "Zimmer", ru: "泻芯屑薪邪褌邪" },
-    { art: "der", word: "Blick", plural: "Blicke", ru: "胁蟹谐谢褟写" },
-    { art: "die", word: "Frage", plural: "Fragen", ru: "胁芯锌褉芯褋" },
-    { art: "das", word: "Ziel", plural: "Ziele", ru: "褑械谢褜" },
-    { art: "der", word: "Grund", plural: "Gr眉nde", ru: "锌褉懈褔懈薪邪" }
+    { art: "der", word: "Schlüssel", plural: "Schlüssel", ru: "ключ" },
+    { art: "die", word: "Antwort", plural: "Antworten", ru: "ответ" },
+    { art: "das", word: "Geschenk", plural: "Geschenke", ru: "подарок" },
+    { art: "der", word: "Mantel", plural: "Mäntel", ru: "пальто / плащ" },
+    { art: "die", word: "Gefahr", plural: "Gefahren", ru: "опасность" },
+    { art: "das", word: "Geheimnis", plural: "Geheimnisse", ru: "тайна" },
+    { art: "der", word: "Wagen", plural: "Wagen", ru: "машина" },
+    { art: "die", word: "Stimme", plural: "Stimmen", ru: "голос" },
+    { art: "das", word: "Licht", plural: "Lichter", ru: "свет" },
+    { art: "der", word: "Plan", plural: "Pläne", ru: "план" },
+    { art: "die", word: "Reise", plural: "Reisen", ru: "поездка" },
+    { art: "das", word: "Zimmer", plural: "Zimmer", ru: "комната" },
+    { art: "der", word: "Blick", plural: "Blicke", ru: "взгляд" },
+    { art: "die", word: "Frage", plural: "Fragen", ru: "вопрос" },
+    { art: "das", word: "Ziel", plural: "Ziele", ru: "цель" },
+    { art: "der", word: "Grund", plural: "Gründe", ru: "причина" }
   ],
   B1: [
-    { art: "die", word: "Entscheidung", plural: "Entscheidungen", ru: "褉械褕械薪懈械" },
-    { art: "der", word: "Eindruck", plural: "Eindr眉cke", ru: "胁锌械褔邪褌谢械薪懈械" },
-    { art: "das", word: "Vertrauen", plural: "Vertrauen", ru: "写芯胁械褉懈械" },
-    { art: "die", word: "Bedingung", plural: "Bedingungen", ru: "褍褋谢芯胁懈械" },
-    { art: "der", word: "Zufall", plural: "Zuf盲lle", ru: "褋谢褍褔邪泄薪芯褋褌褜" },
-    { art: "das", word: "Verhalten", plural: "Verhalten", ru: "锌芯胁械写械薪懈械" },
-    { art: "die", word: "Spur", plural: "Spuren", ru: "褋谢械写" },
-    { art: "der", word: "Vorteil", plural: "Vorteile", ru: "锌褉械懈屑褍褖械褋褌胁芯" },
-    { art: "die", word: "Absicht", plural: "Absichten", ru: "薪邪屑械褉械薪懈械" },
-    { art: "das", word: "Ergebnis", plural: "Ergebnisse", ru: "褉械蟹褍谢褜褌邪褌" },
-    { art: "der", word: "Einfluss", plural: "Einfl眉sse", ru: "胁谢懈褟薪懈械" },
-    { art: "die", word: "Erfahrung", plural: "Erfahrungen", ru: "芯锌褘褌" }
+    { art: "die", word: "Entscheidung", plural: "Entscheidungen", ru: "решение" },
+    { art: "der", word: "Eindruck", plural: "Eindrücke", ru: "впечатление" },
+    { art: "das", word: "Vertrauen", plural: "Vertrauen", ru: "доверие" },
+    { art: "die", word: "Bedingung", plural: "Bedingungen", ru: "условие" },
+    { art: "der", word: "Zufall", plural: "Zufälle", ru: "случайность" },
+    { art: "das", word: "Verhalten", plural: "Verhalten", ru: "поведение" },
+    { art: "die", word: "Spur", plural: "Spuren", ru: "след" },
+    { art: "der", word: "Vorteil", plural: "Vorteile", ru: "преимущество" },
+    { art: "die", word: "Absicht", plural: "Absichten", ru: "намерение" },
+    { art: "das", word: "Ergebnis", plural: "Ergebnisse", ru: "результат" },
+    { art: "der", word: "Einfluss", plural: "Einflüsse", ru: "влияние" },
+    { art: "die", word: "Erfahrung", plural: "Erfahrungen", ru: "опыт" }
   ],
   B2: [
-    { art: "die", word: "Wahrnehmung", plural: "Wahrnehmungen", ru: "胁芯褋锌褉懈褟褌懈械" },
-    { art: "der", word: "Zusammenhang", plural: "Zusammenh盲nge", ru: "胁蟹邪懈屑芯褋胁褟蟹褜" },
-    { art: "das", word: "Misstrauen", plural: "Misstrauen", ru: "薪械写芯胁械褉懈械" },
-    { art: "die", word: "Folge", plural: "Folgen", ru: "锌芯褋谢械写褋褌胁懈械" },
-    { art: "der", word: "Anspruch", plural: "Anspr眉che", ru: "锌褉懈褌褟蟹邪薪懈械 / 褌褉械斜芯胁邪薪懈械" },
-    { art: "das", word: "Vorhaben", plural: "Vorhaben", ru: "蟹邪屑褘褋械谢 / 锌谢邪薪" },
-    { art: "die", word: "Haltung", plural: "Haltungen", ru: "锌芯蟹懈褑懈褟 / 芯褌薪芯褕械薪懈械" },
-    { art: "der", word: "Verdacht", plural: "Verdachte", ru: "锌芯写芯蟹褉械薪懈械" }
+    { art: "die", word: "Wahrnehmung", plural: "Wahrnehmungen", ru: "восприятие" },
+    { art: "der", word: "Zusammenhang", plural: "Zusammenhänge", ru: "взаимосвязь" },
+    { art: "das", word: "Misstrauen", plural: "Misstrauen", ru: "недоверие" },
+    { art: "die", word: "Folge", plural: "Folgen", ru: "последствие" },
+    { art: "der", word: "Anspruch", plural: "Ansprüche", ru: "притязание / требование" },
+    { art: "das", word: "Vorhaben", plural: "Vorhaben", ru: "замысел / план" },
+    { art: "die", word: "Haltung", plural: "Haltungen", ru: "позиция / отношение" },
+    { art: "der", word: "Verdacht", plural: "Verdachte", ru: "подозрение" }
   ],
   C1: [
-    { art: "die", word: "Gelassenheit", plural: "Gelassenheiten", ru: "薪械胁芯蟹屑褍褌懈屑芯褋褌褜" },
-    { art: "das", word: "Verh盲ngnis", plural: "Verh盲ngnisse", ru: "褉芯泻芯胁芯械 芯斜褋褌芯褟褌械谢褜褋褌胁芯" },
-    { art: "der", word: "Abgrund", plural: "Abgr眉nde", ru: "斜械蟹写薪邪" },
-    { art: "die", word: "Ohnmacht", plural: "Ohnmachten", ru: "斜械褋褋懈谢懈械 / 芯斜屑芯褉芯泻" },
-    { art: "das", word: "Wagnis", plural: "Wagnisse", ru: "褉懈褋泻芯胁邪薪薪芯械 写械谢芯" },
-    { art: "der", word: "Umgang", plural: "Umg盲nge", ru: "芯斜褉邪褖械薪懈械 / 胁蟹邪懈屑芯写械泄褋褌胁懈械" }
+    { art: "die", word: "Gelassenheit", plural: "Gelassenheiten", ru: "невозмутимость" },
+    { art: "das", word: "Verhängnis", plural: "Verhängnisse", ru: "роковое обстоятельство" },
+    { art: "der", word: "Abgrund", plural: "Abgründe", ru: "бездна" },
+    { art: "die", word: "Ohnmacht", plural: "Ohnmachten", ru: "бессилие / обморок" },
+    { art: "das", word: "Wagnis", plural: "Wagnisse", ru: "рискованное дело" },
+    { art: "der", word: "Umgang", plural: "Umgänge", ru: "обращение / взаимодействие" }
+  ]
+};
+
+const MENTOR_LINES = {
+  ok: [
+    { a: "Ф", name: "Фан Уцзю", text: "Точно, лучик. Ни единой ошибки." },
+    { a: "Б", name: "Сё Биань", text: "Красиво! Так держать, Сей." },
+    { a: "И", name: "Иллин", text: "Записал результат. Отличный темп." },
+    { a: "Ф", name: "Фан Уцзю", text: "Спокойно и безошибочно, солнышко." }
+  ],
+  err: [
+    { a: "Ф", name: "Фан Уцзю", text: "Ничего страшного, лучик. Попробуем ещё раз." },
+    { a: "Б", name: "Сё Биань", text: "Не беда, Сейко. В следующий раз точно попадёшь." }
   ]
 };
 
 const TEXTS = [
   {
-    title: "肖邪薪 懈 褌懈褕懈薪邪",
-    de: "Fan 枚ffnet die T眉r leise. Er tr盲gt schwarze Handschuhe und trinkt einen warmen Tee.",
-    ru: "肖邪薪 褌懈褏芯 芯褌泻褉褘胁邪械褌 写胁械褉褜. 袧邪 薪褢屑 褔褢褉薪褘械 锌械褉褔邪褌泻懈, 懈 芯薪 锌褜褢褌 褌褢锌谢褘泄 褔邪泄."
+    title: "Фан и тишина",
+    de: "Fan öffnet die Tür leise. Er trägt schwarze Handschuhe und trinkt einen warmen Tee.",
+    ru: "Фан тихо открывает дверь. На нём чёрные перчатки, и он пьёт тёплый чай."
   },
   {
-    title: "袘懈邪薪褜 胁 谐芯褉芯写械",
-    de: "Xie Bian f盲hrt schnell durch die Stadt, aber neben Seiko bleibt er ruhig und aufmerksam.",
-    ru: "小褢 袘懈邪薪褜 斜褘褋褌褉芯 械写械褌 锌芯 谐芯褉芯写褍, 薪芯 褉褟写芯屑 褋 小械泄泻芯 芯褋褌邪褢褌褋褟 褋锌芯泻芯泄薪褘屑 懈 胁薪懈屑邪褌械谢褜薪褘屑."
+    title: "Биань в городе",
+    de: "Xie Bian fährt schnell durch die Stadt, aber neben Seiko bleibt er ruhig und aufmerksam.",
+    ru: "Сё Биань быстро едет по городу, но рядом с Сейко остаётся спокойным и внимательным."
   },
   {
-    title: "袨褌褔褢褌 袠谢谢懈薪邪",
+    title: "Отчёт Иллина",
     de: "Illin bringt einen kurzen Bericht mit. Das Geheimnis bleibt sicher.",
-    ru: "袠谢谢懈薪 锌褉懈薪芯褋懈褌 泻芯褉芯褌泻懈泄 芯褌褔褢褌. 孝邪泄薪邪 芯褋褌邪褢褌褋褟 胁 斜械蟹芯锌邪褋薪芯褋褌懈."
+    ru: "Иллин приносит короткий отчёт. Тайна остаётся в безопасности."
   }
 ];
 
 const GACHA_POOL = [
-  { name: "袦邪褕懈薪邪 袘懈邪薪褟", rarity: "袨斜褘褔薪芯械", cls: "", desc: "袘褘褋褌褉褘泄 褏芯写 锌芯 薪芯褔薪褘屑 褍谢懈褑邪屑 懈 邪泻泻褍褉邪褌薪邪褟 械蟹写邪 褉褟写芯屑 褋 小械泄泻芯." },
-  { name: "效褢褉薪褘械 锌械褉褔邪褌泻懈 肖邪薪邪", rarity: "袨斜褘褔薪芯械", cls: "", desc: "小褌褉芯谐懈泄 褝谢械屑械薪褌 芯斜褉邪蟹邪, 褏芯谢芯写薪邪褟 褌芯褔薪芯褋褌褜 懈 锌芯褉褟写芯泻." },
-  { name: "袛芯褋褜械 芯褌 袠谢谢懈薪邪", rarity: "袨斜褘褔薪芯械", cls: "", desc: "袗泻泻褍褉邪褌薪邪褟 蟹邪锌懈褋泻邪 芯褌 锌芯屑芯褖薪懈泻邪 褋 薪芯胁褘屑懈 写械褌邪谢褟屑懈." },
-  { name: "小褢 袘懈邪薪褜 胁 写芯屑邪褕薪械屑", rarity: "袪械写泻芯械", cls: "r-rare", desc: "肖褍褌斜芯谢泻邪 懈 褕芯褉褌褘 胁屑械褋褌芯 锌邪褉邪写薪芯谐芯 泻芯褋褌褞屑邪 鈥� 褉械写泻懈泄 褋锌芯泻芯泄薪褘泄 屑芯屑械薪褌." },
-  { name: "袟械谢褢薪芯械 懈褋褑械谢械薪懈械", rarity: "袪械写泻芯械", cls: "r-rare", desc: "袦褟谐泻懈泄 蟹械谢褢薪褘泄 芯褌斜谢械褋泻 褋懈谢褘 袘懈邪薪褟." },
-  { name: "肖邪薪 胁 谢邪斜芯褉邪褌芯褉懈懈", rarity: "协锌懈褔械褋泻芯械", cls: "r-epic", desc: "袪械邪泻褌懈胁褘, 褎芯褉屑褍谢褘 懈 邪斜褋芯谢褞褌薪邪褟 泻芯薪褑械薪褌褉邪褑懈褟 褏懈屑懈泻邪 懈 胁褉邪褔邪." },
-  { name: "小写械谢泻邪 褋 袘懈邪薪械屑", rarity: "协锌懈褔械褋泻芯械", cls: "r-epic", desc: "袨褋芯斜褘泄 褌褉芯褎械泄 蟹邪 褍锌芯褉薪褍褞 锌褉邪泻褌懈泻褍." },
-  { name: "肖邪薪 褋 泻芯褕邪褔褜懈屑懈 褍褕泻邪屑懈", rarity: "袥械谐械薪写邪褉薪芯械", cls: "r-legendary", desc: "袗斜褋芯谢褞褌薪褘泄 褉邪褉懈褌械褌! 小邪屑褘泄 褉械写泻懈泄 芯斜褉邪蟹 胁 褌胁芯械泄 泻芯谢谢械泻褑懈懈." }
+  { icon: "🚗", name: "Машина Бианя", rarity: "Обычное", cls: "", desc: "Быстрый ход по ночным улицам и аккуратная езда рядом с Сейко." },
+  { icon: "🧤", name: "Чёрные перчатки Фана", rarity: "Обычное", cls: "", desc: "Строгий элемент образа, холодная точность и порядок." },
+  { icon: "📁", name: "Досье от Иллина", rarity: "Обычное", cls: "", desc: "Аккуратная записка от помощника с новыми деталями." },
+  { icon: "👕", name: "Сё Биань в домашнем", rarity: "Редкое", cls: "r-rare", desc: "Футболка и шорты вместо парадного костюма — редкий спокойный момент." },
+  { icon: "💚", name: "Зелёное исцеление", rarity: "Редкое", cls: "r-rare", desc: "Мягкий зелёный отблеск силы Бианя." },
+  { icon: "🧪", name: "Фан в лаборатории", rarity: "Эпическое", cls: "r-epic", desc: "Реактивы, формулы и абсолютная концентрация химика и врача." },
+  { icon: "🃏", name: "Сделка с Бианем", rarity: "Эпическое", cls: "r-epic", desc: "Особый трофей за упорную практику." },
+  { icon: "🐱", name: "Фан с кошачьими ушками", rarity: "Легендарное", cls: "r-legendary", desc: "Абсолютный раритет! Самый редкий образ в твоей коллекции." }
 ];
 
-const STORAGE_KEY = "deutsch_lab_v1";
+const STORAGE_KEY = "deutsch_lab_v3";
 const todayKey = new Date().toISOString().slice(0, 10);
 
 let state = loadState();
@@ -122,6 +135,7 @@ let currentTextIdx = 0;
 function defaultState() {
   return {
     level: "A2",
+    theme: "fan",
     known: [],
     keys: 2,
     combo: 0,
@@ -134,7 +148,7 @@ function defaultState() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deutsch_lab_v1");
     if (!raw) return defaultState();
     return { ...defaultState(), ...JSON.parse(raw) };
   } catch {
@@ -145,6 +159,10 @@ function loadState() {
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   updateTopbar();
+}
+
+function applyTheme() {
+  document.body.className = state.theme === "bian" ? "theme-bian" : "theme-fan";
 }
 
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -177,6 +195,15 @@ function sfxErr() {
   if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
 }
 
+function setMentorMood(type) {
+  const pool = MENTOR_LINES[type];
+  if (!pool) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById("mentorAvatar").textContent = pick.a;
+  document.getElementById("mentorName").textContent = pick.name;
+  document.getElementById("mentorQuote").textContent = pick.text;
+}
+
 function speakGerman(text) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
@@ -196,6 +223,7 @@ function markWordKnown(lvl, w) {
     state.known.push(id);
     state.keys += 1;
     sfxOk();
+    setMentorMood("ok");
     saveState();
     renderAllWordViews();
   }
@@ -218,8 +246,8 @@ function ensureDailyWords() {
 }
 
 function updateTopbar() {
-  document.getElementById("statsText").textContent =
-    `袣谢褞褔懈: ${state.keys} 路 袣芯屑斜芯: x${1 + Math.floor(state.combo / 3)}`;
+  document.getElementById("keyCount").textContent = state.keys;
+  document.getElementById("comboText").textContent = `x${1 + Math.floor(state.combo / 3)}`;
   const pct = Math.min(100, (state.combo % 6) * (100 / 6));
   document.getElementById("comboBar").style.width = `${pct}%`;
 }
@@ -232,12 +260,14 @@ function rewardCorrect() {
     state.correctSinceKey = 0;
   }
   sfxOk();
+  setMentorMood("ok");
   saveState();
 }
 
 function penalizeWrong() {
   state.combo = 0;
   sfxErr();
+  setMentorMood("err");
   saveState();
 }
 
@@ -262,21 +292,21 @@ function renderDaily() {
     if (isKnown) knownCount += 1;
 
     const row = document.createElement("div");
-    row.className = "word-item" + (isKnown ? " known" : "");
+    row.className = "word-card" + (isKnown ? " known" : "");
     row.innerHTML = `
       <div>
-        <div><strong>${w.art} ${w.word}</strong> <span class="muted">(${w.plural})</span></div>
-        <div class="muted">${w.ru}</div>
+        <div class="word-title"><span class="art-${w.art}-txt">${w.art}</span> ${w.word} <span class="muted">(${w.plural})</span></div>
+        <div class="word-ru">${w.ru}</div>
       </div>
-      <div class="row-between">
-        <button class="btn-ghost" data-speak="${w.art} ${w.word}">馃攰</button>
-        <button class="btn-success" data-word="${w.word}">${isKnown ? "袙褘褍褔械薪芯" : "袟薪邪褞"}</button>
+      <div class="card-btns">
+        <button class="mini-btn" data-speak="${w.art} ${w.word}">🔊</button>
+        <button class="mini-btn ok-btn" data-word="${w.word}">${isKnown ? "✓" : "Знаю"}</button>
       </div>
     `;
     list.appendChild(row);
   });
 
-  document.getElementById("dailyCounter").textContent = `${knownCount} / ${items.length}`;
+  document.getElementById("dailyCounter").textContent = `${knownCount}/${items.length}`;
 
   list.querySelectorAll("[data-speak]").forEach(btn => {
     btn.onclick = () => speakGerman(btn.dataset.speak);
@@ -296,9 +326,9 @@ function renderDictionary() {
   const knownInLevel = pool.filter(w => state.known.includes(wordId(state.level, w))).length;
 
   document.getElementById("dictHeader").textContent =
-    `${state.level}: 懈蟹褍褔械薪芯 ${knownInLevel}/${targetCount}`;
+    `${state.level}: изучено ${knownInLevel}/${targetCount}`;
   document.getElementById("dictLoadedBadge").textContent =
-    `袙 斜邪蟹械: ${pool.length}`;
+    `В базе сейчас: ${pool.length} слов`;
 
   const query = document.getElementById("dictSearch").value.trim().toLowerCase();
   const filtered = pool.filter(w => {
@@ -314,29 +344,27 @@ function renderDictionary() {
   list.innerHTML = "";
 
   if (filtered.length === 0) {
-    list.innerHTML = `<div class="muted">袧懈褔械谐芯 薪械 薪邪泄写械薪芯 锌芯 蟹邪锌褉芯褋褍.</div>`;
+    list.innerHTML = `<div class="muted">Ничего не найдено по запросу.</div>`;
     return;
   }
 
   filtered.forEach(w => {
     const id = wordId(state.level, w);
     const isKnown = state.known.includes(id);
-    const artClass = `art-tag-${w.art}`;
 
     const row = document.createElement("div");
-    row.className = "word-item" + (isKnown ? " known" : "");
+    row.className = "word-card" + (isKnown ? " known" : "");
     row.innerHTML = `
       <div>
-        <div>
-          <span class="${artClass}">${w.art}</span>
-          <strong>${w.word}</strong>
-          <span class="muted">路 Pl.: die ${w.plural}</span>
+        <div class="word-title">
+          <span class="art-${w.art}-txt">${w.art}</span> ${w.word}
+          <span class="muted">· Pl.: ${w.plural}</span>
         </div>
-        <div class="muted">${w.ru}</div>
+        <div class="word-ru">${w.ru}</div>
       </div>
-      <div class="row-between">
-        <button class="btn-ghost" data-speak="${w.art} ${w.word}">馃攰</button>
-        <button class="btn-success" data-word="${w.word}">${isKnown ? "袙褘褍褔械薪芯" : "袟薪邪褞"}</button>
+      <div class="card-btns">
+        <button class="mini-btn" data-speak="${w.art} ${w.word}">🔊</button>
+        <button class="mini-btn ok-btn" data-word="${w.word}">${isKnown ? "✓" : "Знаю"}</button>
       </div>
     `;
     list.appendChild(row);
@@ -376,17 +404,17 @@ function pickNextWord() {
     artGrid.classList.add("hidden");
     inputBox.classList.remove("hidden");
     document.getElementById("trainPrompt").textContent = currentWord.ru;
-    document.getElementById("trainSub").textContent = "袙胁械写懈 邪褉褌懈泻谢褜 懈 褋谢芯胁芯 (薪邪锌褉懈屑械褉: der Tisch)";
+    document.getElementById("trainSub").textContent = "Введи артикль и слово (напр.: der Tisch)";
   } else if (currentMode === "translate") {
     artGrid.classList.add("hidden");
     inputBox.classList.remove("hidden");
     document.getElementById("trainPrompt").textContent = `${currentWord.art} ${currentWord.word}`;
-    document.getElementById("trainSub").textContent = "袙胁械写懈 锌械褉械胁芯写 薪邪 褉褍褋褋泻芯屑";
+    document.getElementById("trainSub").textContent = "Введи перевод на русском";
   } else if (currentMode === "plural") {
     artGrid.classList.add("hidden");
     inputBox.classList.remove("hidden");
     document.getElementById("trainPrompt").textContent = `${currentWord.art} ${currentWord.word}`;
-    document.getElementById("trainSub").textContent = "袧邪锌懈褕懈 褎芯褉屑褍 屑薪芯卸械褋褌胁械薪薪芯谐芯 褔懈褋谢邪";
+    document.getElementById("trainSub").textContent = "Введи множественное число";
   }
 }
 
@@ -411,11 +439,12 @@ function checkTextAnswer() {
   }
 
   if (ok) {
-    fb.textContent = `袙械褉薪芯! (${rightText})`;
+    fb.textContent = `✓ Верно! (${rightText})`;
     flashCard(true);
     rewardCorrect();
+    setTimeout(pickNextWord, 900);
   } else {
-    fb.textContent = `袧械 褋芯胁褋械屑. 袩褉邪胁懈谢褜薪芯: ${rightText}`;
+    fb.textContent = `✕ Правильно: ${rightText}`;
     flashCard(false);
     penalizeWrong();
   }
@@ -438,14 +467,14 @@ function startSpeechCheck() {
   const outEl = document.getElementById("spokenResult");
 
   if (!SR) {
-    outEl.textContent = "袪邪褋锌芯蟹薪邪胁邪薪懈械 褉械褔懈 薪械 锌芯写写械褉卸懈胁邪械褌褋褟 胁 褝褌芯屑 斜褉邪褍蟹械褉械.";
+    outEl.textContent = "Распознавание речи не поддерживается в этом браузере.";
     return;
   }
 
   const rec = new SR();
   rec.lang = "de-DE";
   rec.interimResults = false;
-  statusEl.textContent = "小谢褍褕邪褞...";
+  statusEl.textContent = "Слушаю...";
 
   rec.onresult = (e) => {
     const heard = e.results[0][0].transcript.toLowerCase();
@@ -463,22 +492,23 @@ function startSpeechCheck() {
       }
     });
 
-    outEl.textContent = `袪邪褋锌芯蟹薪邪薪芯 褋谢芯胁: ${hit} 懈蟹 ${tokens.length}. 孝褘 褋泻邪蟹邪谢邪: 芦${e.results[0][0].transcript}禄`;
-    statusEl.textContent = "袚芯褌芯胁芯";
+    outEl.textContent = `Распознано: ${hit}/${tokens.length} слов. Сказано: «${e.results[0][0].transcript}»`;
+    statusEl.textContent = "Готово";
     if (hit > 0) {
       state.keys += 1;
       sfxOk();
+      setMentorMood("ok");
       saveState();
     }
   };
 
   rec.onerror = () => {
-    statusEl.textContent = "袨褕懈斜泻邪 屑懈泻褉芯褎芯薪邪";
+    statusEl.textContent = "Ошибка микрофона";
     sfxErr();
   };
 
   rec.onend = () => {
-    if (statusEl.textContent === "小谢褍褕邪褞...") statusEl.textContent = "袚芯褌芯胁芯";
+    if (statusEl.textContent === "Слушаю...") statusEl.textContent = "Готово";
   };
 
   rec.start();
@@ -487,10 +517,11 @@ function startSpeechCheck() {
 function pullGacha() {
   const stage = document.getElementById("gachaStage");
   if (state.keys < 1) {
-    stage.className = "gacha-stage";
-    document.getElementById("gachaRarity").textContent = "袧袝 啸袙袗孝袗袝孝 袣袥挟效袝袡";
-    document.getElementById("gachaTitle").textContent = "袧褍卸械薪 1 泻谢褞褔";
-    document.getElementById("gachaDesc").textContent = "袨褌胁械褌褜 锌褉邪胁懈谢褜薪芯 2 褉邪蟹邪 懈谢懈 薪邪卸屑懈 芦袟薪邪褞禄 薪邪 褋谢芯胁械.";
+    stage.className = "gacha-hero";
+    document.getElementById("gachaIcon").textContent = "🔒";
+    document.getElementById("gachaRarity").textContent = "НУЖЕН КЛЮЧ";
+    document.getElementById("gachaTitle").textContent = "Ключей пока нет";
+    document.getElementById("gachaDesc").textContent = "Ответь правильно 2 раза или нажми «Знаю» на слове.";
     sfxErr();
     return;
   }
@@ -499,23 +530,25 @@ function pullGacha() {
   const roll = Math.random();
   let chosen;
   if (roll < 0.05) {
-    chosen = GACHA_POOL.find(x => x.rarity === "袥械谐械薪写邪褉薪芯械");
+    chosen = GACHA_POOL.find(x => x.rarity === "Легендарное");
   } else if (roll < 0.22) {
-    const epics = GACHA_POOL.filter(x => x.rarity === "协锌懈褔械褋泻芯械");
+    const epics = GACHA_POOL.filter(x => x.rarity === "Эпическое");
     chosen = epics[Math.floor(Math.random() * epics.length)];
   } else if (roll < 0.52) {
-    const rares = GACHA_POOL.filter(x => x.rarity === "袪械写泻芯械");
+    const rares = GACHA_POOL.filter(x => x.rarity === "Редкое");
     chosen = rares[Math.floor(Math.random() * rares.length)];
   } else {
-    const commons = GACHA_POOL.filter(x => x.rarity === "袨斜褘褔薪芯械");
+    const commons = GACHA_POOL.filter(x => x.rarity === "Обычное");
     chosen = commons[Math.floor(Math.random() * commons.length)];
   }
 
-  if (!state.inventory.includes(chosen.name)) {
-    state.inventory.push(chosen.name);
+  const label = `${chosen.icon} ${chosen.name}`;
+  if (!state.inventory.includes(label)) {
+    state.inventory.push(label);
   }
 
-  stage.className = `gacha-stage ${chosen.cls}`;
+  stage.className = `gacha-hero ${chosen.cls}`;
+  document.getElementById("gachaIcon").textContent = chosen.icon;
   document.getElementById("gachaRarity").textContent = chosen.rarity.toUpperCase();
   document.getElementById("gachaTitle").textContent = chosen.name;
   document.getElementById("gachaDesc").textContent = chosen.desc;
@@ -526,25 +559,31 @@ function pullGacha() {
 }
 
 function renderInventory() {
-  document.getElementById("invCount").textContent = state.inventory.length;
+  document.getElementById("invCount").textContent = `${state.inventory.length} шт.`;
   const box = document.getElementById("inventoryList");
   box.innerHTML = "";
   state.inventory.forEach(item => {
     const chip = document.createElement("div");
-    chip.className = "inv-chip";
+    chip.className = "inv-card";
     chip.textContent = item;
     box.appendChild(chip);
   });
 }
 
-document.querySelectorAll(".tab").forEach(tab => {
+document.querySelectorAll(".dock-btn").forEach(tab => {
   tab.onclick = () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".dock-btn").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     tab.classList.add("active");
     document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
   };
 });
+
+document.getElementById("themeToggleBtn").onclick = () => {
+  state.theme = state.theme === "fan" ? "bian" : "fan";
+  applyTheme();
+  saveState();
+};
 
 document.getElementById("levelSelect").value = state.level;
 document.getElementById("levelSelect").onchange = (e) => {
@@ -561,36 +600,36 @@ document.getElementById("clearSearchBtn").onclick = () => {
   renderDictionary();
 };
 
-document.querySelectorAll("#dictFilters .pill").forEach(pill => {
-  pill.onclick = () => {
-    document.querySelectorAll("#dictFilters .pill").forEach(p => p.classList.remove("active"));
-    pill.classList.add("active");
-    currentDictFilter = pill.dataset.filter;
+document.querySelectorAll("#dictFilters .seg-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#dictFilters .seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentDictFilter = btn.dataset.filter;
     renderDictionary();
   };
 });
 
-document.querySelectorAll(".pill").forEach(pill => {
-  if (pill.closest("#dictFilters")) return;
+document.querySelectorAll("#modePills .mode-chip").forEach(pill => {
   pill.onclick = () => {
-    document.querySelectorAll("#modePills .pill").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll("#modePills .mode-chip").forEach(p => p.classList.remove("active"));
     pill.classList.add("active");
     currentMode = pill.dataset.mode;
     pickNextWord();
   };
 });
 
-document.querySelectorAll(".art-btn").forEach(btn => {
+document.querySelectorAll(".art-key").forEach(btn => {
   btn.onclick = () => {
     if (!currentWord) return;
     const picked = btn.dataset.art;
     const fb = document.getElementById("trainFeedback");
     if (picked === currentWord.art) {
-      fb.textContent = `孝芯褔薪芯! ${currentWord.art} ${currentWord.word} 鈥� ${currentWord.ru}`;
+      fb.textContent = `✓ ${currentWord.art} ${currentWord.word} — ${currentWord.ru}`;
       flashCard(true);
       rewardCorrect();
+      setTimeout(pickNextWord, 850);
     } else {
-      fb.textContent = `袨褕懈斜芯褔泻邪: 锌褉邪胁懈谢褜薪芯 芦${currentWord.art} ${currentWord.word}禄`;
+      fb.textContent = `✕ Правильно: ${currentWord.art} ${currentWord.word}`;
       flashCard(false);
       penalizeWrong();
     }
@@ -600,6 +639,10 @@ document.querySelectorAll(".art-btn").forEach(btn => {
 document.getElementById("checkBtn").onclick = checkTextAnswer;
 document.getElementById("speakTrainBtn").onclick = () => {
   if (currentWord) speakGerman(`${currentWord.art} ${currentWord.word}`);
+};
+document.getElementById("speakStoryBtn").onclick = () => {
+  const t = TEXTS[currentTextIdx % TEXTS.length];
+  speakGerman(t.de);
 };
 
 document.getElementById("knowBtn").onclick = () => {
@@ -616,6 +659,7 @@ document.getElementById("nextTextBtn").onclick = () => {
 document.getElementById("micBtn").onclick = startSpeechCheck;
 document.getElementById("pullGachaBtn").onclick = pullGacha;
 
+applyTheme();
 updateTopbar();
 renderAllWordViews();
 pickNextWord();

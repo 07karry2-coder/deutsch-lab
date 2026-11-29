@@ -2,144 +2,195 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f1117" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b10" />
   <title>Deutsch Lab</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="theme-fan">
   <div class="app">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="topbar">
-      <div>
-        <h1>DEUTSCH LAB</h1>
-        <div class="sub" id="statsText">袣谢褞褔懈: 0 路 袣芯屑斜芯: x1</div>
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>DEUTSCH LAB</h1>
+          <div class="stats-line">
+            <span class="chip-stat">🔑 <b id="keyCount">0</b></span>
+            <span class="chip-stat">⚡ <b id="comboText">x1</b></span>
+          </div>
+        </div>
       </div>
-      <select id="levelSelect" aria-label="校褉芯胁械薪褜">
-        <option value="A1">A1</option>
-        <option value="A2" selected>A2</option>
-        <option value="B1">B1</option>
-        <option value="B2">B2</option>
-        <option value="C1">C1</option>
-      </select>
+
+      <div class="top-controls">
+        <button class="icon-btn" id="themeToggleBtn" title="Сменить стиль">🎨</button>
+        <select id="levelSelect" aria-label="Уровень">
+          <option value="A1">A1</option>
+          <option value="A2" selected>A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+        </select>
+      </div>
     </header>
 
-    <div class="combo-wrap">
-      <div class="combo-bar" id="comboBar"></div>
+    <!-- ПОЛОСКА КОМБО -->
+    <div class="combo-track">
+      <div class="combo-fill" id="comboBar"></div>
     </div>
 
-    <nav class="tabs">
-      <button class="tab active" data-tab="daily">5 褋谢芯胁 写薪褟</button>
-      <button class="tab" data-tab="dict">小谢芯胁邪褉褜</button>
-      <button class="tab" data-tab="train">孝褉械薪懈褉芯胁泻邪</button>
-      <button class="tab" data-tab="read">效褌械薪懈械</button>
-      <button class="tab" data-tab="gacha">袚邪褔邪</button>
+    <!-- БАННЕР РЕАКЦИИ ПЕРСОНАЖА -->
+    <div class="mentor-banner" id="mentorBanner">
+      <div class="mentor-avatar" id="mentorAvatar">Ф</div>
+      <div class="mentor-body">
+        <div class="mentor-name" id="mentorName">Фан Уцзю</div>
+        <div class="mentor-quote" id="mentorQuote">Начнём, лучик. Пять слов на сегодня уже готовы.</div>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 1: 5 СЛОВ ДНЯ -->
+    <main class="content">
+      <section id="tab-daily" class="panel active">
+        <div class="section-head">
+          <div>
+            <h2>5 слов дня</h2>
+            <p class="muted">Отмечай «Знаю», чтобы забирать ключи</p>
+          </div>
+          <div class="ring-badge" id="dailyCounter">0/5</div>
+        </div>
+        <div id="dailyList" class="word-stack"></div>
+      </section>
+
+      <!-- ВКЛАДКА 2: СЛОВАРЬ -->
+      <section id="tab-dict" class="panel">
+        <div class="section-head">
+          <div>
+            <h2 id="dictHeader">A2: изучено 0/200</h2>
+            <p class="muted" id="dictLoadedBadge">В базе сейчас: 0 слов</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="dictSearch" placeholder="Найти слово или перевод..." autocomplete="off" />
+          <button class="clear-btn" id="clearSearchBtn">✕</button>
+        </div>
+
+        <div class="segmented" id="dictFilters">
+          <button class="seg-btn active" data-filter="all">Все</button>
+          <button class="seg-btn" data-filter="unknown">Учить</button>
+          <button class="seg-btn" data-filter="known">Выучены</button>
+        </div>
+
+        <div id="dictList" class="word-stack"></div>
+      </section>
+
+      <!-- ВКЛАДКА 3: ТРЕНИРОВКА -->
+      <section id="tab-train" class="panel">
+        <div class="mode-scroll" id="modePills">
+          <button class="mode-chip active" data-mode="article">🎯 Артикль</button>
+          <button class="mode-chip" data-mode="full">✍️ Слово + артикль</button>
+          <button class="mode-chip" data-mode="translate">🇷🇺 Перевод</button>
+          <button class="mode-chip" data-mode="plural">🔢 Мн. число</button>
+        </div>
+
+        <div class="trainer-card" id="trainCard">
+          <div class="card-top">
+            <span class="lvl-pill" id="trainLevelBadge">A2</span>
+            <button class="audio-pill" id="speakTrainBtn">🔊 Послушать</button>
+          </div>
+
+          <div class="word-stage">
+            <div class="prompt-main" id="trainPrompt">...</div>
+            <div class="prompt-sub" id="trainSub">...</div>
+          </div>
+
+          <div id="articleChoices" class="art-pad">
+            <button class="art-key k-der" data-art="der"><span>der</span><small>муж.</small></button>
+            <button class="art-key k-die" data-art="die"><span>die</span><small>жен.</small></button>
+            <button class="art-key k-das" data-art="das"><span>das</span><small>сред.</small></button>
+            <button class="art-key k-pl" data-art="die (Pl.)"><span>die (Pl.)</span><small>мн.ч.</small></button>
+          </div>
+
+          <div id="inputBox" class="type-pad hidden">
+            <input type="text" id="answerInput" placeholder="Введи ответ..." autocomplete="off" />
+            <button class="btn-main" id="checkBtn">Проверить</button>
+          </div>
+
+          <div class="result-toast" id="trainFeedback"></div>
+
+          <div class="bottom-actions">
+            <button class="btn-know-big" id="knowBtn">✓ Уже знаю</button>
+            <button class="btn-skip" id="nextTrainBtn">Пропустить →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 4: ЧТЕНИЕ ВСЛУХ -->
+      <section id="tab-read" class="panel">
+        <div class="section-head">
+          <div>
+            <h2 id="readTitle">Сюжетный текст</h2>
+            <p class="muted">Читай вслух для скорости и четкости</p>
+          </div>
+          <button class="btn-pill" id="nextTextBtn">Другой ↻</button>
+        </div>
+
+        <div class="story-card">
+          <div id="readText" class="story-de"></div>
+          <div id="readTranslation" class="story-ru"></div>
+        </div>
+
+        <button class="btn-main full-width top-space" id="micBtn">🎤 Начать чтение вслух</button>
+        <div class="mic-bar">
+          <span class="badge-soft" id="micStatus">Микрофон готов</span>
+          <button class="btn-pill" id="speakStoryBtn">🔊 Озвучить текст</button>
+        </div>
+        <div id="spokenResult" class="result-toast"></div>
+      </section>
+
+      <!-- ВКЛАДКА 5: ГАЧА -->
+      <section id="tab-gacha" class="panel">
+        <div class="gacha-hero" id="gachaStage">
+          <div class="rarity-pill" id="gachaRarity">КОЛЛЕКЦИЯ ОБРАЗОВ</div>
+          <div class="gacha-art-icon" id="gachaIcon">✦</div>
+          <div class="gacha-name" id="gachaTitle">Испытай удачу</div>
+          <div class="gacha-text" id="gachaDesc">1 ключ = 1 крутка. Внутри: Машина Бианя, Сё Биань в домашнем и редчайший Фан с кошачьими ушками.</div>
+        </div>
+
+        <button class="btn-gacha" id="pullGachaBtn">✦ Крутить за 1 ключ</button>
+
+        <div class="section-head top-space">
+          <h3>Выбитая коллекция</h3>
+          <span class="badge-soft" id="invCount">0 шт.</span>
+        </div>
+        <div id="inventoryList" class="inv-grid"></div>
+      </section>
+    </main>
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ ПОД БОЛЬШОЙ ПАЛЕЦ -->
+    <nav class="dock">
+      <button class="dock-btn active" data-tab="daily">
+        <span class="dock-ico">🔥</span>
+        <span>5 слов</span>
+      </button>
+      <button class="dock-btn" data-tab="dict">
+        <span class="dock-ico">📚</span>
+        <span>Словарь</span>
+      </button>
+      <button class="dock-btn" data-tab="train">
+        <span class="dock-ico">⚡</span>
+        <span>Тренинг</span>
+      </button>
+      <button class="dock-btn" data-tab="read">
+        <span class="dock-ico">🎙️</span>
+        <span>Чтение</span>
+      </button>
+      <button class="dock-btn" data-tab="gacha">
+        <span class="dock-ico">🎁</span>
+        <span>Гача</span>
+      </button>
     </nav>
-
-    <section id="tab-daily" class="panel active">
-      <div class="card">
-        <div class="row-between">
-          <h2>5 褋谢芯胁 褋械谐芯写薪褟褕薪械谐芯 写薪褟</h2>
-          <span class="badge" id="dailyCounter">0 / 5</span>
-        </div>
-        <p class="muted">袧邪卸懈屑邪泄 芦馃攰禄, 褔褌芯斜褘 锌芯褋谢褍褕邪褌褜, 懈谢懈 芦袟薪邪褞禄, 褔褌芯斜褘 芯褌屑械褌懈褌褜 褋谢芯胁芯 懈蟹褍褔械薪薪褘屑.</p>
-        <div id="dailyList" class="word-list"></div>
-      </div>
-    </section>
-
-    <section id="tab-dict" class="panel">
-      <div class="card">
-        <div class="row-between">
-          <h2 id="dictHeader">A1: 懈蟹褍褔械薪芯 0/150</h2>
-          <span class="badge" id="dictLoadedBadge">袙 斜邪蟹械: 0</span>
-        </div>
-
-        <div class="search-row">
-          <input type="text" id="dictSearch" placeholder="袩芯懈褋泻 锌芯 褋谢芯胁褍 懈谢懈 锌械褉械胁芯写褍..." autocomplete="off" />
-          <button class="btn-secondary" id="clearSearchBtn">鉁�</button>
-        </div>
-
-        <div class="filter-pills" id="dictFilters">
-          <button class="pill active" data-filter="all">袙褋械</button>
-          <button class="pill" data-filter="unknown">袧械 胁褘褍褔械薪褘</button>
-          <button class="pill" data-filter="known">袙褘褍褔械薪褘</button>
-        </div>
-
-        <div id="dictList" class="word-list"></div>
-      </div>
-    </section>
-
-    <section id="tab-train" class="panel">
-      <div class="mode-pills" id="modePills">
-        <button class="pill active" data-mode="article">袗褉褌懈泻谢褜</button>
-        <button class="pill" data-mode="full">小谢芯胁芯 + 邪褉褌懈泻谢褜</button>
-        <button class="pill" data-mode="translate">袩械褉械胁芯写</button>
-        <button class="pill" data-mode="plural">袦薪. 褔懈褋谢芯</button>
-      </div>
-
-      <div class="card flashcard" id="trainCard">
-        <div class="row-between">
-          <span class="badge" id="trainLevelBadge">A2</span>
-          <button class="btn-ghost" id="speakTrainBtn">馃攰 袨蟹胁褍褔懈褌褜</button>
-        </div>
-
-        <div class="prompt-main" id="trainPrompt">...</div>
-        <div class="prompt-sub" id="trainSub">...</div>
-
-        <div id="articleChoices" class="article-grid">
-          <button class="art-btn art-der" data-art="der">der</button>
-          <button class="art-btn art-die" data-art="die">die</button>
-          <button class="art-btn art-das" data-art="das">das</button>
-          <button class="art-btn art-pl" data-art="die (Pl.)">die (Pl.)</button>
-        </div>
-
-        <div id="inputBox" class="input-box hidden">
-          <input type="text" id="answerInput" placeholder="袙胁械写懈 芯褌胁械褌..." autocomplete="off" />
-          <button class="btn-primary" id="checkBtn">袩褉芯胁械褉懈褌褜</button>
-        </div>
-
-        <div class="feedback" id="trainFeedback"></div>
-
-        <div class="card-actions">
-          <button class="btn-success" id="knowBtn">鉁� 袟薪邪褞</button>
-          <button class="btn-secondary" id="nextTrainBtn">袛邪谢褜褕械 鈫�</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-read" class="panel">
-      <div class="card">
-        <div class="row-between">
-          <h2 id="readTitle">小褞卸械褌薪褘泄 褌械泻褋褌</h2>
-          <button class="btn-ghost" id="nextTextBtn">小谢械写褍褞褖懈泄 褌械泻褋褌</button>
-        </div>
-        <div id="readText" class="read-box"></div>
-        <div id="readTranslation" class="muted small-top"></div>
-
-        <div class="card-actions top-gap">
-          <button class="btn-primary" id="micBtn">馃帳 效懈褌邪褌褜 胁褋谢褍褏</button>
-          <span class="badge" id="micStatus">袚芯褌芯胁</span>
-        </div>
-        <div id="spokenResult" class="feedback"></div>
-      </div>
-    </section>
-
-    <section id="tab-gacha" class="panel">
-      <div class="card center">
-        <h2>袣褉褍褌泻邪 芯斜褉邪蟹芯胁</h2>
-        <p class="muted">袧褍卸械薪 1 泻谢褞褔 (写邪褢褌褋褟 蟹邪 泻邪卸写褘械 2 锌褉邪胁懈谢褜薪褘褏 芯褌胁械褌邪 懈谢懈 蟹邪 泻薪芯锌泻褍 芦袟薪邪褞禄).</p>
-
-        <div class="gacha-stage" id="gachaStage">
-          <div class="rarity-tag" id="gachaRarity">袨袞袠袛袗袧袠袝</div>
-          <div class="gacha-title" id="gachaTitle">袧邪卸屑懈 芦袣褉褍褌懈褌褜禄</div>
-          <div class="gacha-desc" id="gachaDesc">袙 锌褍谢械 械褋褌褜 芯斜褘褔薪褘械 写褉芯锌褘 懈 褉械写褔邪泄褕懈泄 肖邪薪 褋 泻芯褕邪褔褜懈屑懈 褍褕泻邪屑懈.</div>
-        </div>
-
-        <button class="btn-primary big-btn" id="pullGachaBtn">鉁� 袣褉褍褌懈褌褜 (1 泻谢褞褔)</button>
-
-        <h3 class="left small-top">袣芯谢谢械泻褑懈褟 (<span id="invCount">0</span>)</h3>
-        <div id="inventoryList" class="inv-list"></div>
-      </div>
-    </section>
   </div>
 
   <script src="app.js"></script>
