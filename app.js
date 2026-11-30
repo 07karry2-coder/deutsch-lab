@@ -6,7 +6,7 @@ const MENTOR_LINES = {
   ],
   err: [
     { a: "Ф", name: "Фан Уцзю", text: "Ничего страшного, лучик. Попробуем ещё раз." },
-    { a: "Б", name: "Сё Биань", text: "Не беда, Сейко. В следующий раз точно попадёшь." }
+    { a: "Б", name: "Сё Биань", text: "Не беда, Сейко. В следующий раз попадёшь." }
   ]
 };
 
@@ -73,21 +73,18 @@ const GACHA_POOL = [
   { icon: "📘", name: "Карманный разговорник", rarity: "Обычное", cls: "", desc: "Немецкие фразы на каждый день." }
 ];
 
-const STORAGE_KEY = "deutsch_lab_v8";
+const STORAGE_KEY = "deutsch_lab_v9";
 const todayKey = new Date().toISOString().slice(0, 10);
 
 let state = loadState();
-let currentMode = "article";
+let trainScope = "daily";   // daily | level | review
+let trainMode = "mix";      // mix | article | mc_ru | mc_de | input | plural | listen
+let activeTestType = "article";
 let currentDictFilter = "all";
 let currentWord = null;
-let fcWord = null;
-let fcFlipped = false;
-let tilePieces = [];
-let pickedTiles = [];
-let selectedPairDe = null;
-let selectedPairRu = null;
-let matchedPairIds = new Set();
-let currentPairs = [];
+let lastWordKey = null;
+let lastTestType = null;
+let questionLocked = false;
 
 function defaultState() {
   return {
@@ -96,6 +93,7 @@ function defaultState() {
     known: [],
     wordHits: {},
     wordMisses: {},
+    reviewCounts: {},
     correctSinceKey: 0,
     learnedSinceKey: 0,
     keys: 2,
@@ -104,6 +102,7 @@ function defaultState() {
     pity10: 0,
     inventory: [],
     dailyDate: todayKey,
+    dailyLevel: "A1",
     dailyIds: []
   };
 }
@@ -112,6 +111,7 @@ function loadState() {
   try {
     const raw =
       localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("deutsch_lab_v8") ||
       localStorage.getItem("deutsch_lab_v7") ||
       localStorage.getItem("deutsch_lab_v6");
     if (!raw) return defaultState();
@@ -130,6 +130,45 @@ function applyTheme() {
   document.body.className = state.theme === "bian" ? "theme-bian" : "theme-fan";
 }
 
+/* ЗВУК */
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function playTone(freq, duration = 0.12, type = "sine") {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch {}
+}
+
+function sfxOk() {
+  playTone(587, 0.1, "triangle");
+  setTimeout(() => playTone(880, 0.14, "sine"), 65);
+}
+
+function sfxErr() {
+  playTone(155, 0.18, "sawtooth");
+}
+
+function speakGerman(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "de-DE";
+  utter.rate = 0.94;
+  window.speechSynthesis.speak(utter);
+}
+
+/* БАЗА СЛОВ */
 function getPool(lvl = state.level) {
   if (typeof WORDS !== "undefined" && Array.isArray(WORDS[lvl]) && WORDS[lvl].length > 0) {
     return WORDS[lvl];
@@ -138,7 +177,8 @@ function getPool(lvl = state.level) {
     { type: "noun", art: "der", word: "Tisch", plural: "Tische", ru: "стол" },
     { type: "noun", art: "die", word: "Lampe", plural: "Lampen", ru: "лампа" },
     { type: "noun", art: "das", word: "Buch", plural: "Bücher", ru: "книга" },
-    { type: "noun", art: "der", word: "Stuhl", plural: "Stühle", ru: "стул" }
+    { type: "noun", art: "der", word: "Stuhl", plural: "Stühle", ru: "стул" },
+    { type: "noun", art: "die", word: "Tür", plural: "Türen", ru: "дверь" }
   ];
 }
 
@@ -146,20 +186,21 @@ function wordId(lvl, w) {
   return `${lvl}:${w.word}`;
 }
 
-function formatFullWord(w) {
+function formatFull(w) {
   return w.art ? `${w.art} ${w.word}` : w.word;
 }
 
-function speakGerman(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "de-DE";
-  utter.rate = 0.95;
-  window.speechSynthesis.speak(utter);
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
-function setMentorMood(type) {
+/* ШАПКА И МЕНТОР */
+function setMentor(type) {
   const pool = MENTOR_LINES[type];
   if (!pool) return;
   const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -171,12 +212,22 @@ function setMentorMood(type) {
 function updateTopbar() {
   const streak = (state.correctSinceKey || 0) % 2;
   document.getElementById("keyCount").textContent = state.keys;
-  document.getElementById("comboText").textContent = `x${1 + Math.floor(state.combo / 3)} · ${streak}/2`;
+  document.getElementById("comboText").textContent = `${streak}/2`;
   const pct = Math.min(100, (state.combo % 6) * (100 / 6));
   document.getElementById("comboBar").style.width = `${pct}%`;
 }
 
-function rewardCorrectAnswer() {
+function switchTab(tabName) {
+  document.querySelectorAll(".dock-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.toggle("active", p.id === `tab-${tabName}`);
+  });
+}
+
+/* ПРОГРЕСС И КЛЮЧИ */
+function rewardAnswerKey() {
   state.correctSinceKey = (state.correctSinceKey || 0) + 1;
   if (state.correctSinceKey >= 2) {
     state.keys += 1;
@@ -184,7 +235,7 @@ function rewardCorrectAnswer() {
   }
 }
 
-function grantLearnedKey() {
+function rewardLearnedKey() {
   state.learnedSinceKey = (state.learnedSinceKey || 0) + 1;
   if (state.learnedSinceKey >= 2) {
     state.keys += 1;
@@ -198,10 +249,11 @@ function markWordKnown(lvl, w) {
     state.known.push(id);
     state.wordHits[id] = 5;
     state.wordMisses[id] = 0;
-    grantLearnedKey();
-    setMentorMood("ok");
+    rewardLearnedKey();
+    sfxOk();
+    setMentor("ok");
     saveState();
-    renderAllWordViews();
+    renderAllViews();
   }
 }
 
@@ -211,74 +263,131 @@ function unmarkWordKnown(lvl, w) {
   state.wordHits[id] = 0;
   state.wordMisses[id] = 0;
   saveState();
-  renderAllWordViews();
+  renderAllViews();
 }
 
-function recordWordHit(lvl, w) {
+function recordHit(lvl, w) {
   const id = wordId(lvl, w);
   state.combo += 1;
-  rewardCorrectAnswer();
-  setMentorMood("ok");
+  rewardAnswerKey();
+  sfxOk();
+  setMentor("ok");
 
+  if (trainScope === "review" && state.known.includes(id)) {
+    state.reviewCounts[id] = (state.reviewCounts[id] || 0) + 1;
+    state.wordMisses[id] = 0;
+    saveState();
+    return { hits: 5, justLearned: false, reviewCount: state.reviewCounts[id] };
+  }
+
+  let justLearned = false;
   if (!state.known.includes(id)) {
-    const nextHits = (state.wordHits[id] || 0) + 1;
-    state.wordHits[id] = nextHits;
-    if (nextHits >= 5) {
+    const next = (state.wordHits[id] || 0) + 1;
+    state.wordHits[id] = next;
+    if (next >= 5) {
       state.known.push(id);
       state.wordMisses[id] = 0;
-      grantLearnedKey();
-      renderAllWordViews();
+      rewardLearnedKey();
+      justLearned = true;
+      renderAllViews();
     }
   }
   saveState();
-  return state.wordHits[id] || 0;
+  return { hits: state.wordHits[id] || 0, justLearned, reviewCount: 0 };
 }
 
-function recordWordMiss(lvl, w) {
+function recordMiss(lvl, w) {
   const id = wordId(lvl, w);
   state.combo = 0;
   state.correctSinceKey = 0;
-  setMentorMood("err");
+  sfxErr();
+  setMentor("err");
+
+  if (trainScope === "review" && state.known.includes(id)) {
+    const misses = (state.wordMisses[id] || 0) + 1;
+    if (misses >= 2) {
+      state.known = state.known.filter(x => x !== id);
+      state.wordHits[id] = 4;
+      state.wordMisses[id] = 0;
+      saveState();
+      renderAllViews();
+      return { hits: 4, demoted: true };
+    }
+    state.wordMisses[id] = misses;
+    saveState();
+    return { hits: 5, demoted: false };
+  }
 
   if (!state.known.includes(id)) {
-    const nextMiss = (state.wordMisses[id] || 0) + 1;
-    if (nextMiss >= 2) {
+    const misses = (state.wordMisses[id] || 0) + 1;
+    if (misses >= 2) {
       state.wordHits[id] = Math.max(0, (state.wordHits[id] || 0) - 1);
       state.wordMisses[id] = 0;
     } else {
-      state.wordMisses[id] = nextMiss;
+      state.wordMisses[id] = misses;
     }
   }
   saveState();
-  return state.wordHits[id] || 0;
+  return { hits: state.wordHits[id] || 0, demoted: false };
 }
 
-function flashCard(ok) {
-  const card = document.getElementById("trainCard");
-  card.classList.remove("flash-ok", "flash-err");
-  void card.offsetWidth;
-  card.classList.add(ok ? "flash-ok" : "flash-err");
+/* 5 СЛОВ ДНЯ */
+function ensureDailyWords(forceNew = false) {
+  const pool = getPool();
+  const needRefresh =
+    forceNew ||
+    state.dailyDate !== todayKey ||
+    state.dailyLevel !== state.level ||
+    !Array.isArray(state.dailyIds) ||
+    state.dailyIds.length === 0;
+
+  if (!needRefresh) return;
+
+  const unlearned = pool.filter(w => !state.known.includes(wordId(state.level, w)));
+  const base = unlearned.length >= 5 ? unlearned : pool;
+  const nouns = shuffle(base.filter(w => w.art));
+  const others = shuffle(base.filter(w => !w.art));
+
+  const picked = [];
+  while (picked.length < 4 && nouns.length > 0) picked.push(nouns.shift());
+  const rest = shuffle([...nouns, ...others]);
+  while (picked.length < 5 && rest.length > 0) picked.push(rest.shift());
+
+  state.dailyIds = picked.map(w => wordId(state.level, w));
+  state.dailyDate = todayKey;
+  state.dailyLevel = state.level;
+  saveState();
 }
 
-function buildWordItem(w, isKnown, allowRemove) {
+function getDailyWords() {
+  ensureDailyWords(false);
+  const pool = getPool();
+  return pool.filter(w => state.dailyIds.includes(wordId(state.level, w)));
+}
+
+/* РЕНДЕР КАРТОЧЕК СЛОВ */
+function buildWordRow(w, isKnown, allowRemove) {
   const id = wordId(state.level, w);
   const hits = isKnown ? 5 : (state.wordHits[id] || 0);
-  const artHtml = w.art ? `<span class="art-${w.art}-txt">${w.art}</span> ` : "";
-  const plHtml = w.plural ? ` · ${w.plural}` : "";
+  const artHtml = w.art ? `<span class="art-${w.art}">${w.art}</span> ` : "";
+  const extra = w.plural ? ` · ${w.plural}` : "";
+  const dots = Array.from({ length: 5 }, (_, i) =>
+    `<span class="mini-dot${i < hits ? " on" : ""}"></span>`
+  ).join("");
 
-  const el = document.createElement("div");
-  el.className = "word-row" + (isKnown ? " known" : "");
-  el.innerHTML = `
+  const row = document.createElement("div");
+  row.className = "word-item" + (isKnown ? " known" : "");
+  row.innerHTML = `
     <div>
-      <div class="word-de">${artHtml}${w.word}</div>
-      <div class="word-meta">${w.ru}${plHtml} · ${hits}/5</div>
+      <div class="word-main">${artHtml}${w.word}</div>
+      <div class="word-sub">${w.ru}${extra}</div>
+      <div class="mini-dots">${dots}</div>
     </div>
-    <button class="word-action" type="button">${isKnown ? (allowRemove ? "Убрать" : "5/5") : "Знаю"}</button>
+    <button class="row-btn" type="button">${isKnown ? (allowRemove ? "Убрать" : "Выучено") : "Знаю"}</button>
   `;
 
-  el.onclick = () => speakGerman(formatFullWord(w));
-  const actBtn = el.querySelector(".word-action");
-  actBtn.onclick = (e) => {
+  row.onclick = () => speakGerman(formatFull(w));
+  row.querySelector(".row-btn").onclick = (e) => {
     e.stopPropagation();
     if (isKnown && allowRemove) {
       unmarkWordKnown(state.level, w);
@@ -286,44 +395,47 @@ function buildWordItem(w, isKnown, allowRemove) {
       markWordKnown(state.level, w);
     }
   };
-  return el;
-}
-
-function ensureDailyWords() {
-  const pool = getPool();
-  if (state.dailyDate !== todayKey || state.dailyIds.length === 0) {
-    const candidates = pool.filter(w => !state.known.includes(wordId(state.level, w)));
-    const src = candidates.length >= 5 ? candidates : pool;
-    state.dailyIds = src.slice(0, 5).map(w => wordId(state.level, w));
-    state.dailyDate = todayKey;
-    saveState();
-  }
+  return row;
 }
 
 function renderDaily() {
-  ensureDailyWords();
+  const items = getDailyWords();
   const list = document.getElementById("dailyList");
   list.innerHTML = "";
-  const pool = getPool();
-  const items = pool.filter(w => state.dailyIds.includes(wordId(state.level, w)));
   let knownCount = 0;
 
   items.forEach(w => {
     const isKnown = state.known.includes(wordId(state.level, w));
     if (isKnown) knownCount += 1;
-    list.appendChild(buildWordItem(w, isKnown, false));
+    list.appendChild(buildWordRow(w, isKnown, false));
   });
 
   document.getElementById("dailyCounter").textContent = `${knownCount}/${items.length}`;
+
+  const pool = getPool();
+  const totalKnown = pool.filter(w => state.known.includes(wordId(state.level, w))).length;
+  const revBtn = document.getElementById("startReviewFromHomeBtn");
+  revBtn.textContent = totalKnown > 0 ? `Повторить (${totalKnown})` : "Повторение";
 }
 
 function renderDictionary() {
   const pool = getPool();
-  const target = (typeof LEVEL_TARGETS !== "undefined" && LEVEL_TARGETS[state.level]) ? LEVEL_TARGETS[state.level] : pool.length;
-  const knownCount = pool.filter(w => state.known.includes(wordId(state.level, w))).length;
+  const targets = typeof LEVEL_TARGETS !== "undefined" ? LEVEL_TARGETS : {};
+  const targetCount = targets[state.level] || pool.length;
+  const knownItems = pool.filter(w => state.known.includes(wordId(state.level, w)));
 
-  document.getElementById("dictHeader").textContent = `${state.level}: изучено ${knownCount}/${target}`;
-  document.getElementById("dictLoadedBadge").textContent = `Загружено слов: ${pool.length}`;
+  document.getElementById("dictHeader").textContent =
+    `${state.level}: изучено ${knownItems.length}/${targetCount}`;
+  document.getElementById("dictLoadedBadge").textContent =
+    `В базе: ${pool.length} слов`;
+
+  const banner = document.getElementById("dictReviewBanner");
+  if (knownItems.length > 0) {
+    banner.classList.remove("hidden");
+    document.getElementById("rbSub").textContent = `Выучено слов на ${state.level}: ${knownItems.length}`;
+  } else {
+    banner.classList.add("hidden");
+  }
 
   const q = document.getElementById("dictSearch").value.trim().toLowerCase();
   const filtered = pool.filter(w => {
@@ -336,312 +448,290 @@ function renderDictionary() {
 
   const list = document.getElementById("dictList");
   list.innerHTML = "";
+
   if (filtered.length === 0) {
-    list.innerHTML = `<div class="subtext">Ничего не найдено.</div>`;
+    list.innerHTML = `<div class="hint">Ничего не найдено.</div>`;
     return;
   }
 
   filtered.forEach(w => {
     const isKnown = state.known.includes(wordId(state.level, w));
-    list.appendChild(buildWordItem(w, isKnown, true));
+    list.appendChild(buildWordRow(w, isKnown, true));
   });
 }
 
-function renderAllWordViews() {
+function renderAllViews() {
   renderDaily();
   renderDictionary();
 }
 
-/* QUIZLET КАРТОЧКИ */
-function nextFlashcard() {
-  const pool = getPool();
-  const unknown = pool.filter(w => !state.known.includes(wordId(state.level, w)));
-  const src = unknown.length > 0 ? unknown : pool;
-  fcWord = src[Math.floor(Math.random() * src.length)];
-  fcFlipped = false;
-  renderFlashcard();
-}
-
-function renderFlashcard() {
-  if (!fcWord) return;
-  const card = document.getElementById("flashcard");
-  card.classList.toggle("flipped", fcFlipped);
-  document.getElementById("cardCounter").textContent = state.level;
-
-  if (!fcFlipped) {
-    document.getElementById("fcFaceBadge").textContent = "DEUTSCH";
-    document.getElementById("fcMain").textContent = formatFullWord(fcWord);
-    document.getElementById("fcSub").textContent = fcWord.plural ? `Форма: ${fcWord.plural}` : "";
-    document.getElementById("fcHint").textContent = "Нажми, чтобы открыть перевод ✦";
-  } else {
-    document.getElementById("fcFaceBadge").textContent = "ПЕРЕВОД";
-    document.getElementById("fcMain").textContent = fcWord.ru;
-    document.getElementById("fcSub").textContent = formatFullWord(fcWord);
-    document.getElementById("fcHint").textContent = "Нажми, чтобы вернуть немецкую сторону";
-  }
-}
-
-/* СБОРКА ИЗ ПЛАШЕК (DUOLINGO) */
-function splitIntoTiles(text) {
-  const clean = text.trim();
-  if (clean.includes(" ")) {
-    return clean.split(/\s+/);
-  }
-  const parts = [];
-  for (let i = 0; i < clean.length; i += 3) {
-    parts.push(clean.slice(i, i + 3));
-  }
-  return parts;
-}
-
-function setupTilesMode() {
-  const target = formatFullWord(currentWord);
-  tilePieces = splitIntoTiles(target);
-  pickedTiles = [];
-
-  const shuffled = [...tilePieces].sort(() => Math.random() - 0.5);
-  if (shuffled.join("") === tilePieces.join("") && shuffled.length > 1) {
-    shuffled.reverse();
-  }
-
-  document.getElementById("tilePrompt").textContent = currentWord.ru;
-  document.getElementById("tileSub").textContent = currentWord.art
-    ? "Собери артикль и слово"
-    : "Собери слово";
-
-  renderTiles(shuffled);
-}
-
-function renderTiles(bankSource = null) {
-  const slot = document.getElementById("tileAnswerSlot");
-  const bank = document.getElementById("tileBank");
-  slot.innerHTML = "";
-
-  pickedTiles.forEach((piece, idx) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "tile-chip";
-    b.textContent = piece;
-    b.onclick = () => {
-      pickedTiles.splice(idx, 1);
-      renderTiles();
-    };
-    slot.appendChild(b);
+/* ТРЕНИРОВКА (5 СЛОВ / УРОВЕНЬ / ПОВТОРЕНИЕ + МИКС ТЕСТОВ) */
+function setScope(scope, preferredMode = null) {
+  trainScope = scope;
+  document.querySelectorAll("#scopePills .seg-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.scope === scope);
   });
-
-  if (bankSource) {
-    bank.innerHTML = "";
-    bankSource.forEach((piece) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "tile-chip";
-      b.textContent = piece;
-      b.onclick = () => {
-        if (b.disabled) return;
-        b.disabled = true;
-        b.style.opacity = "0.35";
-        pickedTiles.push(piece);
-        renderTiles();
-      };
-      bank.appendChild(b);
+  if (preferredMode) {
+    trainMode = preferredMode;
+    document.querySelectorAll("#modePills .mode-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.mode === preferredMode);
     });
   }
+  lastWordKey = null;
+  pickNextQuestion();
 }
 
-function checkTilesMode() {
-  if (!currentWord || pickedTiles.length === 0) return;
-  const attempt = pickedTiles.join(currentWord.art ? " " : "").replace(/\s+/g, " ").trim().toLowerCase();
-  const expected = formatFullWord(currentWord).toLowerCase();
+function getTrainingSource() {
+  const fullPool = getPool();
+  if (trainScope === "daily") {
+    const daily = getDailyWords();
+    const unlearnedDaily = daily.filter(w => !state.known.includes(wordId(state.level, w)));
+    return unlearnedDaily.length > 0 ? unlearnedDaily : daily;
+  }
+  if (trainScope === "review") {
+    return fullPool.filter(w => state.known.includes(wordId(state.level, w)));
+  }
+  const unlearned = fullPool.filter(w => !state.known.includes(wordId(state.level, w)));
+  return unlearned.length > 0 ? unlearned : fullPool;
+}
+
+function renderDots(hits, isKnown) {
+  const bar = document.getElementById("masteryDots");
+  bar.innerHTML = Array.from({ length: 5 }, (_, i) => {
+    const cls = isKnown ? "dot-seg done" : (i < hits ? "dot-seg on" : "dot-seg");
+    return `<span class="${cls}"></span>`;
+  }).join("");
+}
+
+function flashStage(ok) {
+  const card = document.getElementById("trainCard");
+  card.classList.remove("flash-ok", "flash-err");
+  void card.offsetWidth;
+  card.classList.add(ok ? "flash-ok" : "flash-err");
+}
+
+function setFeedback(text, kind = "") {
   const fb = document.getElementById("trainFeedback");
-
-  if (attempt === expected) {
-    const hits = recordWordHit(state.level, currentWord);
-    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-    fb.textContent = `✓ Верно (${hits}/5): ${formatFullWord(currentWord)}`;
-    flashCard(true);
-    setTimeout(pickNextWord, 850);
-  } else {
-    const hits = recordWordMiss(state.level, currentWord);
-    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-    fb.textContent = `✕ Нужно: ${formatFullWord(currentWord)} (${hits}/5)`;
-    flashCard(false);
-  }
+  fb.textContent = text;
+  fb.className = "feedback" + (kind ? ` ${kind}` : "");
 }
 
-/* ПАРЫ (DUOLINGO) */
-function setupPairsMode() {
-  const pool = getPool();
-  const sample = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
-  currentPairs = sample.map((w, i) => ({ id: i, de: formatFullWord(w), ru: w.ru, raw: w }));
-  selectedPairDe = null;
-  selectedPairRu = null;
-  matchedPairIds.clear();
-  document.getElementById("trainFeedback").textContent = "";
-  renderPairs();
-}
-
-function renderPairs() {
-  const colDe = document.getElementById("pairsDe");
-  const colRu = document.getElementById("pairsRu");
-  colDe.innerHTML = "";
-  colRu.innerHTML = "";
-
-  const ruOrder = [...currentPairs].sort(() => Math.random() - 0.5);
-
-  currentPairs.forEach(item => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pair-btn" +
-      (matchedPairIds.has(item.id) ? " matched" : "") +
-      (selectedPairDe === item.id ? " selected" : "");
-    btn.textContent = item.de;
-    btn.onclick = () => {
-      selectedPairDe = item.id;
-      speakGerman(item.de);
-      evaluatePairSelection();
-      renderPairs();
-    };
-    colDe.appendChild(btn);
-  });
-
-  ruOrder.forEach(item => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pair-btn" +
-      (matchedPairIds.has(item.id) ? " matched" : "") +
-      (selectedPairRu === item.id ? " selected" : "");
-    btn.textContent = item.ru;
-    btn.onclick = () => {
-      selectedPairRu = item.id;
-      evaluatePairSelection();
-      renderPairs();
-    };
-    colRu.appendChild(btn);
-  });
-}
-
-function evaluatePairSelection() {
-  if (selectedPairDe === null || selectedPairRu === null) return;
-  const fb = document.getElementById("trainFeedback");
-
-  if (selectedPairDe === selectedPairRu) {
-    const pair = currentPairs.find(p => p.id === selectedPairDe);
-    matchedPairIds.add(selectedPairDe);
-    const hits = recordWordHit(state.level, pair.raw);
-    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-    fb.textContent = `✓ Пара найдена (${hits}/5)`;
-    flashCard(true);
-    if (matchedPairIds.size === currentPairs.length) {
-      setTimeout(setupPairsMode, 750);
-    }
-  } else {
-    const pair = currentPairs.find(p => p.id === selectedPairDe);
-    if (pair) recordWordMiss(state.level, pair.raw);
-    fb.textContent = "✕ Не та пара · серия сброшена";
-    flashCard(false);
+function chooseTestTypeForWord(w) {
+  if (trainMode !== "mix") {
+    if (trainMode === "article" && !w.art) return "mc_ru";
+    if (trainMode === "plural" && (!w.art || !w.plural)) return "input";
+    return trainMode;
   }
 
-  selectedPairDe = null;
-  selectedPairRu = null;
-}
-
-/* ОСНОВНОЙ ТРЕНАЖЁР */
-function pickNextWord() {
-  let pool = getPool();
-  if (currentMode === "article" || currentMode === "plural") {
-    const nouns = pool.filter(w => w.art);
-    if (nouns.length > 0) pool = nouns;
+  const options = ["mc_ru", "mc_de", "input", "listen"];
+  if (w.art) {
+    options.push("article", "article");
+    if (w.plural && w.plural !== w.word) options.push("plural");
   }
 
-  const unknown = pool.filter(w => !state.known.includes(wordId(state.level, w)));
-  const src = unknown.length > 0 ? unknown : pool;
-  currentWord = src[Math.floor(Math.random() * src.length)];
+  const filtered = options.filter(t => t !== lastTestType);
+  const src = filtered.length > 0 ? filtered : options;
+  return src[Math.floor(Math.random() * src.length)];
+}
 
+function getDistractors(targetWord, count = 3) {
+  const pool = getPool().filter(w => w.word !== targetWord.word && w.ru !== targetWord.ru);
+  return shuffle(pool).slice(0, count);
+}
+
+function pickNextQuestion() {
+  questionLocked = false;
+  let source = getTrainingSource();
+
+  if ((trainMode === "article" || trainMode === "plural") && source.some(w => w.art)) {
+    source = source.filter(w => w.art);
+  }
+
+  const emptyBox = document.getElementById("trainEmptyState");
+  const activeArea = document.getElementById("trainActiveArea");
+  const bottomActions = document.getElementById("trainBottomActions");
+
+  if (source.length === 0) {
+    emptyBox.classList.remove("hidden");
+    activeArea.classList.add("hidden");
+    bottomActions.classList.add("hidden");
+    document.getElementById("emptyTitle").textContent = "Пока нет выученных слов";
+    document.getElementById("emptyDesc").textContent =
+      `Выучи слова на уровне ${state.level} (5/5 или «Знаю»), и они появятся в повторении.`;
+    return;
+  }
+
+  emptyBox.classList.add("hidden");
+  activeArea.classList.remove("hidden");
+  bottomActions.classList.remove("hidden");
+
+  const candidates = source.length > 1
+    ? source.filter(w => wordId(state.level, w) !== lastWordKey)
+    : source;
+
+  currentWord = candidates[Math.floor(Math.random() * candidates.length)];
   const id = wordId(state.level, currentWord);
-  const hits = state.known.includes(id) ? 5 : (state.wordHits[id] || 0);
+  lastWordKey = id;
 
-  document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-  document.getElementById("trainFeedback").textContent = "";
+  activeTestType = chooseTestTypeForWord(currentWord);
+  lastTestType = activeTestType;
+
+  const isKnown = state.known.includes(id);
+  const hits = isKnown ? 5 : (state.wordHits[id] || 0);
+  renderDots(hits, isKnown);
+  setFeedback("");
   document.getElementById("answerInput").value = "";
 
-  const bArt = document.getElementById("boxArticle");
-  const bTiles = document.getElementById("boxTiles");
-  const bPairs = document.getElementById("boxPairs");
-  const bInput = document.getElementById("boxInput");
-  const label = document.getElementById("trainModeLabel");
+  const knowBtn = document.getElementById("knowBtn");
+  knowBtn.textContent = trainScope === "review" ? "Дальше" : "Уже знаю";
 
-  [bArt, bTiles, bPairs, bInput].forEach(el => el.classList.add("hidden"));
+  const boxArt = document.getElementById("boxArticle");
+  const boxChoices = document.getElementById("boxChoices");
+  const boxInput = document.getElementById("boxInput");
+  [boxArt, boxChoices, boxInput].forEach(el => el.classList.add("hidden"));
 
-  if (currentMode === "article") {
-    bArt.classList.remove("hidden");
-    label.textContent = "Артикль существительного";
-    document.getElementById("artPrompt").textContent = `___ ${currentWord.word}`;
-    document.getElementById("artSub").textContent = currentWord.ru;
-  } else if (currentMode === "tiles") {
-    bTiles.classList.remove("hidden");
-    label.textContent = "Сборка слова";
-    setupTilesMode();
-  } else if (currentMode === "pairs") {
-    bPairs.classList.remove("hidden");
-    label.textContent = "Подбор пар";
-    setupPairsMode();
-  } else if (currentMode === "full") {
-    bInput.classList.remove("hidden");
-    label.textContent = "Написание целиком";
-    document.getElementById("inputPrompt").textContent = currentWord.ru;
-    document.getElementById("inputSub").textContent = currentWord.art ? "Введи артикль и слово" : "Введи слово";
-  } else if (currentMode === "plural") {
-    bInput.classList.remove("hidden");
-    label.textContent = "Множественное число";
-    document.getElementById("inputPrompt").textContent = formatFullWord(currentWord);
-    document.getElementById("inputSub").textContent = "Введи форму множественного числа";
+  const labelEl = document.getElementById("trainModeLabel");
+  const subEl = document.getElementById("trainSub");
+  const promptEl = document.getElementById("trainPrompt");
+  const scopeTag = trainScope === "daily" ? "5 слов дня · " : (trainScope === "review" ? "Повторение · " : "");
+
+  if (activeTestType === "article") {
+    labelEl.textContent = `${scopeTag}Артикль`;
+    subEl.textContent = currentWord.ru;
+    promptEl.textContent = `___ ${currentWord.word}`;
+    boxArt.classList.remove("hidden");
+  } else if (activeTestType === "mc_ru") {
+    labelEl.textContent = `${scopeTag}Выбери перевод`;
+    subEl.textContent = currentWord.plural ? `Форма: ${currentWord.plural}` : "Что означает это слово?";
+    promptEl.textContent = formatFull(currentWord);
+    renderChoices("ru");
+    boxChoices.classList.remove("hidden");
+  } else if (activeTestType === "mc_de") {
+    labelEl.textContent = `${scopeTag}Выбери немецкое слово`;
+    subEl.textContent = "Найди верный вариант с артиклем";
+    promptEl.textContent = currentWord.ru;
+    renderChoices("de");
+    boxChoices.classList.remove("hidden");
+  } else if (activeTestType === "listen") {
+    labelEl.textContent = `${scopeTag}На слух`;
+    subEl.textContent = "Прослушай и выбери перевод";
+    promptEl.textContent = "🔊 Слушай слово";
+    renderChoices("ru");
+    boxChoices.classList.remove("hidden");
+    setTimeout(() => speakGerman(formatFull(currentWord)), 180);
+  } else if (activeTestType === "plural") {
+    labelEl.textContent = `${scopeTag}Множественное число`;
+    subEl.textContent = `${currentWord.ru} — введи форму мн. числа`;
+    promptEl.textContent = formatFull(currentWord);
+    document.getElementById("answerInput").placeholder = "Например: Tische";
+    boxInput.classList.remove("hidden");
+  } else {
+    labelEl.textContent = `${scopeTag}Написание`;
+    subEl.textContent = currentWord.art ? "Напиши артикль и слово" : "Напиши слово по-немецки";
+    promptEl.textContent = currentWord.ru;
+    document.getElementById("answerInput").placeholder = currentWord.art ? "Например: der Tisch" : "Введи слово";
+    boxInput.classList.remove("hidden");
   }
 }
 
-function checkTextMode() {
+function renderChoices(kind) {
+  const box = document.getElementById("boxChoices");
+  box.innerHTML = "";
+  const distractors = getDistractors(currentWord, 3);
+  const options = shuffle([currentWord, ...distractors]);
+
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-opt";
+    btn.textContent = kind === "ru" ? opt.ru : formatFull(opt);
+    btn.onclick = () => {
+      if (questionLocked) return;
+      const isRight = opt.word === currentWord.word;
+      if (isRight) {
+        btn.classList.add("ok");
+        handleSuccess(`${formatFull(currentWord)} — ${currentWord.ru}`);
+      } else {
+        btn.classList.add("err");
+        handleFailure(kind === "ru" ? currentWord.ru : formatFull(currentWord));
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+
+function handleSuccess(detail) {
+  questionLocked = true;
+  const res = recordHit(state.level, currentWord);
+  const isKnown = state.known.includes(wordId(state.level, currentWord));
+  renderDots(res.hits, isKnown);
+  flashStage(true);
+
+  if (trainScope === "review") {
+    setFeedback(`✓ Верно (повторено: ${res.reviewCount}) · ${detail}`, "ok");
+  } else if (res.justLearned) {
+    setFeedback(`✦ Выучено 5/5! ${detail}`, "ok");
+  } else {
+    setFeedback(`✓ Верно (${res.hits}/5) · ${detail}`, "ok");
+  }
+
+  setTimeout(pickNextQuestion, 850);
+}
+
+function handleFailure(correctText) {
+  const res = recordMiss(state.level, currentWord);
+  const isKnown = state.known.includes(wordId(state.level, currentWord));
+  renderDots(res.hits, isKnown);
+  flashStage(false);
+
+  if (res.demoted) {
+    setFeedback(`✕ 2 ошибки — вернулось на доучивание (4/5): ${correctText}`, "err");
+  } else {
+    setFeedback(`✕ Правильно: ${correctText}`, "err");
+  }
+}
+
+function checkTextAnswer() {
+  if (questionLocked || !currentWord) return;
   const raw = document.getElementById("answerInput").value.trim().toLowerCase();
-  const fb = document.getElementById("trainFeedback");
-  if (!raw || !currentWord) return;
+  if (!raw) return;
 
   let ok = false;
-  let rightText = "";
+  let right = "";
 
-  if (currentMode === "full") {
-    rightText = formatFullWord(currentWord);
-    ok = raw === rightText.toLowerCase();
-  } else if (currentMode === "plural") {
-    rightText = `die ${currentWord.plural}`;
-    ok = raw === currentWord.plural.toLowerCase() || raw === rightText.toLowerCase();
+  if (activeTestType === "plural") {
+    right = `die ${currentWord.plural}`;
+    ok = raw === currentWord.plural.toLowerCase() || raw === right.toLowerCase();
+  } else {
+    right = formatFull(currentWord);
+    ok = raw === right.toLowerCase();
   }
 
   if (ok) {
-    const hits = recordWordHit(state.level, currentWord);
-    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-    fb.textContent = `✓ Верно (${hits}/5): ${rightText}`;
-    flashCard(true);
-    setTimeout(pickNextWord, 850);
+    handleSuccess(right);
   } else {
-    const hits = recordWordMiss(state.level, currentWord);
-    document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-    fb.textContent = `✕ Правильно: ${rightText} (${hits}/5)`;
-    flashCard(false);
+    handleFailure(right);
   }
 }
 
 /* ГАЧА */
-function updateGachaButton() {
+function updateGachaUI() {
   const btn = document.getElementById("pullGachaBtn");
-  if (btn) btn.textContent = `✦ Крутить за 1 ключ (гарант: ${state.pity90}/90)`;
+  if (btn) btn.textContent = `Открыть за 1 ключ ✦ (гарант ${state.pity90}/90)`;
+  document.getElementById("invCount").textContent = `${state.inventory.length}/${GACHA_POOL.length}`;
 }
 
 function pullGacha() {
   const stage = document.getElementById("gachaStage");
   if (state.keys < 1) {
-    stage.className = "gacha-box";
-    document.getElementById("gachaRarity").textContent = `ГАРАНТ ${state.pity90}/90 · ДО РЕДКОГО ${10 - state.pity10}`;
+    stage.className = "gacha-stage";
+    document.getElementById("gachaRarity").textContent =
+      `ГАРАНТ ${state.pity90}/90 · ДО РЕДКОГО ${10 - state.pity10}`;
     document.getElementById("gachaIcon").textContent = "🔒";
     document.getElementById("gachaTitle").textContent = "Ключей пока нет";
-    document.getElementById("gachaDesc").textContent = "Дай 2 правильных ответа подряд или выучи слова, чтобы получить ключ.";
+    document.getElementById("gachaDesc").textContent =
+      "Ответь правильно 2 раза подряд или выучи 2 слова, чтобы получить ключ.";
+    sfxErr();
     return;
   }
 
@@ -651,6 +741,7 @@ function pullGacha() {
 
   const roll = Math.random();
   let rarity = "Обычное";
+
   if (state.pity90 >= 90 || roll < 0.008) {
     rarity = "Легендарное";
     state.pity90 = 0;
@@ -665,19 +756,21 @@ function pullGacha() {
   const label = `${chosen.icon} ${chosen.name}`;
   if (!state.inventory.includes(label)) state.inventory.push(label);
 
-  stage.className = `gacha-box ${chosen.cls}`;
-  document.getElementById("gachaRarity").textContent = `${chosen.rarity.toUpperCase()} · ГАРАНТ ${state.pity90}/90`;
+  stage.className = `gacha-stage ${chosen.cls}`;
+  document.getElementById("gachaRarity").textContent =
+    `${chosen.rarity.toUpperCase()} · ГАРАНТ ${state.pity90}/90`;
   document.getElementById("gachaIcon").textContent = chosen.icon;
   document.getElementById("gachaTitle").textContent = chosen.name;
   document.getElementById("gachaDesc").textContent = chosen.desc;
 
+  sfxOk();
   saveState();
-  updateGachaButton();
+  updateGachaUI();
   renderInventory();
 }
 
 function renderInventory() {
-  document.getElementById("invCount").textContent = `${state.inventory.length}/${GACHA_POOL.length}`;
+  updateGachaUI();
   const box = document.getElementById("inventoryList");
   box.innerHTML = "";
   state.inventory.forEach(item => {
@@ -689,13 +782,8 @@ function renderInventory() {
 }
 
 /* СОБЫТИЯ */
-document.querySelectorAll(".dock-item").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".dock-item").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-  };
+document.querySelectorAll(".dock-btn").forEach(btn => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
 });
 
 document.getElementById("themeToggleBtn").onclick = () => {
@@ -707,86 +795,104 @@ document.getElementById("themeToggleBtn").onclick = () => {
 document.getElementById("levelSelect").value = state.level;
 document.getElementById("levelSelect").onchange = (e) => {
   state.level = e.target.value;
-  state.dailyIds = [];
+  ensureDailyWords(true);
   saveState();
-  renderAllWordViews();
-  nextFlashcard();
-  pickNextWord();
+  renderAllViews();
+  pickNextQuestion();
 };
 
-document.getElementById("flashcard").onclick = () => {
-  fcFlipped = !fcFlipped;
-  renderFlashcard();
+document.getElementById("startDailyDrillBtn").onclick = () => {
+  switchTab("train");
+  setScope("daily", "mix");
 };
 
-document.getElementById("fcAudioBtn").onclick = () => {
-  if (fcWord) speakGerman(formatFullWord(fcWord));
-};
-document.getElementById("fcNextBtn").onclick = nextFlashcard;
-document.getElementById("fcKnowBtn").onclick = () => {
-  if (fcWord) {
-    markWordKnown(state.level, fcWord);
-    nextFlashcard();
-  }
+document.getElementById("startReviewFromHomeBtn").onclick = () => {
+  switchTab("train");
+  setScope("review", "mix");
 };
 
-document.querySelectorAll("#modePills .pill-tab").forEach(tab => {
-  tab.onclick = () => {
-    document.querySelectorAll("#modePills .pill-tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    currentMode = tab.dataset.mode;
-    pickNextWord();
+document.getElementById("startReviewFromDictBtn").onclick = () => {
+  switchTab("train");
+  setScope("review", "mix");
+};
+
+document.getElementById("refreshDailyBtn").onclick = () => {
+  ensureDailyWords(true);
+  renderDaily();
+  if (trainScope === "daily") pickNextQuestion();
+};
+
+document.getElementById("emptyActionBtn").onclick = () => {
+  setScope("daily", "mix");
+};
+
+document.querySelectorAll("#scopePills .seg-btn").forEach(btn => {
+  btn.onclick = () => setScope(btn.dataset.scope);
+});
+
+document.querySelectorAll("#modePills .mode-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#modePills .mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    trainMode = btn.dataset.mode;
+    pickNextQuestion();
   };
 });
 
-document.querySelectorAll(".choice-btn[data-art]").forEach(btn => {
+document.querySelectorAll(".art-btn").forEach(btn => {
   btn.onclick = () => {
-    if (!currentWord) return;
-    const picked = btn.dataset.art;
-    const fb = document.getElementById("trainFeedback");
-    const expected = currentWord.art || "plural";
-
-    if (picked === expected) {
-      const hits = recordWordHit(state.level, currentWord);
-      document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-      fb.textContent = `✓ ${formatFullWord(currentWord)} (${hits}/5)`;
-      flashCard(true);
-      setTimeout(pickNextWord, 800);
+    if (questionLocked || !currentWord) return;
+    if (btn.dataset.art === currentWord.art) {
+      handleSuccess(formatFull(currentWord));
     } else {
-      const hits = recordWordMiss(state.level, currentWord);
-      document.getElementById("trainLevelBadge").textContent = `${state.level} · ${hits}/5`;
-      fb.textContent = `✕ Правильно: ${formatFullWord(currentWord)} (${hits}/5)`;
-      flashCard(false);
+      handleFailure(formatFull(currentWord));
     }
   };
 });
 
-document.getElementById("tileClearBtn").onclick = () => {
-  pickedTiles = [];
-  setupTilesMode();
-};
-document.getElementById("tileCheckBtn").onclick = checkTilesMode;
-document.getElementById("pairsNewBtn").onclick = setupPairsMode;
-document.getElementById("checkBtn").onclick = checkTextMode;
+document.querySelectorAll(".umlaut-btn").forEach(btn => {
+  btn.onclick = () => {
+    const inp = document.getElementById("answerInput");
+    inp.value += btn.dataset.char;
+    inp.focus();
+  };
+});
+
+document.getElementById("checkBtn").onclick = checkTextAnswer;
+document.getElementById("answerInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") checkTextAnswer();
+});
+
 document.getElementById("speakTrainBtn").onclick = () => {
-  if (currentWord) speakGerman(formatFullWord(currentWord));
+  if (currentWord) speakGerman(formatFull(currentWord));
 };
-document.getElementById("knowBtn").onclick = () => {
-  if (currentWord) {
-    markWordKnown(state.level, currentWord);
-    pickNextWord();
+
+document.getElementById("skipTrainBtn").onclick = () => {
+  if (!currentWord) return;
+  if (!questionLocked) {
+    handleFailure(`${formatFull(currentWord)} — ${currentWord.ru}`);
+    questionLocked = true;
+    setTimeout(pickNextQuestion, 1000);
   }
 };
-document.getElementById("nextTrainBtn").onclick = pickNextWord;
+
+document.getElementById("knowBtn").onclick = () => {
+  if (!currentWord) return;
+  if (trainScope !== "review") {
+    markWordKnown(state.level, currentWord);
+  }
+  pickNextQuestion();
+};
 
 document.getElementById("dictSearch").oninput = renderDictionary;
 document.getElementById("clearSearchBtn").onclick = () => {
   document.getElementById("dictSearch").value = "";
   renderDictionary();
 };
-document.querySelectorAll("#dictFilters .seg-item").forEach(btn => {
+
+document.querySelectorAll("#dictFilters .seg-btn").forEach(btn => {
   btn.onclick = () => {
-    document.querySelectorAll("#dictFilters .seg-item").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#dictFilters .seg-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentDictFilter = btn.dataset.filter;
     renderDictionary();
@@ -797,9 +903,6 @@ document.getElementById("pullGachaBtn").onclick = pullGacha;
 
 applyTheme();
 updateTopbar();
-updateGachaButton();
-renderAllWordViews();
-nextFlashcard();
-pickNextWord();
+renderAllViews();
 renderInventory();
- 
+pickNextQuestion();
