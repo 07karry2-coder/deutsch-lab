@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f0716" />
+  <meta name="theme-color" content="#0b0711" />
   <title>Deutsch Lab ✦</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,19 +11,20 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <span class="orb"></span>
+        <span class="brand-dot"></span>
         <div>
-          <div class="brand-title">DEUTSCH LAB ✦</div>
-          <div class="meta-row">
-            <span class="meta-pill">🗝 <b id="keyCount">2</b></span>
-            <span class="meta-pill">⚡ <b id="comboText">x1 · 0/2</b></span>
+          <div class="brand-name">DEUTSCH LAB ✦</div>
+          <div class="stat-line">
+            <span>Ключи <b id="keyCount">2</b></span>
+            <span class="sep">·</span>
+            <span>Серия <b id="comboText">0/2</b></span>
           </div>
         </div>
       </div>
 
-      <div class="top-actions">
-        <button id="themeToggleBtn" class="pill-ghost" title="Сменить тему">✦ Тема</button>
-        <select id="levelSelect" class="pill-select" aria-label="Уровень языка">
+      <div class="top-controls">
+        <button id="themeToggleBtn" class="chip-ctrl" type="button" aria-label="Сменить тему">✦</button>
+        <select id="levelSelect" class="chip-ctrl select-ctrl" aria-label="Уровень">
           <option value="A1">A1</option>
           <option value="A2">A2</option>
           <option value="B1">B1</option>
@@ -33,181 +34,161 @@
       </div>
     </header>
 
-    <div class="progress-rail">
-      <div id="comboBar" class="progress-fill"></div>
+    <div class="rail">
+      <div id="comboBar" class="rail-fill"></div>
     </div>
 
-    <section class="mentor-card">
-      <div id="mentorAvatar" class="mentor-sigil">Ф</div>
-      <div class="mentor-body">
-        <div id="mentorName" class="mentor-name">Фан Уцзю</div>
-        <div id="mentorQuote" class="mentor-quote">Начнём, лучик. Пять слов на сегодня уже готовы.</div>
+    <section class="mentor-strip">
+      <div id="mentorAvatar" class="mentor-mark">Ф</div>
+      <div class="mentor-content">
+        <span id="mentorName" class="mentor-who">Фан Уцзю</span>
+        <span id="mentorQuote" class="mentor-line">Пять слов на сегодня готовы, лучик.</span>
       </div>
     </section>
 
-    <!-- 1. СЕГОДНЯ -->
+    <!-- 1. 5 СЛОВ ДНЯ -->
     <main id="tab-today" class="panel active">
-      <div class="panel-head">
+      <div class="head-row">
         <div>
-          <h2>Пять слов дня</h2>
-          <p class="subtext">Тап по карточке — озвучка · «Знаю» — в освоение</p>
+          <h2>5 слов дня</h2>
+          <p class="hint">Нажми на слово для озвучки или запусти тренировку по ним</p>
         </div>
-        <span id="dailyCounter" class="pill-count">0/5</span>
+        <span id="dailyCounter" class="count-pill">0/5</span>
       </div>
-      <div id="dailyList" class="stack"></div>
+
+      <div class="hero-actions">
+        <button id="startDailyDrillBtn" class="btn-light full" type="button">Учить эти 5 слов ✦</button>
+        <div class="split-row">
+          <button id="startReviewFromHomeBtn" class="btn-dark flex-1" type="button">Повторить выученные</button>
+          <button id="refreshDailyBtn" class="btn-dark" type="button">Новые 5</button>
+        </div>
+      </div>
+
+      <div id="dailyList" class="word-list"></div>
     </main>
 
-    <!-- 2. КАРТОЧКИ (QUIZLET) -->
-    <main id="tab-cards" class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Флэш-карточки</h2>
-          <p class="subtext">Нажми на карту, чтобы перевернуть</p>
-        </div>
-        <span id="cardCounter" class="pill-count">1 / 1</span>
-      </div>
-
-      <div id="flashcard" class="flashcard" role="button" tabindex="0">
-        <div id="fcFaceBadge" class="fc-tag">NEUTRAL · DE</div>
-        <div id="fcMain" class="fc-main">der Tisch</div>
-        <div id="fcSub" class="fc-sub">Мн. число: Tische</div>
-        <div id="fcHint" class="fc-hint">Нажми, чтобы увидеть перевод ✦</div>
-      </div>
-
-      <div class="row-actions gap-10">
-        <button id="fcAudioBtn" class="btn-secondary flex-1">🔊 Озвучить</button>
-        <button id="fcNextBtn" class="btn-secondary flex-1">Следующая</button>
-      </div>
-
-      <button id="fcKnowBtn" class="btn-primary full mt-10">✦ Отметить как выученное</button>
-    </main>
-
-    <!-- 3. ПРАКТИКА (DUOLINGO) -->
+    <!-- 2. ТРЕНИНГ -->
     <main id="tab-train" class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Практика</h2>
-          <p class="subtext">2 верных подряд = +1 ключ · 5/5 = слово выучено</p>
-        </div>
-        <span id="trainLevelBadge" class="pill-count">A1 · 0/5</span>
+      <div id="scopePills" class="segmented mb-12">
+        <button class="seg-btn active" data-scope="daily" type="button">5 слов дня</button>
+        <button class="seg-btn" data-scope="level" type="button">Уровень</button>
+        <button class="seg-btn" data-scope="review" type="button">Повторение</button>
       </div>
 
-      <div id="modePills" class="pill-scroll">
-        <button class="pill-tab active" data-mode="article">Артикль</button>
-        <button class="pill-tab" data-mode="tiles">Сборка</button>
-        <button class="pill-tab" data-mode="pairs">Пары</button>
-        <button class="pill-tab" data-mode="full">Ввод</button>
-        <button class="pill-tab" data-mode="plural">Мн. число</button>
+      <div id="modePills" class="mode-strip">
+        <button class="mode-btn active" data-mode="mix" type="button">Микс ✦</button>
+        <button class="mode-btn" data-mode="article" type="button">Артикль</button>
+        <button class="mode-btn" data-mode="mc_ru" type="button">Перевод</button>
+        <button class="mode-btn" data-mode="mc_de" type="button">Выбор DE</button>
+        <button class="mode-btn" data-mode="input" type="button">Написание</button>
+        <button class="mode-btn" data-mode="plural" type="button">Мн. число</button>
+        <button class="mode-btn" data-mode="listen" type="button">На слух</button>
       </div>
 
-      <div id="trainCard" class="surface-card">
-        <div class="card-bar">
-          <span id="trainModeLabel" class="muted-label">Артикль существительного</span>
-          <button id="speakTrainBtn" class="pill-ghost small">🔊 Голос</button>
+      <div id="trainCard" class="stage-card">
+        <div id="trainEmptyState" class="empty-box hidden">
+          <div class="empty-title" id="emptyTitle">Пока нет слов для повторения</div>
+          <p class="hint" id="emptyDesc">Выучи хотя бы одно слово на этом уровне — и оно появится здесь.</p>
+          <button id="emptyActionBtn" class="btn-light mt-14" type="button">Перейти к 5 словам дня</button>
         </div>
 
-        <!-- Режим 1: Артикли -->
-        <div id="boxArticle">
-          <div class="stage-center">
-            <div id="artPrompt" class="stage-word">___ Tisch</div>
-            <div id="artSub" class="stage-sub">стол</div>
+        <div id="trainActiveArea">
+          <div class="stage-top">
+            <span id="trainModeLabel" class="stage-label">Артикль</span>
+            <button id="speakTrainBtn" class="audio-btn" type="button" aria-label="Озвучить">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            </button>
           </div>
-          <div class="grid-2">
-            <button class="choice-btn k-der" data-art="der">der <span>муж.</span></button>
-            <button class="choice-btn k-die" data-art="die">die <span>жен.</span></button>
-            <button class="choice-btn k-das" data-art="das">das <span>ср.</span></button>
-            <button class="choice-btn k-pl" data-art="plural">die <span>мн. ч.</span></button>
-          </div>
-        </div>
 
-        <!-- Режим 2: Сборка из кусочков (Duolingo) -->
-        <div id="boxTiles" class="hidden">
-          <div class="stage-center compact">
-            <div id="tilePrompt" class="stage-word-sm">стол</div>
-            <div id="tileSub" class="stage-sub">Собери немецкий вариант</div>
+          <div class="prompt-wrap">
+            <div id="trainSub" class="prompt-caption">Выбери правильный артикль</div>
+            <div id="trainPrompt" class="prompt-main">Tisch</div>
+            <div id="masteryDots" class="dots-bar" aria-label="Прогресс изучения"></div>
           </div>
-          <div id="tileAnswerSlot" class="tile-slot"></div>
-          <div id="tileBank" class="tile-bank"></div>
-          <div class="row-actions gap-10 mt-12">
-            <button id="tileClearBtn" class="btn-secondary flex-1">Очистить</button>
-            <button id="tileCheckBtn" class="btn-primary flex-1">Проверить</button>
-          </div>
-        </div>
 
-        <!-- Режим 3: Подбор пар (Duolingo) -->
-        <div id="boxPairs" class="hidden">
-          <div class="stage-center compact">
-            <div class="stage-sub">Соедини немецкое слово и перевод</div>
+          <!-- Артикли -->
+          <div id="boxArticle" class="art-row hidden">
+            <button class="art-btn a-der" data-art="der" type="button">der</button>
+            <button class="art-btn a-die" data-art="die" type="button">die</button>
+            <button class="art-btn a-das" data-art="das" type="button">das</button>
           </div>
-          <div class="pairs-grid">
-            <div id="pairsDe" class="pairs-col"></div>
-            <div id="pairsRu" class="pairs-col"></div>
-          </div>
-          <button id="pairsNewBtn" class="btn-secondary full mt-12">Новые пары</button>
-        </div>
 
-        <!-- Режим 4 и 5: Ручной ввод -->
-        <div id="boxInput" class="hidden">
-          <div class="stage-center compact">
-            <div id="inputPrompt" class="stage-word-sm">стол</div>
-            <div id="inputSub" class="stage-sub">Введи артикль и слово</div>
-          </div>
-          <input id="answerInput" type="text" class="text-field" placeholder="Например: der Tisch" autocomplete="off" />
-          <button id="checkBtn" class="btn-primary full mt-10">Проверить</button>
-        </div>
+          <!-- Варианты ответа (Перевод / DE / На слух) -->
+          <div id="boxChoices" class="choices-stack hidden"></div>
 
-        <div id="trainFeedback" class="feedback-line"></div>
+          <!-- Написание / Мн. число -->
+          <div id="boxInput" class="input-area hidden">
+            <input id="answerInput" class="input-box" type="text" placeholder="Введи ответ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            <div class="umlaut-row">
+              <button class="umlaut-btn" data-char="ä" type="button">ä</button>
+              <button class="umlaut-btn" data-char="ö" type="button">ö</button>
+              <button class="umlaut-btn" data-char="ü" type="button">ü</button>
+              <button class="umlaut-btn" data-char="ß" type="button">ß</button>
+            </div>
+            <button id="checkBtn" class="btn-light full mt-10" type="button">Проверить</button>
+          </div>
+
+          <div id="trainFeedback" class="feedback"></div>
+        </div>
       </div>
 
-      <div class="row-actions gap-10 mt-12">
-        <button id="knowBtn" class="btn-primary flex-1">Знаю слово</button>
-        <button id="nextTrainBtn" class="btn-secondary flex-1">Дальше</button>
+      <div id="trainBottomActions" class="split-row mt-12">
+        <button id="skipTrainBtn" class="btn-dark flex-1" type="button">Не знаю</button>
+        <button id="knowBtn" class="btn-dark flex-1" type="button">Уже знаю</button>
       </div>
     </main>
 
-    <!-- 4. СЛОВАРЬ -->
+    <!-- 3. СЛОВАРЬ -->
     <main id="tab-dict" class="panel">
-      <div class="panel-head">
+      <div class="head-row">
         <div>
           <h2 id="dictHeader">A1: изучено 0/650</h2>
-          <p id="dictLoadedBadge" class="subtext">Загружено слов: 0</p>
+          <p id="dictLoadedBadge" class="hint">В базе: 0 слов</p>
         </div>
       </div>
 
-      <div class="search-bar">
-        <input id="dictSearch" type="search" placeholder="Поиск по немецкому или русскому..." />
-        <button id="clearSearchBtn" class="icon-clear" aria-label="Очистить">✕</button>
+      <div id="dictReviewBanner" class="review-banner hidden">
+        <div>
+          <div class="rb-title">Повторение выученных</div>
+          <div id="rbSub" class="hint">Закрепи слова, чтобы не забыть</div>
+        </div>
+        <button id="startReviewFromDictBtn" class="btn-light sm" type="button">Повторить</button>
       </div>
 
-      <div id="dictFilters" class="seg-bar">
-        <button class="seg-item active" data-filter="all">Все</button>
-        <button class="seg-item" data-filter="unknown">Учить</button>
-        <button class="seg-item" data-filter="known">Выучены</button>
+      <div class="search-wrap">
+        <input id="dictSearch" type="search" placeholder="Найти слово или перевод..." />
+        <button id="clearSearchBtn" class="clear-x" type="button" aria-label="Очистить">✕</button>
       </div>
 
-      <div id="dictList" class="stack"></div>
+      <div id="dictFilters" class="segmented mb-14">
+        <button class="seg-btn active" data-filter="all" type="button">Все</button>
+        <button class="seg-btn" data-filter="unknown" type="button">Учить</button>
+        <button class="seg-btn" data-filter="known" type="button">Выучены</button>
+      </div>
+
+      <div id="dictList" class="word-list"></div>
     </main>
 
-    <!-- 5. ГАЧА -->
+    <!-- 4. ГАЧА -->
     <main id="tab-gacha" class="panel">
-      <div class="panel-head">
+      <div class="head-row">
         <div>
           <h2>Ночной розыгрыш</h2>
-          <p class="subtext">Редкое — каждые 10 · Легендарное — гарант 90</p>
+          <p class="hint">Редкое каждые 10 · Легендарное на 90-й</p>
         </div>
-        <span id="invCount" class="pill-count">0/55</span>
+        <span id="invCount" class="count-pill">0/55</span>
       </div>
 
-      <div id="gachaStage" class="gacha-box">
-        <div id="gachaRarity" class="rarity-tag">ГАРАНТ 0/90 · ДО РЕДКОГО 10</div>
-        <div id="gachaIcon" class="gacha-glyph">✦</div>
+      <div id="gachaStage" class="gacha-stage">
+        <div id="gachaRarity" class="rarity-label">ГАРАНТ 0/90 · ДО РЕДКОГО 10</div>
+        <div id="gachaIcon" class="gacha-icon">✦</div>
         <div id="gachaTitle" class="gacha-title">Готово к открытию</div>
-        <div id="gachaDesc" class="gacha-desc">Используй ключ, чтобы вытянуть образ, сцену или артефакт.</div>
+        <p id="gachaDesc" class="gacha-desc">Используй 1 ключ, чтобы получить образ или артефакт.</p>
       </div>
 
-      <button id="pullGachaBtn" class="btn-primary full">✦ Крутить за 1 ключ (гарант: 0/90)</button>
+      <button id="pullGachaBtn" class="btn-light full" type="button">Открыть за 1 ключ ✦</button>
 
-      <div class="panel-head mt-20">
+      <div class="head-row mt-22">
         <h3>Коллекция</h3>
       </div>
       <div id="inventoryList" class="inv-grid"></div>
@@ -215,24 +196,20 @@
   </div>
 
   <nav class="dock">
-    <button class="dock-item active" data-tab="today">
-      <span class="dock-sym">✦</span>
-      <span>Сегодня</span>
+    <button class="dock-btn active" data-tab="today" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      <span>5 слов</span>
     </button>
-    <button class="dock-item" data-tab="cards">
-      <span class="dock-sym">❖</span>
-      <span>Карточки</span>
+    <button class="dock-btn" data-tab="train" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Тренинг</span>
     </button>
-    <button class="dock-item" data-tab="train">
-      <span class="dock-sym">⚡</span>
-      <span>Практика</span>
-    </button>
-    <button class="dock-item" data-tab="dict">
-      <span class="dock-sym">☰</span>
+    <button class="dock-btn" data-tab="dict" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>Словарь</span>
     </button>
-    <button class="dock-item" data-tab="gacha">
-      <span class="dock-sym">✧</span>
+    <button class="dock-btn" data-tab="gacha" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
       <span>Гача</span>
     </button>
   </nav>
