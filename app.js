@@ -7,6 +7,10 @@ const MENTOR_LINES = {
   err: [
     { a: "Ф", name: "Фан Уцзю", text: "Ничего страшного, лучик. Попробуем ещё раз." },
     { a: "Б", name: "Сё Биань", text: "Не беда, Сейко. В следующий раз попадёшь." }
+  ],
+  fresh: [
+    { a: "Ф", name: "Фан Уцзю", text: "Новые пять слов готовы, лучик. Продолжаем." },
+    { a: "Б", name: "Сё Биань", text: "Отлично закрыла прошлую пятёрку! Держи свежие слова, Сей." }
   ]
 };
 
@@ -85,6 +89,7 @@ let currentWord = null;
 let lastWordKey = null;
 let lastTestType = null;
 let questionLocked = false;
+let emptyBtnAction = "daily"; // new_daily | review | to_daily
 
 function defaultState() {
   return {
@@ -341,10 +346,23 @@ function ensureDailyWords(forceNew = false) {
     !Array.isArray(state.dailyIds) ||
     state.dailyIds.length === 0;
 
-  if (!needRefresh) return;
+  if (!needRefresh) return true;
 
   const unlearned = pool.filter(w => !state.known.includes(wordId(state.level, w)));
-  const base = unlearned.length >= 5 ? unlearned : pool;
+  if (unlearned.length === 0) {
+    state.dailyIds = shuffle(pool).slice(0, 5).map(w => wordId(state.level, w));
+    state.dailyDate = todayKey;
+    state.dailyLevel = state.level;
+    saveState();
+    return false;
+  }
+
+  const prevIds = Array.isArray(state.dailyIds) ? state.dailyIds : [];
+  const fresh = forceNew
+    ? unlearned.filter(w => !prevIds.includes(wordId(state.level, w)))
+    : unlearned;
+  const base = fresh.length > 0 ? fresh : unlearned;
+
   const nouns = shuffle(base.filter(w => w.art));
   const others = shuffle(base.filter(w => !w.art));
 
@@ -357,6 +375,7 @@ function ensureDailyWords(forceNew = false) {
   state.dailyDate = todayKey;
   state.dailyLevel = state.level;
   saveState();
+  return true;
 }
 
 function getDailyWords() {
@@ -414,6 +433,21 @@ function renderDaily() {
 
   const pool = getPool();
   const totalKnown = pool.filter(w => state.known.includes(wordId(state.level, w))).length;
+  const hasMoreUnlearned = pool.some(w => !state.known.includes(wordId(state.level, w)));
+
+  const drillBtn = document.getElementById("startDailyDrillBtn");
+  const allDailyDone = items.length > 0 && knownCount === items.length;
+  if (allDailyDone && hasMoreUnlearned) {
+    drillBtn.textContent = "Получить новые 5 слов ✦";
+    drillBtn.dataset.action = "new_daily";
+  } else if (allDailyDone && !hasMoreUnlearned) {
+    drillBtn.textContent = "Весь уровень выучен · Повторить ✦";
+    drillBtn.dataset.action = "review";
+  } else {
+    drillBtn.textContent = "Учить эти 5 слов ✦";
+    drillBtn.dataset.action = "drill";
+  }
+
   const revBtn = document.getElementById("startReviewFromHomeBtn");
   revBtn.textContent = totalKnown > 0 ? `Повторить (${totalKnown})` : "Повторение";
 }
@@ -485,14 +519,12 @@ function getTrainingSource() {
   const fullPool = getPool();
   if (trainScope === "daily") {
     const daily = getDailyWords();
-    const unlearnedDaily = daily.filter(w => !state.known.includes(wordId(state.level, w)));
-    return unlearnedDaily.length > 0 ? unlearnedDaily : daily;
+    return daily.filter(w => !state.known.includes(wordId(state.level, w)));
   }
   if (trainScope === "review") {
     return fullPool.filter(w => state.known.includes(wordId(state.level, w)));
   }
-  const unlearned = fullPool.filter(w => !state.known.includes(wordId(state.level, w)));
-  return unlearned.length > 0 ? unlearned : fullPool;
+  return fullPool.filter(w => !state.known.includes(wordId(state.level, w)));
 }
 
 function renderDots(hits, isKnown) {
@@ -555,9 +587,36 @@ function pickNextQuestion() {
     emptyBox.classList.remove("hidden");
     activeArea.classList.add("hidden");
     bottomActions.classList.add("hidden");
-    document.getElementById("emptyTitle").textContent = "Пока нет выученных слов";
-    document.getElementById("emptyDesc").textContent =
-      `Выучи слова на уровне ${state.level} (5/5 или «Знаю»), и они появятся в повторении.`;
+
+    const fullPool = getPool();
+    const hasMoreUnlearned = fullPool.some(w => !state.known.includes(wordId(state.level, w)));
+    const titleEl = document.getElementById("emptyTitle");
+    const descEl = document.getElementById("emptyDesc");
+    const btnEl = document.getElementById("emptyActionBtn");
+
+    if (trainScope === "daily") {
+      if (hasMoreUnlearned) {
+        titleEl.textContent = "Все 5 слов дня выучены ✦";
+        descEl.textContent = "Можно сразу получить новую пятёрку слов и продолжить тренировку.";
+        btnEl.textContent = "Получить новые 5 слов ✦";
+        emptyBtnAction = "new_daily";
+      } else {
+        titleEl.textContent = `Весь уровень ${state.level} выучен ✦`;
+        descEl.textContent = "Все слова этого уровня уже в «Выученных». Перейди в повторение или выбери следующий уровень.";
+        btnEl.textContent = "Перейти к повторению";
+        emptyBtnAction = "review";
+      }
+    } else if (trainScope === "level") {
+      titleEl.textContent = `Весь уровень ${state.level} выучен ✦`;
+      descEl.textContent = "Отличный результат. Можно закрепить слова в повторении или переключить уровень.";
+      btnEl.textContent = "Перейти к повторению";
+      emptyBtnAction = "review";
+    } else {
+      titleEl.textContent = "Пока нет выученных слов";
+      descEl.textContent = `Выучи слова на уровне ${state.level} (5/5 или «Знаю»), и они появятся в повторении.`;
+      btnEl.textContent = "Перейти к 5 словам дня";
+      emptyBtnAction = "to_daily";
+    }
     return;
   }
 
@@ -715,10 +774,14 @@ function checkTextAnswer() {
 }
 
 /* ГАЧА */
-function updateGachaUI() {
+function updateGachaUI(updateStageHeader = false) {
   const btn = document.getElementById("pullGachaBtn");
   if (btn) btn.textContent = `Открыть за 1 ключ ✦ (гарант ${state.pity90}/90)`;
   document.getElementById("invCount").textContent = `${state.inventory.length}/${GACHA_POOL.length}`;
+  if (updateStageHeader) {
+    document.getElementById("gachaRarity").textContent =
+      `ГАРАНТ ${state.pity90}/90 · ДО РЕДКОГО ${10 - state.pity10}`;
+  }
 }
 
 function pullGacha() {
@@ -742,6 +805,8 @@ function pullGacha() {
   const roll = Math.random();
   let rarity = "Обычное";
 
+  // 0.8% шанс легендарки на любой крутке + гарант на 90-й
+  // 12% шанс редкого на любой крутке + гарант каждые 10 круток
   if (state.pity90 >= 90 || roll < 0.008) {
     rarity = "Легендарное";
     state.pity90 = 0;
@@ -765,12 +830,12 @@ function pullGacha() {
 
   sfxOk();
   saveState();
-  updateGachaUI();
+  updateGachaUI(false);
   renderInventory();
 }
 
 function renderInventory() {
-  updateGachaUI();
+  updateGachaUI(false);
   const box = document.getElementById("inventoryList");
   box.innerHTML = "";
   state.inventory.forEach(item => {
@@ -802,8 +867,20 @@ document.getElementById("levelSelect").onchange = (e) => {
 };
 
 document.getElementById("startDailyDrillBtn").onclick = () => {
-  switchTab("train");
-  setScope("daily", "mix");
+  const action = document.getElementById("startDailyDrillBtn").dataset.action;
+  if (action === "new_daily") {
+    ensureDailyWords(true);
+    sfxOk();
+    setMentor("fresh");
+    renderAllViews();
+    if (trainScope === "daily") pickNextQuestion();
+  } else if (action === "review") {
+    switchTab("train");
+    setScope("review", "mix");
+  } else {
+    switchTab("train");
+    setScope("daily", "mix");
+  }
 };
 
 document.getElementById("startReviewFromHomeBtn").onclick = () => {
@@ -818,12 +895,25 @@ document.getElementById("startReviewFromDictBtn").onclick = () => {
 
 document.getElementById("refreshDailyBtn").onclick = () => {
   ensureDailyWords(true);
-  renderDaily();
+  sfxOk();
+  setMentor("fresh");
+  renderAllViews();
   if (trainScope === "daily") pickNextQuestion();
 };
 
 document.getElementById("emptyActionBtn").onclick = () => {
-  setScope("daily", "mix");
+  if (emptyBtnAction === "new_daily") {
+    ensureDailyWords(true);
+    sfxOk();
+    setMentor("fresh");
+    renderAllViews();
+    lastWordKey = null;
+    pickNextQuestion();
+  } else if (emptyBtnAction === "review") {
+    setScope("review", "mix");
+  } else {
+    setScope("daily", "mix");
+  }
 };
 
 document.querySelectorAll("#scopePills .seg-btn").forEach(btn => {
@@ -905,4 +995,6 @@ applyTheme();
 updateTopbar();
 renderAllViews();
 renderInventory();
+updateGachaUI(true);
 pickNextQuestion();
+ 
